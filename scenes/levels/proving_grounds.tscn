@@ -21,7 +21,7 @@
 [ext_resource type="PackedScene" path="res://scenes/levels/props/lights/wall_lantern.tscn" id="19_wall_lantern"]
 [ext_resource type="Material" path="res://assets/materials/arena_floor.tres" id="21_arena_floor"]
 [ext_resource type="PackedScene" path="res://scenes/levels/props/lights/portal_veil.tscn" id="22_portal_veil"]
-[ext_resource type="Script" path="res://scripts/levels/glow_trim.gd" id="23_glow_trim"]
+[ext_resource type="Script" uid="uid://c8oandgf84vmn" path="res://scripts/levels/glow_trim.gd" id="23_glow_trim"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_arena"]
 sky_top_color = Color(0.03, 0.015, 0.025, 1)
@@ -43,7 +43,6 @@ ambient_light_energy = 0.14
 reflected_light_source = 2
 tonemap_mode = 2
 glow_enabled = true
-glow_blend_mode = 1
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_floor"]
 size = Vector3(60, 1, 60)
@@ -122,11 +121,23 @@ use_collision = true
 size = Vector3(8, 1.9320557, 0.8)
 material = ExtResource("14_low")
 
+[node name="GlowTrim" type="Node3D" parent="LowWalls/LowWall1" unique_id=692991258]
+script = ExtResource("23_glow_trim")
+color = Color(1, 0.32, 0.12, 1)
+light_energy = 0.9
+light_range = 5.5
+
 [node name="LowWall2" type="CSGBox3D" parent="LowWalls" unique_id=1775944366]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.86839604, 4)
 use_collision = true
 size = Vector3(8, 1.736792, 0.8)
 material = ExtResource("14_low")
+
+[node name="GlowTrim" type="Node3D" parent="LowWalls/LowWall2" unique_id=1110308838]
+script = ExtResource("23_glow_trim")
+color = Color(1, 0.32, 0.12, 1)
+light_energy = 0.9
+light_range = 5.5
 
 [node name="LowWall3" type="CSGBox3D" parent="LowWalls" unique_id=1998349290]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0957276, -18)
@@ -134,11 +145,23 @@ use_collision = true
 size = Vector3(12, 2.1914551, 0.8)
 material = ExtResource("14_low")
 
+[node name="GlowTrim" type="Node3D" parent="LowWalls/LowWall3" unique_id=699265394]
+script = ExtResource("23_glow_trim")
+color = Color(1, 0.32, 0.12, 1)
+light_energy = 0.9
+light_range = 6.5
+
 [node name="LowWall4" type="CSGBox3D" parent="LowWalls" unique_id=124504770]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0.99883425, -9)
 use_collision = true
 size = Vector3(0.8, 1.9976685, 10)
 material = ExtResource("14_low")
+
+[node name="GlowTrim" type="Node3D" parent="LowWalls/LowWall4" unique_id=1347082135]
+script = ExtResource("23_glow_trim")
+color = Color(1, 0.32, 0.12, 1)
+light_energy = 0.9
+light_range = 5.5
 
 [node name="LowWall5" type="CSGBox3D" parent="LowWalls" unique_id=2096747312]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0.789972, -5)
@@ -146,11 +169,23 @@ use_collision = true
 size = Vector3(0.8, 1.5799439, 8)
 material = ExtResource("14_low")
 
+[node name="GlowTrim" type="Node3D" parent="LowWalls/LowWall5" unique_id=704481007]
+script = ExtResource("23_glow_trim")
+color = Color(1, 0.32, 0.12, 1)
+light_energy = 0.9
+light_range = 5.5
+
 [node name="LowWall6" type="CSGBox3D" parent="LowWalls" unique_id=643158191]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 0.9375855, 14)
 use_collision = true
 size = Vector3(8, 1.875171, 0.8)
 material = ExtResource("14_low")
+
+[node name="GlowTrim" type="Node3D" parent="LowWalls/LowWall6" unique_id=2046755178]
+script = ExtResource("23_glow_trim")
+color = Color(1, 0.32, 0.12, 1)
+light_energy = 0.9
+light_range = 5.5
 
 [node name="LowWall7" type="CSGBox3D" parent="LowWalls" unique_id=604345992]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 0.83940434, 14)
@@ -158,43 +193,7 @@ use_collision = true
 size = Vector3(8, 1.6788086, 0.8)
 material = ExtResource("14_low")
 
-[node name="GlowTrim" type="Node3D" parent="LowWalls/LowWall1"]
-script = ExtResource("23_glow_trim")
-color = Color(1, 0.32, 0.12, 1)
-light_energy = 0.9
-light_range = 5.5
-
-[node name="GlowTrim" type="Node3D" parent="LowWalls/LowWall2"]
-script = ExtResource("23_glow_trim")
-color = Color(1, 0.32, 0.12, 1)
-light_energy = 0.9
-light_range = 5.5
-
-[node name="GlowTrim" type="Node3D" parent="LowWalls/LowWall3"]
-script = ExtResource("23_glow_trim")
-color = Color(1, 0.32, 0.12, 1)
-light_energy = 0.9
-light_range = 6.5
-
-[node name="GlowTrim" type="Node3D" parent="LowWalls/LowWall4"]
-script = ExtResource("23_glow_trim")
-color = Color(1, 0.32, 0.12, 1)
-light_energy = 0.9
-light_range = 5.5
-
-[node name="GlowTrim" type="Node3D" parent="LowWalls/LowWall5"]
-script = ExtResource("23_glow_trim")
-color = Color(1, 0.32, 0.12, 1)
-light_energy = 0.9
-light_range = 5.5
-
-[node name="GlowTrim" type="Node3D" parent="LowWalls/LowWall6"]
-script = ExtResource("23_glow_trim")
-color = Color(1, 0.32, 0.12, 1)
-light_energy = 0.9
-light_range = 5.5
-
-[node name="GlowTrim" type="Node3D" parent="LowWalls/LowWall7"]
+[node name="GlowTrim" type="Node3D" parent="LowWalls/LowWall7" unique_id=332248452]
 script = ExtResource("23_glow_trim")
 color = Color(1, 0.32, 0.12, 1)
 light_energy = 0.9
@@ -329,42 +328,41 @@ outline_size = 18
 [node name="Lights" type="Node3D" parent="." unique_id=2138979982]
 editor_description = "Every light in the arena comes from something you can see: nine far-reaching lantern posts, three wall lanterns, the exit portal, and small glows from the low walls' trims, grapple points and pickups. There is no sun; the ambient light is a faint tint (raise ambient_light_energy for a brighter arena)."
 
-[node name="LanternPostStart" parent="Lights" instance=ExtResource("18_lantern_post")]
+[node name="LanternPostStart" parent="Lights" unique_id=680980861 instance=ExtResource("18_lantern_post")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 20)
 
-[node name="LanternPostFarWest" parent="Lights" instance=ExtResource("18_lantern_post")]
+[node name="LanternPostFarWest" parent="Lights" unique_id=1705887498 instance=ExtResource("18_lantern_post")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 0, 15.6)
 
-[node name="LanternPostFarEast" parent="Lights" instance=ExtResource("18_lantern_post")]
+[node name="LanternPostFarEast" parent="Lights" unique_id=2026822328 instance=ExtResource("18_lantern_post")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 22, 0, 15.6)
 
-[node name="LanternPostCoverWest" parent="Lights" instance=ExtResource("18_lantern_post")]
+[node name="LanternPostCoverWest" parent="Lights" unique_id=1429138329 instance=ExtResource("18_lantern_post")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.8, 0, 5.2)
 
-[node name="LanternPostCoverEast" parent="Lights" instance=ExtResource("18_lantern_post")]
+[node name="LanternPostCoverEast" parent="Lights" unique_id=734138959 instance=ExtResource("18_lantern_post")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 12.8, 0, 5.2)
 
-[node name="LanternPostBossWest" parent="Lights" instance=ExtResource("18_lantern_post")]
+[node name="LanternPostBossWest" parent="Lights" unique_id=705787950 instance=ExtResource("18_lantern_post")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.5, 0, -6)
 
-[node name="LanternPostBossEast" parent="Lights" instance=ExtResource("18_lantern_post")]
+[node name="LanternPostBossEast" parent="Lights" unique_id=427718836 instance=ExtResource("18_lantern_post")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 9.5, 0, -8)
 
-[node name="LanternPostNorthWest" parent="Lights" instance=ExtResource("18_lantern_post")]
+[node name="LanternPostNorthWest" parent="Lights" unique_id=1698072670 instance=ExtResource("18_lantern_post")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, -22)
 
-[node name="LanternPostNorthEast" parent="Lights" instance=ExtResource("18_lantern_post")]
+[node name="LanternPostNorthEast" parent="Lights" unique_id=1438118327 instance=ExtResource("18_lantern_post")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 22, 0, -16)
 
-[node name="WallLanternNorth1" parent="Lights" instance=ExtResource("19_wall_lantern")]
+[node name="WallLanternNorth1" parent="Lights" unique_id=784735744 instance=ExtResource("19_wall_lantern")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -8, 2.6, -30)
 
-[node name="WallLanternNorth2" parent="Lights" instance=ExtResource("19_wall_lantern")]
+[node name="WallLanternNorth2" parent="Lights" unique_id=1831466252 instance=ExtResource("19_wall_lantern")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 8, 2.6, -30)
 
-[node name="WallLanternWest" parent="Lights" instance=ExtResource("19_wall_lantern")]
+[node name="WallLanternWest" parent="Lights" unique_id=742791170 instance=ExtResource("19_wall_lantern")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 2.6, -4)
-
 
 [node name="ChickenSpawn" type="Marker3D" parent="." unique_id=144703263]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.040300548, 13)
@@ -385,7 +383,7 @@ target_scene = "res://scenes/levels/hub.tscn"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
 shape = SubResource("BoxShape3D_portal")
 
-[node name="Veil" parent="ExitPortal" instance=ExtResource("22_portal_veil")]
+[node name="Veil" parent="ExitPortal" unique_id=848530637 instance=ExtResource("22_portal_veil")]
 
 [node name="Label" type="Label3D" parent="ExitPortal" unique_id=1563128185]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.6, 0)

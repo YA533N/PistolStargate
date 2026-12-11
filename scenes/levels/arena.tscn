@@ -43,6 +43,9 @@
 [ext_resource type="PackedScene" uid="uid://dprc2gnaga17c" path="res://assets/models/NeonSlum2/scifi_21_quad_rotor_drone.glb" id="28_lldgs"]
 [ext_resource type="PackedScene" uid="uid://kn8at3j5ecjr" path="res://assets/models/NeonSlum2/scifi_90_sky_taxi.glb" id="29_eivk0"]
 [ext_resource type="PackedScene" uid="uid://briaiof0581fa" path="res://assets/models/Neon_slums/low_poly_cyberpunk_city.glb" id="30_pkgr1"]
+[ext_resource type="Material" path="res://assets/materials/metal_062c.tres" id="31_ir0em"]
+[ext_resource type="Script" uid="uid://c8oandgf84vmn" path="res://scripts/levels/glow_trim.gd" id="32_wbgcq"]
+[ext_resource type="PackedScene" path="res://scenes/levels/props/spike_trap.tscn" id="33_g4ceb"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_arena"]
 sky_top_color = Color(0.03, 0.015, 0.025, 1)
@@ -84,6 +87,168 @@ albedo_texture = ExtResource("4_jfpyw")
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gp70r"]
 albedo_texture = ExtResource("4_jfpyw")
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_lldgs"]
+size = Vector3(2.1, 1.24, 1.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_eivk0"]
+size = Vector3(2.1, 1.24, 1.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pkgr1"]
+size = Vector3(3, 4.4, 0.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ir0em"]
+size = Vector3(0.7, 0.7149999, 1.845)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wbgcq"]
+size = Vector3(1.8, 1.005, 3.8899999)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g4ceb"]
+size = Vector3(0.78000003, 1.6, 0.32)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jbyev"]
+size = Vector3(0.78000003, 1.6, 0.32)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_stquy"]
+size = Vector3(0.78000003, 1.6, 0.32)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bbyol"]
+size = Vector3(0.82, 1.9, 1.1600001)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qy4wj"]
+size = Vector3(1.26, 0.41, 1.26)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5tva5"]
+size = Vector3(1.26, 0.41, 1.26)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lxuvi"]
+size = Vector3(1.26, 0.41, 1.26)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cfo4g"]
+size = Vector3(0.4, 0.76000005, 0.36)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nqswk"]
+size = Vector3(0.4, 0.76000005, 0.36)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0qryi"]
+size = Vector3(0.4, 0.76000005, 0.36)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_j70sq"]
+size = Vector3(2, 0.8, 0.52)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2j3y1"]
+size = Vector3(2, 0.8, 0.52)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_j81am"]
+size = Vector3(2, 0.8, 0.52)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fauyr"]
+size = Vector3(2, 0.8, 0.52)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mou2f"]
+size = Vector3(2, 0.8, 0.52)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0blta"]
+size = Vector3(2, 0.8, 0.52)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jhe7h"]
+size = Vector3(2, 0.8, 0.52)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6o5lo"]
+size = Vector3(0.5, 2.025, 0.155)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_b8kx1"]
+size = Vector3(3.8, 3.1999998, 3.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lfokx"]
+size = Vector3(3.8, 3.1999998, 3.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7w1ep"]
+size = Vector3(3.8, 3.1999998, 3.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0fnk2"]
+size = Vector3(3.8, 3.1999998, 3.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dtc0a"]
+size = Vector3(1, 1.3, 0.73)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rp3xh"]
+size = Vector3(1.8, 1.9399999, 1.25)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vjiex"]
+size = Vector3(1.4, 1.1, 1.025)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0ihis"]
+size = Vector3(0.8, 2, 0.825)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_km6ji"]
+size = Vector3(0.8, 2, 0.825)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4q7q8"]
+size = Vector3(0.8, 2, 0.825)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_x1r43"]
+size = Vector3(0.3, 4.55, 1.1800001)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g1lv1"]
+size = Vector3(0.3, 4.55, 1.1800001)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_n4dh3"]
+size = Vector3(0.3, 4.55, 1.1800001)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3d04y"]
+size = Vector3(0.3, 4.55, 1.1800001)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_c8m38"]
+size = Vector3(0.3, 4.55, 1.1800001)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_e11h3"]
+size = Vector3(0.3, 4.55, 1.1800001)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_w0qd0"]
+size = Vector3(4.3, 14, 4.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_h4jnt"]
+size = Vector3(4.3, 14, 4.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0sdlh"]
+size = Vector3(4.3, 14, 4.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_q3aku"]
+size = Vector3(4.3, 14, 4.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fa0ws"]
+size = Vector3(4.3, 14, 4.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_oua6x"]
+size = Vector3(4.3, 14, 4.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yoa6u"]
+size = Vector3(0.5, 4, 0.245)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fp115"]
+size = Vector3(0.76, 1.0799999, 0.67)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lctkd"]
+size = Vector3(1.1, 2.1, 0.9)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0yrtj"]
+size = Vector3(1.6, 0.85, 0.22500001)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_po1hw"]
+size = Vector3(0.6039798, 0.26373398, 0.59379953)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_aaylq"]
+size = Vector3(0.86, 0.41, 0.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_d3jl2"]
+size = Vector3(2, 0.3876652, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nu4r4"]
+size = Vector3(2, 0.3876652, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sgqgp"]
+size = Vector3(0.6039798, 0.26373398, 0.59379953)
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_portal"]
 size = Vector3(3, 3.5, 1)
 
@@ -110,31 +275,31 @@ mesh = SubResource("BoxMesh_floor")
 [node name="Walling" type="Node3D" parent="Geometry" unique_id=1804333590]
 
 [node name="WallNorth" type="CSGBox3D" parent="Geometry/Walling" unique_id=115661399]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -50.499996)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, -50.499996)
 material_override = SubResource("StandardMaterial3D_7fcaa")
 use_collision = true
-size = Vector3(102, 4, 1)
+size = Vector3(102, 15.975, 1)
 material = ExtResource("5_66mp1")
 
 [node name="WallSouth" type="CSGBox3D" parent="Geometry/Walling" unique_id=2144333750]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 50.499996)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, 50.499996)
 material_override = SubResource("StandardMaterial3D_mmum6")
 use_collision = true
-size = Vector3(102, 4, 1)
+size = Vector3(102, 15.975, 1)
 material = ExtResource("5_66mp1")
 
 [node name="WallEast" type="CSGBox3D" parent="Geometry/Walling" unique_id=1164414737]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50.499996, 2, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50.499996, 6, 0)
 material_override = SubResource("StandardMaterial3D_x1bf0")
 use_collision = true
-size = Vector3(1, 4, 100)
+size = Vector3(1, 15.975, 100)
 material = ExtResource("5_66mp1")
 
 [node name="WallWest" type="CSGBox3D" parent="Geometry/Walling" unique_id=234225613]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -50.499996, 2, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -50.499996, 6, 0)
 material_override = SubResource("StandardMaterial3D_gp70r")
 use_collision = true
-size = Vector3(1, 4, 100)
+size = Vector3(1, 15.975, 100)
 material = ExtResource("5_66mp1")
 
 [node name="DivSouth1" type="CSGBox3D" parent="Geometry/Walling" unique_id=711571525]
@@ -284,170 +449,891 @@ material = ExtResource("3_oihe3")
 [node name="dumpster2" parent="Geometry/NeonSlum" unique_id=371404932 instance=ExtResource("7_14gy6")]
 transform = Transform3D(0.21749495, 0, -0.8117023, 0, 0.8403361, 0, 0.8117023, 0, 0.21749495, -9.243697, 0, 44.537807)
 
+[node name="@StaticBody3D@75721" type="StaticBody3D" parent="Geometry/NeonSlum/dumpster2" unique_id=2114997321]
+
+[node name="@CollisionShape3D@75720" type="CollisionShape3D" parent="Geometry/NeonSlum/dumpster2/@StaticBody3D@75721" unique_id=1663405640]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.62, 0)
+shape = SubResource("BoxShape3D_lldgs")
+
 [node name="dumpster3" parent="Geometry/NeonSlum" unique_id=1658591398 instance=ExtResource("7_14gy6")]
 transform = Transform3D(0.21749495, 0, -0.8117023, 0, 0.8403361, 0, 0.8117023, 0, 0.21749495, -16.80672, 0, 47.058815)
+
+[node name="@StaticBody3D@75723" type="StaticBody3D" parent="Geometry/NeonSlum/dumpster3" unique_id=1668757128]
+
+[node name="@CollisionShape3D@75722" type="CollisionShape3D" parent="Geometry/NeonSlum/dumpster3/@StaticBody3D@75723" unique_id=768003329]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.62, 0)
+shape = SubResource("BoxShape3D_eivk0")
 
 [node name="holo_billboard2" parent="Geometry/NeonSlum" unique_id=1078359690 instance=ExtResource("8_lsvvn")]
 transform = Transform3D(0.5942074, 0, 0.5942074, 0, 0.8403362, 0, -0.5942074, 0, 0.5942074, -15.126049, 0, 24.369747)
 
+[node name="@StaticBody3D@75725" type="StaticBody3D" parent="Geometry/NeonSlum/holo_billboard2" unique_id=1097905823]
+
+[node name="@CollisionShape3D@75724" type="CollisionShape3D" parent="Geometry/NeonSlum/holo_billboard2/@StaticBody3D@75725" unique_id=199163271]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
+shape = SubResource("BoxShape3D_pkgr1")
+
 [node name="hover_bike2" parent="Geometry/NeonSlum" unique_id=418911936 instance=ExtResource("9_mjxde")]
 transform = Transform3D(0.8403361, 0, 0, 0, 0.8403361, 0, 0, 0, 0.8403361, -23.529411, 0, 36.97479)
+
+[node name="@StaticBody3D@75727" type="StaticBody3D" parent="Geometry/NeonSlum/hover_bike2" unique_id=342809656]
+
+[node name="@CollisionShape3D@75726" type="CollisionShape3D" parent="Geometry/NeonSlum/hover_bike2/@StaticBody3D@75727" unique_id=1568659653]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35749996, 0.022500038)
+shape = SubResource("BoxShape3D_ir0em")
 
 [node name="hover_car2" parent="Geometry/NeonSlum" unique_id=64380564 instance=ExtResource("10_lldgs")]
 transform = Transform3D(-0.42016813, 0, 0.7277525, 0, 0.8403362, 0, -0.7277525, 0, -0.42016813, -40.336132, 3.3613443, 44.537807)
 
+[node name="@StaticBody3D@75729" type="StaticBody3D" parent="Geometry/NeonSlum/hover_car2" unique_id=502362678]
+
+[node name="@CollisionShape3D@75728" type="CollisionShape3D" parent="Geometry/NeonSlum/hover_car2/@StaticBody3D@75729" unique_id=954586417]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5025, 0)
+shape = SubResource("BoxShape3D_wbgcq")
+
 [node name="android_robot2" parent="Geometry/NeonSlum" unique_id=93466766 instance=ExtResource("11_eivk0")]
 transform = Transform3D(-0.5942074, 0, 0.5942074, 0, 0.8403362, 0, -0.5942074, 0, -0.5942074, -2.5210083, 0, 39.495796)
+
+[node name="@StaticBody3D@75731" type="StaticBody3D" parent="Geometry/NeonSlum/android_robot2" unique_id=340234743]
+
+[node name="@CollisionShape3D@75730" type="CollisionShape3D" parent="Geometry/NeonSlum/android_robot2/@StaticBody3D@75731" unique_id=911836347]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0.00999999)
+shape = SubResource("BoxShape3D_g4ceb")
 
 [node name="android_robot3" parent="Geometry/NeonSlum" unique_id=1637810093 instance=ExtResource("11_eivk0")]
 transform = Transform3D(-0.5942074, 0, 0.5942074, 0, 0.8403362, 0, -0.5942074, 0, -0.5942074, 14.285713, 0, 25.210083)
 
+[node name="@StaticBody3D@75733" type="StaticBody3D" parent="Geometry/NeonSlum/android_robot3" unique_id=1756291097]
+
+[node name="@CollisionShape3D@75732" type="CollisionShape3D" parent="Geometry/NeonSlum/android_robot3/@StaticBody3D@75733" unique_id=2043729400]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0.00999999)
+shape = SubResource("BoxShape3D_jbyev")
+
 [node name="android_robot4" parent="Geometry/NeonSlum" unique_id=356239865 instance=ExtResource("11_eivk0")]
 transform = Transform3D(0.81170243, 0, -0.21749495, 0, 0.8403362, 0, 0.21749495, 0, 0.81170243, 16.80672, 0, 25.210083)
+
+[node name="@StaticBody3D@75735" type="StaticBody3D" parent="Geometry/NeonSlum/android_robot4" unique_id=1549996551]
+
+[node name="@CollisionShape3D@75734" type="CollisionShape3D" parent="Geometry/NeonSlum/android_robot4/@StaticBody3D@75735" unique_id=619416765]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0.00999999)
+shape = SubResource("BoxShape3D_stquy")
 
 [node name="arcade_cabinet2" parent="Geometry/NeonSlum" unique_id=383703389 instance=ExtResource("12_pkgr1")]
 transform = Transform3D(0.8403361, 0, 0, 0, 0.8403361, 0, 0, 0, 0.8403361, -12.6050415, 0, 19.327728)
 
+[node name="@StaticBody3D@75737" type="StaticBody3D" parent="Geometry/NeonSlum/arcade_cabinet2" unique_id=813969573]
+
+[node name="@CollisionShape3D@75736" type="CollisionShape3D" parent="Geometry/NeonSlum/arcade_cabinet2/@StaticBody3D@75737" unique_id=511232074]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0.120000035)
+shape = SubResource("BoxShape3D_bbyol")
+
 [node name="delivery_drone2" parent="Geometry/NeonSlum" unique_id=1980186649 instance=ExtResource("13_ir0em")]
 transform = Transform3D(0.8403361, 0, 0, 0, 0.8403361, 0, 0, 0, 0.8403361, -15.126049, 4.20168, 24.369747)
+
+[node name="@StaticBody3D@75739" type="StaticBody3D" parent="Geometry/NeonSlum/delivery_drone2" unique_id=1820420348]
+
+[node name="@CollisionShape3D@75738" type="CollisionShape3D" parent="Geometry/NeonSlum/delivery_drone2/@StaticBody3D@75739" unique_id=1736026469]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.205, 0)
+shape = SubResource("BoxShape3D_qy4wj")
 
 [node name="delivery_drone3" parent="Geometry/NeonSlum" unique_id=314181680 instance=ExtResource("13_ir0em")]
 transform = Transform3D(0.8403361, 0, 0, 0, 0.8403361, 0, 0, 0, 0.8403361, -1.6806722, 3.3613443, 34.45378)
 
+[node name="@StaticBody3D@75741" type="StaticBody3D" parent="Geometry/NeonSlum/delivery_drone3" unique_id=1074457430]
+
+[node name="@CollisionShape3D@75740" type="CollisionShape3D" parent="Geometry/NeonSlum/delivery_drone3/@StaticBody3D@75741" unique_id=1710674782]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.205, 0)
+shape = SubResource("BoxShape3D_5tva5")
+
 [node name="delivery_drone4" parent="Geometry/NeonSlum" unique_id=1049023172 instance=ExtResource("13_ir0em")]
 transform = Transform3D(0.8403361, 0, 0, 0, 0.8403361, 0, 0, 0, 0.8403361, -21.848738, 5.882353, 42.016804)
+
+[node name="@StaticBody3D@75743" type="StaticBody3D" parent="Geometry/NeonSlum/delivery_drone4" unique_id=189421548]
+
+[node name="@CollisionShape3D@75742" type="CollisionShape3D" parent="Geometry/NeonSlum/delivery_drone4/@StaticBody3D@75743" unique_id=1693138714]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.205, 0)
+shape = SubResource("BoxShape3D_lxuvi")
 
 [node name="hydrant_pipe2" parent="Geometry/NeonSlum" unique_id=1245713268 instance=ExtResource("14_wbgcq")]
 transform = Transform3D(0.8403361, 0, 0, 0, 0.8403361, 0, 0, 0, 0.8403361, -7.5630245, 0, 26.890755)
 
+[node name="@StaticBody3D@75745" type="StaticBody3D" parent="Geometry/NeonSlum/hydrant_pipe2" unique_id=503021675]
+
+[node name="@CollisionShape3D@75744" type="CollisionShape3D" parent="Geometry/NeonSlum/hydrant_pipe2/@StaticBody3D@75745" unique_id=499075238]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.38000003, 0)
+shape = SubResource("BoxShape3D_cfo4g")
+
 [node name="hydrant_pipe3" parent="Geometry/NeonSlum" unique_id=1429392477 instance=ExtResource("14_wbgcq")]
 transform = Transform3D(0.8403361, 0, 0, 0, 0.8403361, 0, 0, 0, 0.8403361, 3.3613443, 0, 36.97479)
+
+[node name="@StaticBody3D@75747" type="StaticBody3D" parent="Geometry/NeonSlum/hydrant_pipe3" unique_id=647672190]
+
+[node name="@CollisionShape3D@75746" type="CollisionShape3D" parent="Geometry/NeonSlum/hydrant_pipe3/@StaticBody3D@75747" unique_id=888307125]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.38000003, 0)
+shape = SubResource("BoxShape3D_nqswk")
 
 [node name="hydrant_pipe4" parent="Geometry/NeonSlum" unique_id=1366878133 instance=ExtResource("14_wbgcq")]
 transform = Transform3D(0.8403361, 0, 0, 0, 0.8403361, 0, 0, 0, 0.8403361, -17.647058, 0, 39.495796)
 
+[node name="@StaticBody3D@75749" type="StaticBody3D" parent="Geometry/NeonSlum/hydrant_pipe4" unique_id=1778492089]
+
+[node name="@CollisionShape3D@75748" type="CollisionShape3D" parent="Geometry/NeonSlum/hydrant_pipe4/@StaticBody3D@75749" unique_id=1531744161]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.38000003, 0)
+shape = SubResource("BoxShape3D_0qryi")
+
 [node name="jersey_barrier2" parent="Geometry/NeonSlum" unique_id=499992773 instance=ExtResource("15_g4ceb")]
 transform = Transform3D(0.59420735, 0, 0.5942074, 0, 0.8403362, 0, -0.5942074, 0, 0.59420735, 17.443155, 0, 33.817345)
+
+[node name="@StaticBody3D@75751" type="StaticBody3D" parent="Geometry/NeonSlum/jersey_barrier2" unique_id=598492514]
+
+[node name="@CollisionShape3D@75750" type="CollisionShape3D" parent="Geometry/NeonSlum/jersey_barrier2/@StaticBody3D@75751" unique_id=418001618]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+shape = SubResource("BoxShape3D_j70sq")
 
 [node name="jersey_barrier3" parent="Geometry/NeonSlum" unique_id=904307931 instance=ExtResource("15_g4ceb")]
 transform = Transform3D(0.59420735, 0, 0.5942074, 0, 0.8403362, 0, -0.5942074, 0, 0.59420735, 18.63157, 0, 32.62893)
 
+[node name="@StaticBody3D@75753" type="StaticBody3D" parent="Geometry/NeonSlum/jersey_barrier3" unique_id=2046515415]
+
+[node name="@CollisionShape3D@75752" type="CollisionShape3D" parent="Geometry/NeonSlum/jersey_barrier3/@StaticBody3D@75753" unique_id=252969039]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+shape = SubResource("BoxShape3D_2j3y1")
+
 [node name="jersey_barrier4" parent="Geometry/NeonSlum" unique_id=1656952447 instance=ExtResource("15_g4ceb")]
 transform = Transform3D(0.59420735, 0, 0.5942074, 0, 0.8403362, 0, -0.5942074, 0, 0.59420735, 19.819986, 0, 31.440516)
+
+[node name="@StaticBody3D@75755" type="StaticBody3D" parent="Geometry/NeonSlum/jersey_barrier4" unique_id=1366888517]
+
+[node name="@CollisionShape3D@75754" type="CollisionShape3D" parent="Geometry/NeonSlum/jersey_barrier4/@StaticBody3D@75755" unique_id=890256945]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+shape = SubResource("BoxShape3D_j81am")
 
 [node name="jersey_barrier5" parent="Geometry/NeonSlum" unique_id=1325550589 instance=ExtResource("15_g4ceb")]
 transform = Transform3D(0.59420735, 0, 0.5942074, 0, 0.8403362, 0, -0.5942074, 0, 0.59420735, 21.008402, 0, 30.252098)
 
+[node name="@StaticBody3D@75757" type="StaticBody3D" parent="Geometry/NeonSlum/jersey_barrier5" unique_id=250550132]
+
+[node name="@CollisionShape3D@75756" type="CollisionShape3D" parent="Geometry/NeonSlum/jersey_barrier5/@StaticBody3D@75757" unique_id=528454317]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+shape = SubResource("BoxShape3D_fauyr")
+
 [node name="jersey_barrier6" parent="Geometry/NeonSlum" unique_id=435971953 instance=ExtResource("15_g4ceb")]
 transform = Transform3D(0.59420735, 0, 0.5942074, 0, 0.8403362, 0, -0.5942074, 0, 0.59420735, 23.385231, 0, 27.87527)
+
+[node name="@StaticBody3D@75759" type="StaticBody3D" parent="Geometry/NeonSlum/jersey_barrier6" unique_id=1194471215]
+
+[node name="@CollisionShape3D@75758" type="CollisionShape3D" parent="Geometry/NeonSlum/jersey_barrier6/@StaticBody3D@75759" unique_id=310058540]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+shape = SubResource("BoxShape3D_mou2f")
 
 [node name="jersey_barrier7" parent="Geometry/NeonSlum" unique_id=201399855 instance=ExtResource("15_g4ceb")]
 transform = Transform3D(0.59420735, 0, 0.5942074, 0, 0.8403362, 0, -0.5942074, 0, 0.59420735, 22.196815, 0, 29.063686)
 
+[node name="@StaticBody3D@75761" type="StaticBody3D" parent="Geometry/NeonSlum/jersey_barrier7" unique_id=1384802010]
+
+[node name="@CollisionShape3D@75760" type="CollisionShape3D" parent="Geometry/NeonSlum/jersey_barrier7/@StaticBody3D@75761" unique_id=1300413396]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+shape = SubResource("BoxShape3D_0blta")
+
 [node name="jersey_barrier8" parent="Geometry/NeonSlum" unique_id=401306947 instance=ExtResource("15_g4ceb")]
 transform = Transform3D(0.59420735, 0, 0.5942074, 0, 0.8403362, 0, -0.5942074, 0, 0.59420735, 24.573647, 0, 26.686853)
+
+[node name="@StaticBody3D@75763" type="StaticBody3D" parent="Geometry/NeonSlum/jersey_barrier8" unique_id=1106264159]
+
+[node name="@CollisionShape3D@75762" type="CollisionShape3D" parent="Geometry/NeonSlum/jersey_barrier8/@StaticBody3D@75763" unique_id=1344321762]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+shape = SubResource("BoxShape3D_jhe7h")
 
 [node name="neon_sign_vertical2" parent="Geometry/NeonSlum" unique_id=1978178981 instance=ExtResource("16_jbyev")]
 transform = Transform3D(0.8403361, 0, 0, 0, 0.8403361, 0, 0, 0, 0.8403361, 37.4646, 6.970921, 31.932772)
 
+[node name="@StaticBody3D@75765" type="StaticBody3D" parent="Geometry/NeonSlum/neon_sign_vertical2" unique_id=925278906]
+
+[node name="@CollisionShape3D@75764" type="CollisionShape3D" parent="Geometry/NeonSlum/neon_sign_vertical2/@StaticBody3D@75765" unique_id=248659535]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0125, 0.0275)
+shape = SubResource("BoxShape3D_6o5lo")
+
 [node name="noodle_shop2" parent="Geometry/NeonSlum" unique_id=226907269 instance=ExtResource("17_stquy")]
 transform = Transform3D(0.8403361, 0, 0, 0, 0.8403361, 0, 0, 0, 0.8403361, 20.168066, 0, 20.168066)
+
+[node name="@StaticBody3D@75767" type="StaticBody3D" parent="Geometry/NeonSlum/noodle_shop2" unique_id=739515847]
+
+[node name="@CollisionShape3D@75766" type="CollisionShape3D" parent="Geometry/NeonSlum/noodle_shop2/@StaticBody3D@75767" unique_id=1673703446]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5999999, 0.25)
+shape = SubResource("BoxShape3D_b8kx1")
 
 [node name="noodle_shop3" parent="Geometry/NeonSlum" unique_id=1785483649 instance=ExtResource("17_stquy")]
 transform = Transform3D(0.8403361, 0, 0, 0, 0.8403361, 0, 0, 0, 0.8403361, 23.529411, 0, 20.168066)
 
+[node name="@StaticBody3D@75769" type="StaticBody3D" parent="Geometry/NeonSlum/noodle_shop3" unique_id=565094049]
+
+[node name="@CollisionShape3D@75768" type="CollisionShape3D" parent="Geometry/NeonSlum/noodle_shop3/@StaticBody3D@75769" unique_id=583978132]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5999999, 0.25)
+shape = SubResource("BoxShape3D_lfokx")
+
 [node name="noodle_shop4" parent="Geometry/NeonSlum" unique_id=1037505759 instance=ExtResource("17_stquy")]
 transform = Transform3D(-0.21749498, 0, 0.8117024, 0, 0.8403362, 0, -0.8117024, 0, -0.21749498, -2.9263542, 0, 46.161217)
+
+[node name="@StaticBody3D@75771" type="StaticBody3D" parent="Geometry/NeonSlum/noodle_shop4" unique_id=489504410]
+
+[node name="@CollisionShape3D@75770" type="CollisionShape3D" parent="Geometry/NeonSlum/noodle_shop4/@StaticBody3D@75771" unique_id=1641782494]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5999999, 0.25)
+shape = SubResource("BoxShape3D_7w1ep")
 
 [node name="noodle_shop5" parent="Geometry/NeonSlum" unique_id=1220611025 instance=ExtResource("17_stquy")]
 transform = Transform3D(-0.21749498, 0, 0.8117024, 0, 0.8403362, 0, -0.8117024, 0, -0.21749498, -3.7963345, 0, 42.91441)
 
+[node name="@StaticBody3D@75773" type="StaticBody3D" parent="Geometry/NeonSlum/noodle_shop5" unique_id=1472938249]
+
+[node name="@CollisionShape3D@75772" type="CollisionShape3D" parent="Geometry/NeonSlum/noodle_shop5/@StaticBody3D@75773" unique_id=940656982]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5999999, 0.25)
+shape = SubResource("BoxShape3D_0fnk2")
+
 [node name="power_generator2" parent="Geometry/NeonSlum" unique_id=1440212051 instance=ExtResource("18_bbyol")]
 transform = Transform3D(0.8403361, 0, 0, 0, 0.8403361, 0, 0, 0, 0.8403361, 19.32773, 0, 42.85714)
+
+[node name="@StaticBody3D@75775" type="StaticBody3D" parent="Geometry/NeonSlum/power_generator2" unique_id=2103885689]
+
+[node name="@CollisionShape3D@75774" type="CollisionShape3D" parent="Geometry/NeonSlum/power_generator2/@StaticBody3D@75775" unique_id=1030555411]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0.0150000155)
+shape = SubResource("BoxShape3D_dtc0a")
 
 [node name="ramen_cart2" parent="Geometry/NeonSlum" unique_id=1297430653 instance=ExtResource("19_qy4wj")]
 transform = Transform3D(0.42016804, 0, 0.7277525, 0, 0.8403362, 0, -0.7277525, 0, 0.42016804, 8.40336, 0, 31.092436)
 
+[node name="@StaticBody3D@75777" type="StaticBody3D" parent="Geometry/NeonSlum/ramen_cart2" unique_id=1102144238]
+
+[node name="@CollisionShape3D@75776" type="CollisionShape3D" parent="Geometry/NeonSlum/ramen_cart2/@StaticBody3D@75777" unique_id=383663957]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.96999997, 0.125)
+shape = SubResource("BoxShape3D_rp3xh")
+
 [node name="rooftop_ac2" parent="Geometry/NeonSlum" unique_id=685065260 instance=ExtResource("20_5tva5")]
 transform = Transform3D(0.8403361, 0, 0, 0, 0.8403361, 0, 0, 0, 0.8403361, 37.296467, 10.042017, 43.418488)
+
+[node name="@StaticBody3D@75779" type="StaticBody3D" parent="Geometry/NeonSlum/rooftop_ac2" unique_id=680210626]
+
+[node name="@CollisionShape3D@75778" type="CollisionShape3D" parent="Geometry/NeonSlum/rooftop_ac2/@StaticBody3D@75779" unique_id=1542008834]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0.012499988)
+shape = SubResource("BoxShape3D_vjiex")
 
 [node name="server_rack2" parent="Geometry/NeonSlum" unique_id=962184310 instance=ExtResource("21_lxuvi")]
 transform = Transform3D(0.8403361, 0, 0, 0, 0.8403361, 0, 0, 0, 0.8403361, 26.050419, 0, 21.008402)
 
+[node name="@StaticBody3D@75781" type="StaticBody3D" parent="Geometry/NeonSlum/server_rack2" unique_id=1272929016]
+
+[node name="@CollisionShape3D@75780" type="CollisionShape3D" parent="Geometry/NeonSlum/server_rack2/@StaticBody3D@75781" unique_id=579772230]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0.012499988)
+shape = SubResource("BoxShape3D_0ihis")
+
 [node name="server_rack3" parent="Geometry/NeonSlum" unique_id=283835858 instance=ExtResource("21_lxuvi")]
 transform = Transform3D(0.8403361, 0, 0, 0, 0.8403361, 0, 0, 0, 0.8403361, 26.890755, 0, 21.008402)
+
+[node name="@StaticBody3D@75783" type="StaticBody3D" parent="Geometry/NeonSlum/server_rack3" unique_id=126316930]
+
+[node name="@CollisionShape3D@75782" type="CollisionShape3D" parent="Geometry/NeonSlum/server_rack3/@StaticBody3D@75783" unique_id=1491612384]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0.012499988)
+shape = SubResource("BoxShape3D_km6ji")
 
 [node name="server_rack4" parent="Geometry/NeonSlum" unique_id=860409677 instance=ExtResource("21_lxuvi")]
 transform = Transform3D(0.8403361, 0, 0, 0, 0.8403361, 0, 0, 0, 0.8403361, 27.73109, 0, 21.008402)
 
+[node name="@StaticBody3D@75785" type="StaticBody3D" parent="Geometry/NeonSlum/server_rack4" unique_id=1377360308]
+
+[node name="@CollisionShape3D@75784" type="CollisionShape3D" parent="Geometry/NeonSlum/server_rack4/@StaticBody3D@75785" unique_id=84147017]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0.012499988)
+shape = SubResource("BoxShape3D_4q7q8")
+
 [node name="street_lamp2" parent="Geometry/NeonSlum" unique_id=586042162 instance=ExtResource("22_cfo4g")]
 transform = Transform3D(0.8403361, 0, 0, 0, 0.8403361, 0, 0, 0, 0.8403361, 15.126049, 0, 26.050419)
+
+[node name="@StaticBody3D@75787" type="StaticBody3D" parent="Geometry/NeonSlum/street_lamp2" unique_id=892597606]
+
+[node name="@CollisionShape3D@75786" type="CollisionShape3D" parent="Geometry/NeonSlum/street_lamp2/@StaticBody3D@75787" unique_id=1958466695]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.275, 0.51000005)
+shape = SubResource("BoxShape3D_x1r43")
 
 [node name="street_lamp3" parent="Geometry/NeonSlum" unique_id=346731456 instance=ExtResource("22_cfo4g")]
 transform = Transform3D(-0.42016813, 0, -0.7277525, 0, 0.8403362, 0, 0.7277525, 0, -0.42016813, 21.848738, 0, 41.176468)
 
+[node name="@StaticBody3D@75789" type="StaticBody3D" parent="Geometry/NeonSlum/street_lamp3" unique_id=2061366791]
+
+[node name="@CollisionShape3D@75788" type="CollisionShape3D" parent="Geometry/NeonSlum/street_lamp3/@StaticBody3D@75789" unique_id=1089357933]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.275, 0.51000005)
+shape = SubResource("BoxShape3D_g1lv1")
+
 [node name="street_lamp4" parent="Geometry/NeonSlum" unique_id=1799418470 instance=ExtResource("22_cfo4g")]
 transform = Transform3D(-0.42016813, 0, -0.7277525, 0, 0.8403362, 0, 0.7277525, 0, -0.42016813, 31.932772, 0, 30.252098)
+
+[node name="@StaticBody3D@75791" type="StaticBody3D" parent="Geometry/NeonSlum/street_lamp4" unique_id=1981305541]
+
+[node name="@CollisionShape3D@75790" type="CollisionShape3D" parent="Geometry/NeonSlum/street_lamp4/@StaticBody3D@75791" unique_id=1764882035]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.275, 0.51000005)
+shape = SubResource("BoxShape3D_n4dh3")
 
 [node name="street_lamp5" parent="Geometry/NeonSlum" unique_id=526990505 instance=ExtResource("22_cfo4g")]
 transform = Transform3D(-0.7277524, 0, 0.42016813, 0, 0.8403361, 0, -0.42016813, 0, -0.7277524, -5.0420165, 0, 33.61344)
 
+[node name="@StaticBody3D@75793" type="StaticBody3D" parent="Geometry/NeonSlum/street_lamp5" unique_id=2119469636]
+
+[node name="@CollisionShape3D@75792" type="CollisionShape3D" parent="Geometry/NeonSlum/street_lamp5/@StaticBody3D@75793" unique_id=2087821579]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.275, 0.51000005)
+shape = SubResource("BoxShape3D_3d04y")
+
 [node name="street_lamp6" parent="Geometry/NeonSlum" unique_id=1849409138 instance=ExtResource("22_cfo4g")]
 transform = Transform3D(-0.7277524, 0, 0.42016813, 0, 0.8403361, 0, -0.42016813, 0, -0.7277524, -27.73109, 0, 47.05882)
+
+[node name="@StaticBody3D@75795" type="StaticBody3D" parent="Geometry/NeonSlum/street_lamp6" unique_id=380518170]
+
+[node name="@CollisionShape3D@75794" type="CollisionShape3D" parent="Geometry/NeonSlum/street_lamp6/@StaticBody3D@75795" unique_id=1130600246]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.275, 0.51000005)
+shape = SubResource("BoxShape3D_c8m38")
 
 [node name="street_lamp7" parent="Geometry/NeonSlum" unique_id=59265910 instance=ExtResource("22_cfo4g")]
 transform = Transform3D(-0.7277524, 0, 0.42016813, 0, 0.8403361, 0, -0.42016813, 0, -0.7277524, -33.61344, 0, 24.369743)
 
+[node name="@StaticBody3D@75797" type="StaticBody3D" parent="Geometry/NeonSlum/street_lamp7" unique_id=528960181]
+
+[node name="@CollisionShape3D@75796" type="CollisionShape3D" parent="Geometry/NeonSlum/street_lamp7/@StaticBody3D@75797" unique_id=761171036]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.275, 0.51000005)
+shape = SubResource("BoxShape3D_e11h3")
+
 [node name="tower_block2" parent="Geometry/NeonSlum" unique_id=1009278129 instance=ExtResource("23_nqswk")]
 transform = Transform3D(0.8403361, 0, 0, 0, 0.8403361, 0, 0, 0, 0.8403361, 13.445377, 0, 21.008402)
 
+[node name="@StaticBody3D@75799" type="StaticBody3D" parent="Geometry/NeonSlum/tower_block2" unique_id=302888919]
+
+[node name="@CollisionShape3D@75798" type="CollisionShape3D" parent="Geometry/NeonSlum/tower_block2/@StaticBody3D@75799" unique_id=1617552725]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7, 0)
+shape = SubResource("BoxShape3D_w0qd0")
+
 [node name="tower_block3" parent="Geometry/NeonSlum" unique_id=1707832659 instance=ExtResource("23_nqswk")]
-transform = Transform3D(1.2605041, 0, 0, 0, 0.42016804, 0, 0, 0, 0.8403361, 31.092436, 0, 21.008402)
+transform = Transform3D(0.891311, 0, -0.5942073, 0, 0.4201681, 0, 0.89131105, 0, 0.5942074, 43.697475, 0, 21.848738)
+
+[node name="@StaticBody3D@75801" type="StaticBody3D" parent="Geometry/NeonSlum/tower_block3" unique_id=1258525299]
+
+[node name="@CollisionShape3D@75800" type="CollisionShape3D" parent="Geometry/NeonSlum/tower_block3/@StaticBody3D@75801" unique_id=1720135863]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7, 0)
+shape = SubResource("BoxShape3D_h4jnt")
 
 [node name="tower_block4" parent="Geometry/NeonSlum" unique_id=976799093 instance=ExtResource("23_nqswk")]
 transform = Transform3D(0.21749504, 0, -0.8117024, 0, 0.5042017, 0, 0.8117024, 0, 0.21749504, 41.176468, 0, 36.134453)
 
+[node name="@StaticBody3D@75803" type="StaticBody3D" parent="Geometry/NeonSlum/tower_block4" unique_id=782421245]
+
+[node name="@CollisionShape3D@75802" type="CollisionShape3D" parent="Geometry/NeonSlum/tower_block4/@StaticBody3D@75803" unique_id=226544729]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7, 0)
+shape = SubResource("BoxShape3D_0sdlh")
+
 [node name="tower_block5" parent="Geometry/NeonSlum" unique_id=1263275845 instance=ExtResource("23_nqswk")]
 transform = Transform3D(0.77246946, 0, 0.5942073, 0, 0.33613446, 0, 0.7724696, 0, -0.5942074, -14.789914, 0, 42.016804)
+
+[node name="@StaticBody3D@75805" type="StaticBody3D" parent="Geometry/NeonSlum/tower_block5" unique_id=1910827516]
+
+[node name="@CollisionShape3D@75804" type="CollisionShape3D" parent="Geometry/NeonSlum/tower_block5/@StaticBody3D@75805" unique_id=2125780594]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7, 0)
+shape = SubResource("BoxShape3D_q3aku")
 
 [node name="tower_block6" parent="Geometry/NeonSlum" unique_id=1257763653 instance=ExtResource("23_nqswk")]
 transform = Transform3D(-1.6386553, 0, 0, 0, 0.42016804, 0, 0, 0, 0.8403361, -28.487394, 0, 21.008402)
 
+[node name="@StaticBody3D@75807" type="StaticBody3D" parent="Geometry/NeonSlum/tower_block6" unique_id=2016609976]
+
+[node name="@CollisionShape3D@75806" type="CollisionShape3D" parent="Geometry/NeonSlum/tower_block6/@StaticBody3D@75807" unique_id=546020254]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7, 0)
+shape = SubResource("BoxShape3D_fa0ws")
+
 [node name="tower_block7" parent="Geometry/NeonSlum" unique_id=562610449 instance=ExtResource("23_nqswk")]
 transform = Transform3D(0.34696633, 0, 0.9915996, 0, 0.5042017, 0, 1.2948956, 0, -0.26569837, -41.596638, 0, 36.134453)
+
+[node name="@StaticBody3D@75809" type="StaticBody3D" parent="Geometry/NeonSlum/tower_block7" unique_id=1830770030]
+
+[node name="@CollisionShape3D@75808" type="CollisionShape3D" parent="Geometry/NeonSlum/tower_block7/@StaticBody3D@75809" unique_id=1306204557]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7, 0)
+shape = SubResource("BoxShape3D_oua6x")
 
 [node name="traffic_hologram2" parent="Geometry/NeonSlum" unique_id=1637910238 instance=ExtResource("24_0qryi")]
 transform = Transform3D(0.8403361, 0, 0, 0, 0.8403361, 0, 0, 0, 0.8403361, 13.445377, 0, 46.218483)
 
+[node name="@StaticBody3D@75811" type="StaticBody3D" parent="Geometry/NeonSlum/traffic_hologram2" unique_id=69879946]
+
+[node name="@CollisionShape3D@75810" type="CollisionShape3D" parent="Geometry/NeonSlum/traffic_hologram2/@StaticBody3D@75811" unique_id=1556923990]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0.0225)
+shape = SubResource("BoxShape3D_yoa6u")
+
 [node name="trash_bin2" parent="Geometry/NeonSlum" unique_id=2128532420 instance=ExtResource("25_j70sq")]
 transform = Transform3D(0.8403361, 0, 0, 0, 0.8403361, 0, 0, 0, 0.8403361, 31.932772, 0, 42.016804)
+
+[node name="@StaticBody3D@75813" type="StaticBody3D" parent="Geometry/NeonSlum/trash_bin2" unique_id=1628265875]
+
+[node name="@CollisionShape3D@75812" type="CollisionShape3D" parent="Geometry/NeonSlum/trash_bin2/@StaticBody3D@75813" unique_id=1841088753]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.53999996, 0.004999995)
+shape = SubResource("BoxShape3D_fp115")
 
 [node name="vending_kiosk2" parent="Geometry/NeonSlum" unique_id=1076281645 instance=ExtResource("26_2j3y1")]
 transform = Transform3D(0.8403361, 0, 0, 0, 0.8403361, 0, 0, 0, 0.8403361, 16.80672, 0, 21.008402)
 
+[node name="@StaticBody3D@75815" type="StaticBody3D" parent="Geometry/NeonSlum/vending_kiosk2" unique_id=1780135610]
+
+[node name="@CollisionShape3D@75814" type="CollisionShape3D" parent="Geometry/NeonSlum/vending_kiosk2/@StaticBody3D@75815" unique_id=1085431607]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
+shape = SubResource("BoxShape3D_lctkd")
+
 [node name="neon_sign_bar2" parent="Geometry/NeonSlum" unique_id=390280268 instance=ExtResource("27_j81am")]
 transform = Transform3D(0.7277525, 0, 0.4201681, 0, 0.8403362, 0, -0.4201681, 0, 0.7277525, -17.447021, 6.7226887, 29.234787)
+
+[node name="@StaticBody3D@75817" type="StaticBody3D" parent="Geometry/NeonSlum/neon_sign_bar2" unique_id=1868130472]
+
+[node name="@CollisionShape3D@75816" type="CollisionShape3D" parent="Geometry/NeonSlum/neon_sign_bar2/@StaticBody3D@75817" unique_id=91697496]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.425, -0.0075000003)
+shape = SubResource("BoxShape3D_0yrtj")
 
 [node name="scifi_21_quad_rotor_drone" parent="Geometry/NeonSlum" unique_id=2059402726 instance=ExtResource("28_lldgs")]
 transform = Transform3D(0.8403361, 0, 0, 0, 0.8403361, 0, 0, 0, 0.8403361, 24.369747, 1.6806722, 42.85714)
 
+[node name="@StaticBody3D@75819" type="StaticBody3D" parent="Geometry/NeonSlum/scifi_21_quad_rotor_drone" unique_id=1577930634]
+
+[node name="@CollisionShape3D@75818" type="CollisionShape3D" parent="Geometry/NeonSlum/scifi_21_quad_rotor_drone/@StaticBody3D@75819" unique_id=541279032]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.13186699, 0)
+shape = SubResource("BoxShape3D_po1hw")
+
 [node name="scifi_90_sky_taxi" parent="Geometry/NeonSlum" unique_id=1451919515 instance=ExtResource("29_eivk0")]
 transform = Transform3D(1.0240072, -0.08576523, 2.5864067, 0.59469575, 2.0533414, -0.10316691, -2.6001945, 0.43584788, 0.99498206, 28.571426, 1.6806722, 45.378147)
+
+[node name="@StaticBody3D@75821" type="StaticBody3D" parent="Geometry/NeonSlum/scifi_90_sky_taxi" unique_id=79511904]
+
+[node name="@CollisionShape3D@75820" type="CollisionShape3D" parent="Geometry/NeonSlum/scifi_90_sky_taxi/@StaticBody3D@75821" unique_id=1545558719]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.225, 0)
+shape = SubResource("BoxShape3D_aaylq")
 
 [node name="Sketchfab_Scene" parent="Geometry/NeonSlum" unique_id=391830580 instance=ExtResource("30_pkgr1")]
 transform = Transform3D(0.8403361, 0, 0, 0, 0.8403361, 0, 0, 0, 0.8403361, 24.369747, 0.28307778, 34.45378)
 
+[node name="@StaticBody3D@75823" type="StaticBody3D" parent="Geometry/NeonSlum/Sketchfab_Scene" unique_id=353255707]
+
+[node name="@CollisionShape3D@75822" type="CollisionShape3D" parent="Geometry/NeonSlum/Sketchfab_Scene/@StaticBody3D@75823" unique_id=198625944]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1938326, 0)
+shape = SubResource("BoxShape3D_d3jl2")
+
 [node name="Sketchfab_Scene2" parent="Geometry/NeonSlum" unique_id=822612449 instance=ExtResource("30_pkgr1")]
 transform = Transform3D(0.8403361, 0, 0, 0, 0.8403361, 0, 0, 0, 0.8403361, -43.697475, 0.28307778, 22.689074)
+
+[node name="@StaticBody3D@75825" type="StaticBody3D" parent="Geometry/NeonSlum/Sketchfab_Scene2" unique_id=1016539885]
+
+[node name="@CollisionShape3D@75824" type="CollisionShape3D" parent="Geometry/NeonSlum/Sketchfab_Scene2/@StaticBody3D@75825" unique_id=166230906]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1938326, 0)
+shape = SubResource("BoxShape3D_nu4r4")
 
 [node name="scifi_21_quad_rotor_drone2" parent="Geometry/NeonSlum" unique_id=1709606194 instance=ExtResource("28_lldgs")]
 transform = Transform3D(0.8403361, 0, 0, 0, 0.8403361, 0, 0, 0, 0.8403361, 28.571426, 3.3613443, 36.134453)
 
-[node name="LowWalls" type="Node3D" parent="." unique_id=1409524719]
+[node name="@StaticBody3D@75827" type="StaticBody3D" parent="Geometry/NeonSlum/scifi_21_quad_rotor_drone2" unique_id=1331832064]
+
+[node name="@CollisionShape3D@75826" type="CollisionShape3D" parent="Geometry/NeonSlum/scifi_21_quad_rotor_drone2/@StaticBody3D@75827" unique_id=28777302]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.13186699, 0)
+shape = SubResource("BoxShape3D_sgqgp")
+
+[node name="BioLab" type="Node3D" parent="Geometry" unique_id=207692724]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.092436, 0, -17.647058)
+
+[node name="LowWalls" type="Node3D" parent="Geometry/BioLab" unique_id=576277095]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.201681, 0, -15.126047)
+
+[node name="LowWall1" type="CSGBox3D" parent="Geometry/BioLab/LowWalls" unique_id=2065169031]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0.96602786, 4)
+use_collision = true
+size = Vector3(8, 1.9320557, 0.8)
+material = ExtResource("31_ir0em")
+
+[node name="GlowTrim" type="Node3D" parent="Geometry/BioLab/LowWalls/LowWall1" unique_id=521118510]
+script = ExtResource("32_wbgcq")
+color = Color(6.545782e-06, 0.711364, 0.22371769, 1)
+light_energy = 0.9
+light_range = 5.5
+
+[node name="LowWall2" type="CSGBox3D" parent="Geometry/BioLab/LowWalls" unique_id=2123926641]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.86839604, 4)
+use_collision = true
+size = Vector3(8, 1.736792, 0.8)
+material = ExtResource("31_ir0em")
+
+[node name="GlowTrim" type="Node3D" parent="Geometry/BioLab/LowWalls/LowWall2" unique_id=2002603613]
+script = ExtResource("32_wbgcq")
+color = Color(6.545782e-06, 0.711364, 0.22371769, 1)
+light_energy = 0.9
+light_range = 5.5
+
+[node name="LowWall3" type="CSGBox3D" parent="Geometry/BioLab/LowWalls" unique_id=835109769]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0957276, -18)
+use_collision = true
+size = Vector3(12, 2.1914551, 0.8)
+material = ExtResource("31_ir0em")
+
+[node name="GlowTrim" type="Node3D" parent="Geometry/BioLab/LowWalls/LowWall3" unique_id=1952348214]
+script = ExtResource("32_wbgcq")
+color = Color(6.545782e-06, 0.711364, 0.22371769, 1)
+light_energy = 0.9
+light_range = 6.5
+
+[node name="LowWall4" type="CSGBox3D" parent="Geometry/BioLab/LowWalls" unique_id=430760521]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0.99883425, -9)
+use_collision = true
+size = Vector3(0.8, 1.9976685, 10)
+material = ExtResource("31_ir0em")
+
+[node name="GlowTrim" type="Node3D" parent="Geometry/BioLab/LowWalls/LowWall4" unique_id=1753281309]
+script = ExtResource("32_wbgcq")
+color = Color(6.545782e-06, 0.711364, 0.22371769, 1)
+light_energy = 0.9
+light_range = 5.5
+
+[node name="LowWall5" type="CSGBox3D" parent="Geometry/BioLab/LowWalls" unique_id=1855379444]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0.789972, -5)
+use_collision = true
+size = Vector3(0.8, 1.5799439, 8)
+material = ExtResource("31_ir0em")
+
+[node name="GlowTrim" type="Node3D" parent="Geometry/BioLab/LowWalls/LowWall5" unique_id=1925611029]
+script = ExtResource("32_wbgcq")
+color = Color(6.545782e-06, 0.711364, 0.22371769, 1)
+light_energy = 0.9
+light_range = 5.5
+
+[node name="LowWall6" type="CSGBox3D" parent="Geometry/BioLab/LowWalls" unique_id=2006361639]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 0.9375855, 14)
+use_collision = true
+size = Vector3(8, 1.875171, 0.8)
+material = ExtResource("31_ir0em")
+
+[node name="GlowTrim" type="Node3D" parent="Geometry/BioLab/LowWalls/LowWall6" unique_id=663710677]
+script = ExtResource("32_wbgcq")
+color = Color(6.545782e-06, 0.711364, 0.22371769, 1)
+light_energy = 0.9
+light_range = 5.5
+
+[node name="LowWall7" type="CSGBox3D" parent="Geometry/BioLab/LowWalls" unique_id=1060015435]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.638653, 0.83940434, 14)
+use_collision = true
+size = Vector3(8, 1.6788086, 0.8)
+material = ExtResource("31_ir0em")
+
+[node name="GlowTrim" type="Node3D" parent="Geometry/BioLab/LowWalls/LowWall7" unique_id=1887617639]
+script = ExtResource("32_wbgcq")
+color = Color(6.545782e-06, 0.711364, 0.22371769, 1)
+light_energy = 0.9
+light_range = 5.5
+
+[node name="SpikeTraps" type="Node3D" parent="Geometry/BioLab" unique_id=858869471]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.201681, 0, -15.126047)
+
+[node name="West_m21_m2" parent="Geometry/BioLab/SpikeTraps" unique_id=540101555 instance=ExtResource("33_g4ceb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 0, -2)
+
+[node name="West_m21_0" parent="Geometry/BioLab/SpikeTraps" unique_id=236494575 instance=ExtResource("33_g4ceb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 0, 0)
+
+[node name="West_m21_2" parent="Geometry/BioLab/SpikeTraps" unique_id=481369287 instance=ExtResource("33_g4ceb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 0, 2)
+
+[node name="West_m19_m2" parent="Geometry/BioLab/SpikeTraps" unique_id=2135946877 instance=ExtResource("33_g4ceb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19, 0, -2)
+
+[node name="West_m19_0" parent="Geometry/BioLab/SpikeTraps" unique_id=1025039052 instance=ExtResource("33_g4ceb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19, 0, 0)
+
+[node name="West_m19_2" parent="Geometry/BioLab/SpikeTraps" unique_id=1810544141 instance=ExtResource("33_g4ceb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19, 0, 2)
+
+[node name="West_m17_m2" parent="Geometry/BioLab/SpikeTraps" unique_id=871955084 instance=ExtResource("33_g4ceb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 0, -2)
+
+[node name="West_m17_0" parent="Geometry/BioLab/SpikeTraps" unique_id=1801942180 instance=ExtResource("33_g4ceb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 0, 0)
+
+[node name="West_m17_2" parent="Geometry/BioLab/SpikeTraps" unique_id=1404688042 instance=ExtResource("33_g4ceb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 0, 2)
+
+[node name="East_17_m14" parent="Geometry/BioLab/SpikeTraps" unique_id=190566312 instance=ExtResource("33_g4ceb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0, -14)
+
+[node name="East_17_m12" parent="Geometry/BioLab/SpikeTraps" unique_id=1141207443 instance=ExtResource("33_g4ceb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0, -12)
+cycle_offset = 0.25
+
+[node name="East_17_m10" parent="Geometry/BioLab/SpikeTraps" unique_id=1045680634 instance=ExtResource("33_g4ceb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0, -10)
+cycle_offset = 0.5
+
+[node name="East_19_m14" parent="Geometry/BioLab/SpikeTraps" unique_id=1899399353 instance=ExtResource("33_g4ceb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19, 0, -14)
+cycle_offset = 0.5
+
+[node name="East_19_m12" parent="Geometry/BioLab/SpikeTraps" unique_id=1526142240 instance=ExtResource("33_g4ceb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19, 0, -12)
+cycle_offset = 0.75
+
+[node name="East_19_m10" parent="Geometry/BioLab/SpikeTraps" unique_id=1502080562 instance=ExtResource("33_g4ceb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19, 0, -10)
+
+[node name="East_21_m14" parent="Geometry/BioLab/SpikeTraps" unique_id=85624274 instance=ExtResource("33_g4ceb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 0, -14)
+
+[node name="East_21_m12" parent="Geometry/BioLab/SpikeTraps" unique_id=1219141462 instance=ExtResource("33_g4ceb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 0, -12)
+cycle_offset = 1.25
+
+[node name="East_21_m10" parent="Geometry/BioLab/SpikeTraps" unique_id=45654285 instance=ExtResource("33_g4ceb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 0, -10)
+cycle_offset = 1.5
+
+[node name="Path_m13" parent="Geometry/BioLab/SpikeTraps" unique_id=506545270 instance=ExtResource("33_g4ceb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 0, 9)
+
+[node name="Path_m11" parent="Geometry/BioLab/SpikeTraps" unique_id=580448710 instance=ExtResource("33_g4ceb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 0, 9)
+
+[node name="Path_11" parent="Geometry/BioLab/SpikeTraps" unique_id=1293142196 instance=ExtResource("33_g4ceb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0, 9)
+
+[node name="Path_13" parent="Geometry/BioLab/SpikeTraps" unique_id=1296785377 instance=ExtResource("33_g4ceb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0, 9)
+
+[node name="Center1" parent="Geometry/BioLab/SpikeTraps" unique_id=1305002701 instance=ExtResource("33_g4ceb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -2)
+
+[node name="Center2" parent="Geometry/BioLab/SpikeTraps" unique_id=1075665000 instance=ExtResource("33_g4ceb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -2)
+
+[node name="Center3" parent="Geometry/BioLab/SpikeTraps" unique_id=1452183117 instance=ExtResource("33_g4ceb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -12)
+
+[node name="Center4" parent="Geometry/BioLab/SpikeTraps" unique_id=776462643 instance=ExtResource("33_g4ceb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -12)
+
+[node name="LowWalls2" type="Node3D" parent="Geometry/BioLab" unique_id=584517465]
+transform = Transform3D(-4.3711385e-08, 0, 1, 0, 1, 0, -1, 0, -4.3711385e-08, 3.3613453, 0, 7.5630293)
+
+[node name="LowWall1" type="CSGBox3D" parent="Geometry/BioLab/LowWalls2" unique_id=1430472335]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0.96602786, 4)
+use_collision = true
+size = Vector3(8, 1.9320557, 0.8)
+material = ExtResource("31_ir0em")
+
+[node name="GlowTrim" type="Node3D" parent="Geometry/BioLab/LowWalls2/LowWall1" unique_id=1082750086]
+script = ExtResource("32_wbgcq")
+color = Color(6.545782e-06, 0.711364, 0.22371769, 1)
+light_energy = 0.9
+light_range = 5.5
+
+[node name="LowWall2" type="CSGBox3D" parent="Geometry/BioLab/LowWalls2" unique_id=86005463]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.86839604, 4)
+use_collision = true
+size = Vector3(8, 1.736792, 0.8)
+material = ExtResource("31_ir0em")
+
+[node name="GlowTrim" type="Node3D" parent="Geometry/BioLab/LowWalls2/LowWall2" unique_id=69020878]
+script = ExtResource("32_wbgcq")
+color = Color(6.545782e-06, 0.711364, 0.22371769, 1)
+light_energy = 0.9
+light_range = 5.5
+
+[node name="LowWall3" type="CSGBox3D" parent="Geometry/BioLab/LowWalls2" unique_id=767074784]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0957276, -18)
+use_collision = true
+size = Vector3(12, 2.1914551, 0.8)
+material = ExtResource("31_ir0em")
+
+[node name="GlowTrim" type="Node3D" parent="Geometry/BioLab/LowWalls2/LowWall3" unique_id=790194599]
+script = ExtResource("32_wbgcq")
+color = Color(6.545782e-06, 0.711364, 0.22371769, 1)
+light_energy = 0.9
+light_range = 6.5
+
+[node name="LowWall4" type="CSGBox3D" parent="Geometry/BioLab/LowWalls2" unique_id=863178590]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0.99883425, -9)
+use_collision = true
+size = Vector3(0.8, 1.9976685, 10)
+material = ExtResource("31_ir0em")
+
+[node name="GlowTrim" type="Node3D" parent="Geometry/BioLab/LowWalls2/LowWall4" unique_id=1356831197]
+script = ExtResource("32_wbgcq")
+color = Color(6.545782e-06, 0.711364, 0.22371769, 1)
+light_energy = 0.9
+light_range = 5.5
+
+[node name="LowWall8" type="CSGBox3D" parent="Geometry/BioLab/LowWalls2" unique_id=1516592535]
+transform = Transform3D(-1.7484716e-07, 0, -0.3, 0, 0.42, 0, 4, 0, -1.3113421e-08, -19.042011, 0.64072394, -7.3193283)
+use_collision = true
+size = Vector3(0.8, 2, 10)
+material = ExtResource("31_ir0em")
+
+[node name="GlowTrim" type="Node3D" parent="Geometry/BioLab/LowWalls2/LowWall8" unique_id=1495704464]
+script = ExtResource("32_wbgcq")
+color = Color(6.545782e-06, 0.711364, 0.22371769, 1)
+light_energy = 0.9
+light_range = 5.5
+
+[node name="LowWall9" type="CSGBox3D" parent="Geometry/BioLab/LowWalls2" unique_id=1651267142]
+transform = Transform3D(-1.7484719e-07, 0, -0.3, 0, 0.42, 0, 4, 0, -1.3113421e-08, -18.201672, 1.323943, -11.521009)
+use_collision = true
+size = Vector3(0.8, 2, 10)
+material = ExtResource("31_ir0em")
+
+[node name="GlowTrim" type="Node3D" parent="Geometry/BioLab/LowWalls2/LowWall9" unique_id=1568775451]
+script = ExtResource("32_wbgcq")
+color = Color(6.545782e-06, 0.711364, 0.22371769, 1)
+light_energy = 0.9
+light_range = 5.5
+
+[node name="LowWall10" type="CSGBox3D" parent="Geometry/BioLab/LowWalls2" unique_id=1877978009]
+transform = Transform3D(-1.74848e-07, 0, -0.3, 0, 0.42, 0, 4, 0, -1.3113421e-08, -5.3886447, 3.0046153, -6.4789925)
+use_collision = true
+size = Vector3(0.8, 2, 45)
+material = ExtResource("31_ir0em")
+
+[node name="GlowTrim" type="Node3D" parent="Geometry/BioLab/LowWalls2/LowWall10" unique_id=714820293]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.98626614, 0, 0, 0)
+script = ExtResource("32_wbgcq")
+color = Color(6.545782e-06, 0.711364, 0.22371769, 1)
+light_energy = 0.9
+light_range = 5.5
+
+[node name="LowWall11" type="CSGBox3D" parent="Geometry/BioLab/LowWalls2" unique_id=760065753]
+transform = Transform3D(-1.7484807e-07, 0, -0.3, 0, 0.42, 0, 4, 0, -1.3113421e-08, 2.1743793, 5.5256233, 11.168064)
+use_collision = true
+size = Vector3(0.8, 2, 45)
+material = ExtResource("31_ir0em")
+
+[node name="GlowTrim" type="Node3D" parent="Geometry/BioLab/LowWalls2/LowWall11" unique_id=1817599884]
+transform = Transform3D(1, 0, 1.0587912e-22, 0, 1, 0, 0, 0, 0.98453426, 0, 0, 0)
+script = ExtResource("32_wbgcq")
+color = Color(6.545782e-06, 0.711364, 0.22371769, 1)
+light_energy = 0.9
+light_range = 5.5
+
+[node name="LowWall5" type="CSGBox3D" parent="Geometry/BioLab/LowWalls2" unique_id=2073084669]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0.789972, -5)
+use_collision = true
+size = Vector3(0.8, 1.5799439, 8)
+material = ExtResource("31_ir0em")
+
+[node name="GlowTrim" type="Node3D" parent="Geometry/BioLab/LowWalls2/LowWall5" unique_id=1642604153]
+script = ExtResource("32_wbgcq")
+color = Color(6.545782e-06, 0.711364, 0.22371769, 1)
+light_energy = 0.9
+light_range = 5.5
+
+[node name="LowWall6" type="CSGBox3D" parent="Geometry/BioLab/LowWalls2" unique_id=2044592454]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 0.9375855, 14)
+use_collision = true
+size = Vector3(8, 1.875171, 0.8)
+material = ExtResource("31_ir0em")
+
+[node name="GlowTrim" type="Node3D" parent="Geometry/BioLab/LowWalls2/LowWall6" unique_id=748436331]
+script = ExtResource("32_wbgcq")
+color = Color(6.545782e-06, 0.711364, 0.22371769, 1)
+light_energy = 0.9
+light_range = 5.5
+
+[node name="LowWall7" type="CSGBox3D" parent="Geometry/BioLab/LowWalls2" unique_id=502444478]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 0.83940434, 14)
+use_collision = true
+size = Vector3(8, 1.6788086, 0.8)
+material = ExtResource("31_ir0em")
+
+[node name="GlowTrim" type="Node3D" parent="Geometry/BioLab/LowWalls2/LowWall7" unique_id=1012883939]
+script = ExtResource("32_wbgcq")
+color = Color(6.545782e-06, 0.711364, 0.22371769, 1)
+light_energy = 0.9
+light_range = 5.5
+
+[node name="SpikeTraps2" type="Node3D" parent="Geometry/BioLab" unique_id=1579610564]
+transform = Transform3D(-4.3711385e-08, 0, 1, 0, 1, 0, -1, 0, -4.3711385e-08, 3.3613453, 0, 7.5630293)
+
+[node name="West_m21_m2" parent="Geometry/BioLab/SpikeTraps2" unique_id=1154056959 instance=ExtResource("33_g4ceb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 0, -2)
+
+[node name="West_m21_0" parent="Geometry/BioLab/SpikeTraps2" unique_id=1241513078 instance=ExtResource("33_g4ceb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 0, 0)
+
+[node name="West_m21_2" parent="Geometry/BioLab/SpikeTraps2" unique_id=887524663 instance=ExtResource("33_g4ceb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 0, 2)
+
+[node name="West_m19_m2" parent="Geometry/BioLab/SpikeTraps2" unique_id=1985846560 instance=ExtResource("33_g4ceb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19, 0, -2)
+
+[node name="West_m19_0" parent="Geometry/BioLab/SpikeTraps2" unique_id=511496759 instance=ExtResource("33_g4ceb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19, 0, 0)
+
+[node name="West_m19_2" parent="Geometry/BioLab/SpikeTraps2" unique_id=419403069 instance=ExtResource("33_g4ceb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19, 0, 2)
+
+[node name="West_m17_m2" parent="Geometry/BioLab/SpikeTraps2" unique_id=1218129639 instance=ExtResource("33_g4ceb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 0, -2)
+
+[node name="West_m17_0" parent="Geometry/BioLab/SpikeTraps2" unique_id=174249070 instance=ExtResource("33_g4ceb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 0, 0)
+
+[node name="West_m17_2" parent="Geometry/BioLab/SpikeTraps2" unique_id=1284021465 instance=ExtResource("33_g4ceb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 0, 2)
+
+[node name="East_17_m14" parent="Geometry/BioLab/SpikeTraps2" unique_id=807479377 instance=ExtResource("33_g4ceb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0, -14)
+
+[node name="East_17_m12" parent="Geometry/BioLab/SpikeTraps2" unique_id=195569969 instance=ExtResource("33_g4ceb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0, -12)
+cycle_offset = 0.25
+
+[node name="East_17_m10" parent="Geometry/BioLab/SpikeTraps2" unique_id=1734558451 instance=ExtResource("33_g4ceb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0, -10)
+cycle_offset = 0.5
+
+[node name="East_19_m14" parent="Geometry/BioLab/SpikeTraps2" unique_id=1052117224 instance=ExtResource("33_g4ceb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19, 0, -14)
+cycle_offset = 0.5
+
+[node name="East_19_m12" parent="Geometry/BioLab/SpikeTraps2" unique_id=1637027381 instance=ExtResource("33_g4ceb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19, 0, -12)
+cycle_offset = 0.75
+
+[node name="East_19_m10" parent="Geometry/BioLab/SpikeTraps2" unique_id=335061117 instance=ExtResource("33_g4ceb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19, 0, -10)
+
+[node name="East_21_m14" parent="Geometry/BioLab/SpikeTraps2" unique_id=1861905945 instance=ExtResource("33_g4ceb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 0, -14)
+
+[node name="East_21_m12" parent="Geometry/BioLab/SpikeTraps2" unique_id=1743259003 instance=ExtResource("33_g4ceb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 0, -12)
+cycle_offset = 1.25
+
+[node name="East_21_m10" parent="Geometry/BioLab/SpikeTraps2" unique_id=460039154 instance=ExtResource("33_g4ceb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 0, -10)
+cycle_offset = 1.5
+
+[node name="Path_m13" parent="Geometry/BioLab/SpikeTraps2" unique_id=1649640779 instance=ExtResource("33_g4ceb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 0, 9)
+
+[node name="Path_m11" parent="Geometry/BioLab/SpikeTraps2" unique_id=990883595 instance=ExtResource("33_g4ceb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 0, 9)
+
+[node name="Path_11" parent="Geometry/BioLab/SpikeTraps2" unique_id=1788501688 instance=ExtResource("33_g4ceb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0, 9)
+
+[node name="Path_13" parent="Geometry/BioLab/SpikeTraps2" unique_id=613336144 instance=ExtResource("33_g4ceb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0, 9)
+
+[node name="Center1" parent="Geometry/BioLab/SpikeTraps2" unique_id=583270465 instance=ExtResource("33_g4ceb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -2)
+
+[node name="Center2" parent="Geometry/BioLab/SpikeTraps2" unique_id=16370381 instance=ExtResource("33_g4ceb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -2)
+
+[node name="Center3" parent="Geometry/BioLab/SpikeTraps2" unique_id=502574307 instance=ExtResource("33_g4ceb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -12)
+
+[node name="Center4" parent="Geometry/BioLab/SpikeTraps2" unique_id=484374572 instance=ExtResource("33_g4ceb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -12)
 
 [node name="Crates" type="Node3D" parent="." unique_id=303380290]
-
-[node name="SpikeTraps" type="Node3D" parent="." unique_id=600104429]
 
 [node name="AmmoCaches" type="Node3D" parent="." unique_id=206495125]
 
@@ -455,10 +1341,7 @@ transform = Transform3D(0.8403361, 0, 0, 0, 0.8403361, 0, 0, 0, 0.8403361, 28.57
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.4637985, 4.812524, 3.02915)
 
 [node name="GrapplePoint5" parent="AmmoCaches" unique_id=1799745066 instance=ExtResource("9_0a8id")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.04670286, 4.8748837, -18.222595)
-
-[node name="GrapplePoint4" parent="AmmoCaches" unique_id=1880843219 instance=ExtResource("9_0a8id")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.454783, 4.812524, 4.1036644)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.04670286, 4.8748837, -16.222595)
 
 [node name="Ammo1" parent="AmmoCaches" unique_id=260792915 instance=ExtResource("10_hred5")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 0, -26)
@@ -569,9 +1452,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.1598854, 3.3963633, 2.85841
 [node name="GrapplePoint4" parent="GrapplePoints" unique_id=1083475214 instance=ExtResource("9_0a8id")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.1652565, 1.692277, -9.615452)
 
-[node name="GrapplePoint5" parent="GrapplePoints" unique_id=474562734 instance=ExtResource("9_0a8id")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.7361336, 7.3656025, -10.536875)
-
 [node name="GrapplePoint6" parent="GrapplePoints" unique_id=1075443598 instance=ExtResource("9_0a8id")]
 transform = Transform3D(-0.25881904, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, -0.25881904, -10.319762, 3.3963633, 36.275154)
 
@@ -600,4 +1480,46 @@ transform = Transform3D(-0.25881904, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, -0.25
 transform = Transform3D(-0.25881904, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, -0.25881904, 23.563587, 1.692277, 20.737928)
 
 [node name="GrapplePoint15" parent="GrapplePoints" unique_id=439852681 instance=ExtResource("9_0a8id")]
+transform = Transform3D(-0.25881904, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, -0.25881904, 24.33754, 7.3656025, 27.186464)
+
+[node name="GrapplePoints2" type="Node3D" parent="." unique_id=1539223312]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 13.364461, 2.9776878, -25.811356)
+
+[node name="GrapplePoint" parent="GrapplePoints2" unique_id=397060216 instance=ExtResource("9_0a8id")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.221899, 3.3963633, 14.298276)
+
+[node name="GrapplePoint3" parent="GrapplePoints2" unique_id=1442000414 instance=ExtResource("9_0a8id")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.1598854, 3.3963633, 2.8584146)
+
+[node name="GrapplePoint4" parent="GrapplePoints2" unique_id=1825530755 instance=ExtResource("9_0a8id")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.1652565, 1.692277, -9.615452)
+
+[node name="GrapplePoint6" parent="GrapplePoints2" unique_id=738081145 instance=ExtResource("9_0a8id")]
+transform = Transform3D(-0.25881904, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, -0.25881904, -10.319762, 3.3963633, 36.275154)
+
+[node name="GrapplePoint7" parent="GrapplePoints2" unique_id=1023502846 instance=ExtResource("9_0a8id")]
+transform = Transform3D(-0.25881904, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, -0.25881904, -30.36673, 3.3963633, 43.613365)
+
+[node name="GrapplePoint8" parent="GrapplePoints2" unique_id=273881986 instance=ExtResource("9_0a8id")]
+transform = Transform3D(-0.25881904, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, -0.25881904, -24.315643, 3.3963633, 28.242048)
+
+[node name="GrapplePoint9" parent="GrapplePoints2" unique_id=1355867644 instance=ExtResource("9_0a8id")]
+transform = Transform3D(-0.25881904, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, -0.25881904, -38.436413, 1.692277, 23.737928)
+
+[node name="GrapplePoint10" parent="GrapplePoints2" unique_id=495413847 instance=ExtResource("9_0a8id")]
+transform = Transform3D(-0.25881904, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, -0.25881904, -37.66246, 7.3656025, 30.186464)
+
+[node name="GrapplePoint11" parent="GrapplePoints2" unique_id=1829441749 instance=ExtResource("9_0a8id")]
+transform = Transform3D(-0.25881904, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, -0.25881904, 51.68024, 3.3963633, 33.275154)
+
+[node name="GrapplePoint12" parent="GrapplePoints2" unique_id=1458959870 instance=ExtResource("9_0a8id")]
+transform = Transform3D(-0.25881904, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, -0.25881904, 31.63327, 3.3963633, 40.613365)
+
+[node name="GrapplePoint13" parent="GrapplePoints2" unique_id=546509293 instance=ExtResource("9_0a8id")]
+transform = Transform3D(-0.25881904, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, -0.25881904, 37.68436, 3.3963633, 25.242048)
+
+[node name="GrapplePoint14" parent="GrapplePoints2" unique_id=627001638 instance=ExtResource("9_0a8id")]
+transform = Transform3D(-0.25881904, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, -0.25881904, 23.563587, 1.692277, 20.737928)
+
+[node name="GrapplePoint15" parent="GrapplePoints2" unique_id=380622481 instance=ExtResource("9_0a8id")]
 transform = Transform3D(-0.25881904, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, -0.25881904, 24.33754, 7.3656025, 27.186464)
