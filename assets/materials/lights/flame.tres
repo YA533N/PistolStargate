@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "Flame"
+shading_mode = 0
+albedo_color = Color(4, 2.6, 1.1, 1)
+disable_receive_shadows = true

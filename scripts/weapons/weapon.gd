@@ -7,6 +7,10 @@ signal fired
 
 ## Closer than this, the target is beside or behind the muzzle, so fire straight ahead instead.
 const MIN_AIM_DISTANCE := 1.5
+## Each shot lights up the area around the muzzle for a moment (the levels have no sun, so gunfire is a
+## light source): its brightness, and how fast it fades (energy per second).
+const MUZZLE_LIGHT_ENERGY := 2.0
+const MUZZLE_LIGHT_FADE := 30.0
 
 var data: WeaponData
 ## Set every physics frame by whoever holds the gun. Drives spin-up weapons.
@@ -18,6 +22,7 @@ var _muzzle_local := Vector3.ZERO
 var _cooldown := 0.0
 var _spin := 0.0
 var _kick := 0.0
+var _muzzle_light: OmniLight3D
 
 
 
@@ -26,6 +31,12 @@ func setup(weapon: WeaponData) -> void:
 	_model = weapon.build_model()
 	add_child(_model)
 	_muzzle_local = weapon.muzzle_in(_model)
+	_muzzle_light = OmniLight3D.new()
+	_muzzle_light.omni_range = 4.0
+	_muzzle_light.light_energy = 0.0
+	_muzzle_light.visible = false
+	_muzzle_light.position = _muzzle_local
+	add_child(_muzzle_light)
 
 
 func muzzle_position() -> Vector3:
@@ -53,6 +64,9 @@ func _physics_process(delta: float) -> void:
 	# Recoil: the model jumps back a little on each shot and slides forward again.
 	_kick = move_toward(_kick, 0.0, delta * 1.2)
 	_model.position.z = _kick
+	if _muzzle_light.visible:
+		_muzzle_light.light_energy = move_toward(_muzzle_light.light_energy, 0.0, MUZZLE_LIGHT_FADE * delta)
+		_muzzle_light.visible = _muzzle_light.light_energy > 0.0
 
 
 func can_fire() -> bool:
@@ -84,6 +98,9 @@ func fire(target: Vector3, on_miss := Callable()) -> bool:
 	_cooldown = 1.0 / current_fire_rate()
 	_kick = 0.06 + 0.02 * data.pellets
 	Effects.flash(self, origin, data.projectile_color, 0.22, 0.07)
+	_muzzle_light.light_color = data.projectile_color.clamp()
+	_muzzle_light.light_energy = MUZZLE_LIGHT_ENERGY
+	_muzzle_light.visible = true
 	fired.emit()
 	return true
 

@@ -2,7 +2,31 @@ class_name Effects
 ## Small throwaway visuals made in code: flashes, lightning, beams and floating damage numbers.
 ## Everything here frees itself when its tween ends.
 
+## Dissolve shader material (shaders/dissolve.gdshader, ProfesorShader, CC0), copied for every death.
+const DISSOLVE := preload("res://assets/materials/dissolve.tres")
+
 static var _materials := {}
+
+
+## Death without a ragdoll, as in the dissolve shader's demo: freezes body where it stands (scripts and
+## animations stop), turns every mesh in it into a glowing white silhouette that burns away from its edges in
+## edge_color over duration seconds, then frees it.
+static func dissolve(body: Node3D, duration := 1.0, edge_color := Color(1, 0.15, 0.05)) -> void:
+	body.set_process(false)
+	body.set_physics_process(false)
+	for node in body.find_children("*", "AnimationPlayer", true, false):
+		(node as AnimationPlayer).pause()
+	for node in body.find_children("*", "Label3D", true, false):
+		(node as Label3D).visible = false
+	# Its own copy, so enemies dying at the same time don't share t. The noise texture is shared.
+	var material := DISSOLVE.duplicate() as ShaderMaterial
+	material.set_shader_parameter("color_edge", edge_color)
+	material.set_shader_parameter("t", 0.0)
+	for node in body.find_children("*", "MeshInstance3D", true, false):
+		(node as MeshInstance3D).material_override = material
+	var tween := body.create_tween()
+	tween.tween_method(func(value: float) -> void: material.set_shader_parameter("t", value), 0.0, 1.0, duration)
+	tween.tween_callback(body.queue_free)
 
 
 ## Unshaded glowing material, cached per colour so hundreds of bullets share a few materials.

@@ -1,0 +1,19 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/dissolve.gdshader" id="1_dissolve"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_dissolve"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_dissolve"]
+noise = SubResource("FastNoiseLite_dissolve")
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_dissolve")
+shader_parameter/t = 0.0
+shader_parameter/color_base = Color(1, 1, 1, 1)
+shader_parameter/color_edge = Color(1, 0, 0, 1)
+shader_parameter/edge_size = 0.025
+shader_parameter/noise_tex = SubResource("NoiseTexture2D_dissolve")
+shader_parameter/noise_scale = 1.0
+shader_parameter/axis = Vector3(0, 1, 0)

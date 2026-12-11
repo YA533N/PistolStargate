@@ -1386,7 +1386,15 @@ func _migrate_grid_data() -> void:
 ## extracted from the global packed continuous float matrix layout.
 func rebuild_chunks_structure() -> void:
 	_setup_pending = false
-	
+
+	# A deferred rebuild queued by a property setter can fire while the node is still being
+	# deserialized or was never added to the tree (editor scene reopen/instancing). At that
+	# point world_chunks/chunk_size still hold their defaults, not the saved preview values, so
+	# the stored height data is smaller than the grid and indexing it goes out of bounds.
+	# _ready() syncs the dimensions and performs the real build, so just wait for it.
+	if not is_node_ready():
+		return
+
 	# Fallback healing to prevent empty memory states
 	if global_height_data.is_empty():
 		_initialize_empty_grid()

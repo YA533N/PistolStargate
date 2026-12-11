@@ -2,7 +2,7 @@ extends Node
 ## Autoload "DebugCheats": test keys for playtesting (GDD 20.7). Disabled in release exports.
 ##   F1  hurt the player for 10
 ##   F2  heal the player for 25
-##   F3  add 50 weapon currency and 10 relic currency
+##   F3  add 50 chips (weapon currency) and 10 relics
 ##   F4  weapon test menu: equip or spawn any weapon, spawn enemies and a training dummy (see CheatMenu)
 ##   F5  spawn a random weapon on the floor in front of the player
 ##   F6  spawn a training dummy
@@ -39,7 +39,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		KEY_F2:
 			player.health.heal(25)
 		KEY_F3:
-			GameState.add_currency(50, 10)
+			GameState.add_currency(50, 10, &"cheat")
 		KEY_F5:
 			_menu.spawn_weapon(WeaponLibrary.random_drop())
 		KEY_F6:

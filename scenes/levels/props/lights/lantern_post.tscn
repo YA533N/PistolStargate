@@ -1,0 +1,34 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://d00wlnvnv0axa" path="res://assets/models/props/lights/lantern_post.glb" id="1_model"]
+[ext_resource type="Script" path="res://scripts/levels/light_flicker.gd" id="2_flicker"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_post"]
+height = 2.9
+radius = 0.15
+
+[node name="LanternPost" type="Node3D"]
+editor_description = "Stands on the ground at its origin; the lantern hangs off an arm along +X. The post blocks movement and bullets. One post lights about a 15 m circle (range 17, soft falloff), so space them roughly 20-25 m apart."
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="LanternPost" parent="Model" index="0"]
+cast_shadow = 0
+
+[node name="Light" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.58, 2.23, 0)
+light_color = Color(1, 0.68, 0.38, 1)
+light_energy = 2.6
+light_specular = 0.4
+shadow_enabled = true
+omni_range = 17.0
+omni_attenuation = 0.7
+script = ExtResource("2_flicker")
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.45, 0)
+shape = SubResource("CylinderShape3D_post")
+
+[editable path="Model"]

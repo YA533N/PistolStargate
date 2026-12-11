@@ -39,7 +39,7 @@ Team: Yaseen Gadalla, Mohamed Ashraf, Moataz Hegazi
 | Pick up weapon | E |
 | Answer a dialogue question | Click, or 1 / 2 |
 | Pause | Esc |
-| Debug cheats (debug builds only) | F1 hurt, F2 heal, F3 add currency, **F4 weapon test menu**, F5 random weapon, F6 training dummy, F7 give/charge Infinite Pistol, F8 refill ammo |
+| Debug cheats (debug builds only) | F1 hurt, F2 heal, F3 add chips and relics, **F4 weapon test menu**, F5 random weapon, F6 training dummy, F7 give/charge Infinite Pistol, F8 refill ammo |
 
 ## Weapons and loot
 

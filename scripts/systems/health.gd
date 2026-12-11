@@ -6,6 +6,8 @@ extends Node
 signal changed(current: int, maximum: int)
 signal damaged(amount: int, kind: Kind)
 signal died
+## A hit was ignored because the owner was invulnerable (the player's dash). The style meter's PERFECT DODGE.
+signal blocked(amount: int, kind: Kind)
 
 ## What caused the damage, so damage numbers can be coloured.
 enum Kind { NORMAL, POISON, EXPLOSION, CHAIN, INSTAKILL }
@@ -31,6 +33,10 @@ var invulnerable := false
 ## Debug cheat: ignore all damage.
 var infinite_health := false
 
+## The last hit that landed: what kind it was, and how much of it went past zero (the style meter's OVERKILL).
+var last_hit_kind := Kind.NORMAL
+var last_overkill := 0
+
 var _poison_dps := 0
 var _poison_time_left := 0.0
 var _poison_tick_left := 0.0
@@ -50,8 +56,12 @@ func is_poisoned() -> bool:
 
 
 func take_damage(amount: int, kind := Kind.NORMAL) -> void:
+	if invulnerable and not infinite_health and not is_dead() and amount > 0:
+		blocked.emit(amount, kind)
 	if invulnerable or infinite_health or is_dead() or amount <= 0:
 		return
+	last_hit_kind = kind
+	last_overkill = maxi(amount - current, 0)
 	current = maxi(current - amount, 0)
 	changed.emit(current, max_health)
 	damaged.emit(amount, kind)

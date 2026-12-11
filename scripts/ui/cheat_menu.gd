@@ -98,6 +98,7 @@ func _build() -> void:
 	_tool(tools, "Drop an Infinite Pistol jackpot", _jackpot)
 	_tool(tools, "Spawn ammo, cash and health", _spawn_supplies)
 	_tool(tools, "Kill all enemies", _kill_all)
+	_tool(tools, "Style meter: rank up", func() -> void: get_tree().call_group("style_meter", "cheat_rank_up"))
 	_tool(tools, "Clear weapons off the floor", _clear_floor)
 	_tool(tools, "Empty my hands", func() -> void: _player().arsenal.clear())
 	_health_button = _tool(tools, "", _toggle_infinite_health)

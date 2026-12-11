@@ -44,12 +44,20 @@
 [ext_resource type="PackedScene" uid="uid://cth8hpfo0bgu7" path="res://assets/models/casino_pack/Casino_Free_Assets_glb/Screens_01.glb" id="42_72vfr"]
 [ext_resource type="Script" uid="uid://dxq4p56omxx80" path="res://addons/lowpolyterrain/LowPolyTerrainManager.gd" id="43_os0an"]
 [ext_resource type="Shader" uid="uid://dq4udl5a5fk1e" path="res://addons/lowpolyterrain/shader/terrain_paint_overlay.gdshader" id="44_w2bvw"]
+[ext_resource type="PackedScene" path="res://scenes/levels/props/lights/chandelier.tscn" id="50_chandelier"]
+[ext_resource type="PackedScene" path="res://scenes/levels/props/lights/pendant_lamp.tscn" id="51_pendant"]
+[ext_resource type="PackedScene" path="res://scenes/levels/props/lights/lantern_post.tscn" id="52_lantern_post"]
+[ext_resource type="PackedScene" path="res://scenes/levels/props/lights/wall_lantern.tscn" id="53_wall_lantern"]
+[ext_resource type="Script" path="res://scripts/levels/light_flicker.gd" id="54_flicker"]
+[ext_resource type="PackedScene" path="res://scenes/levels/props/lights/portal_veil.tscn" id="55_portal_veil"]
+[ext_resource type="Script" path="res://scripts/levels/glow_trim.gd" id="56_glow_trim"]
+[ext_resource type="PackedScene" path="res://scenes/levels/props/lights/crystal_cluster.tscn" id="57_crystals"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_hub"]
-sky_top_color = Color(0.42, 0.44, 0.5, 1)
-sky_horizon_color = Color(0.75, 0.76, 0.8, 1)
-ground_bottom_color = Color(0.4, 0.4, 0.44, 1)
-ground_horizon_color = Color(0.75, 0.76, 0.8, 1)
+sky_top_color = Color(0.02, 0.015, 0.045, 1)
+sky_horizon_color = Color(0.045, 0.03, 0.08, 1)
+ground_bottom_color = Color(0.01, 0.008, 0.02, 1)
+ground_horizon_color = Color(0.045, 0.03, 0.08, 1)
 
 [sub_resource type="Sky" id="Sky_hub"]
 sky_material = SubResource("ProceduralSkyMaterial_hub")
@@ -60,11 +68,12 @@ background_color = Color(0.03, 0.02, 0.07, 1)
 background_canvas_max_layer = -1
 sky = SubResource("Sky_hub")
 ambient_light_source = 2
-ambient_light_color = Color(0.45, 0.4, 0.65, 1)
-ambient_light_energy = 0.6
+ambient_light_color = Color(0.36, 0.3, 0.62, 1)
+ambient_light_energy = 0.14
 reflected_light_source = 2
 tonemap_mode = 2
 glow_enabled = true
+glow_blend_mode = 1
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_floor"]
 size = Vector3(40, 1, 40)
@@ -314,9 +323,163 @@ script = ExtResource("1_hub")
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1975322384]
 environment = SubResource("Environment_hub")
 
-[node name="Sun" type="DirectionalLight3D" parent="." unique_id=605287746]
-transform = Transform3D(0.8660253, -0.40957624, 0.2867883, 0, 0.57357633, 0.8191522, -0.50000024, -0.70940644, 0.4967316, 0, 9.981139, 0.984169)
-shadow_enabled = true
+[node name="Lighting" type="Node3D" parent="."]
+editor_description = "Every light in the hub comes from something you can see: chandeliers and lamps in the casino, a few far-reaching lantern posts outside, and small glows from the course blocks, crates, crystals and the portal. There is no sun; the ambient light is a faint night tint (raise ambient_light_energy for a brighter hub)."
+
+[node name="Casino" type="Node3D" parent="Lighting"]
+
+[node name="Chandelier1" parent="Lighting/Casino" instance=ExtResource("50_chandelier")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 3.9, 14.6)
+
+[node name="Chandelier2" parent="Lighting/Casino" instance=ExtResource("50_chandelier")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 3.9, 20.6)
+
+[node name="Chandelier3" parent="Lighting/Casino" instance=ExtResource("50_chandelier")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.6, 3.9, 24.2)
+
+[node name="Chandelier4" parent="Lighting/Casino" instance=ExtResource("50_chandelier")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.3, 3.9, 18)
+
+[node name="TableLamp1" parent="Lighting/Casino" instance=ExtResource("51_pendant")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.62, 2.75, 14.17)
+
+[node name="TableLamp2" parent="Lighting/Casino" instance=ExtResource("51_pendant")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.7, 2.75, 12.4)
+
+[node name="TableLamp3" parent="Lighting/Casino" instance=ExtResource("51_pendant")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.94, 2.75, 14.08)
+
+[node name="SlotGlowA" type="OmniLight3D" parent="Lighting/Casino"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.1, 1.6, 23)
+light_color = Color(1, 0.2, 0.75, 1)
+light_energy = 1.4
+omni_range = 5.0
+script = ExtResource("54_flicker")
+mode = 4
+speed = 0.35
+colors = PackedColorArray(1, 0.2, 0.75, 1, 0.2, 0.8, 1, 1, 1, 0.8, 0.2, 1)
+
+[node name="SlotGlowB" type="OmniLight3D" parent="Lighting/Casino"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.7, 1.6, 26.2)
+light_color = Color(0.2, 0.8, 1, 1)
+light_energy = 1.4
+omni_range = 5.0
+script = ExtResource("54_flicker")
+mode = 4
+speed = 0.3
+colors = PackedColorArray(1, 0.2, 0.75, 1, 0.2, 0.8, 1, 1, 1, 0.8, 0.2, 1)
+
+[node name="SlotGlowC" type="OmniLight3D" parent="Lighting/Casino"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.7, 1.6, 28.2)
+light_color = Color(1, 0.8, 0.2, 1)
+light_energy = 1.4
+omni_range = 5.0
+script = ExtResource("54_flicker")
+mode = 4
+speed = 0.4
+colors = PackedColorArray(1, 0.2, 0.75, 1, 0.2, 0.8, 1, 1, 1, 0.8, 0.2, 1)
+
+[node name="SlotGlowD" type="OmniLight3D" parent="Lighting/Casino"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6, 1.6, 12)
+light_color = Color(1, 0.2, 0.75, 1)
+light_energy = 1.4
+omni_range = 5.0
+script = ExtResource("54_flicker")
+mode = 4
+speed = 0.33
+colors = PackedColorArray(1, 0.2, 0.75, 1, 0.2, 0.8, 1, 1, 1, 0.8, 0.2, 1)
+
+[node name="ATMGlow" type="OmniLight3D" parent="Lighting/Casino"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.75, 1.4, 12)
+light_color = Color(0.3, 0.75, 1, 1)
+light_energy = 0.8
+omni_range = 2.5
+script = ExtResource("54_flicker")
+mode = 0
+
+[node name="NeonSignGlow" type="OmniLight3D" parent="Lighting/Casino"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.79, 2.4, 11)
+light_color = Color(1, 0.35, 0.8, 1)
+light_energy = 1.6
+omni_range = 5
+script = ExtResource("54_flicker")
+mode = 2
+amount = 0.7
+
+[node name="ScreenRingGlow" type="OmniLight3D" parent="Lighting/Casino"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.79, 3, 26.2)
+light_color = Color(1, 0.3, 0.3, 1)
+light_energy = 1.4
+omni_range = 7
+script = ExtResource("54_flicker")
+mode = 4
+speed = 0.25
+colors = PackedColorArray(1, 0.3, 0.3, 1, 1, 0.85, 0.3, 1, 0.3, 1, 0.5, 1)
+
+[node name="NeonTubeSpill1" type="OmniLight3D" parent="Lighting/Casino"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.4, 2.9, 14.5)
+light_color = Color(1, 0.3, 0.75, 1)
+light_energy = 1
+omni_range = 5
+script = ExtResource("54_flicker")
+mode = 0
+
+[node name="NeonTubeSpill2" type="OmniLight3D" parent="Lighting/Casino"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.4, 2.9, 25.5)
+light_color = Color(1, 0.3, 0.75, 1)
+light_energy = 1
+omni_range = 5
+script = ExtResource("54_flicker")
+mode = 0
+
+[node name="Plaza" type="Node3D" parent="Lighting"]
+editor_description = "Lantern posts reach about 15 m each, so a handful light the whole plaza."
+
+[node name="LanternPostEntrance" parent="Lighting/Plaza" instance=ExtResource("52_lantern_post")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, 0.3, 7.2)
+
+[node name="LanternPostCourse" parent="Lighting/Plaza" instance=ExtResource("52_lantern_post")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -6.6, 0.3, -5)
+
+[node name="LanternPostCrates" parent="Lighting/Plaza" instance=ExtResource("52_lantern_post")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0.3, 1)
+
+[node name="LanternPostPortal" parent="Lighting/Plaza" instance=ExtResource("52_lantern_post")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 3, 0.3, -14)
+
+[node name="LanternPostNorthWest" parent="Lighting/Plaza" instance=ExtResource("52_lantern_post")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0.3, -20)
+
+[node name="LanternPostEast" parent="Lighting/Plaza" instance=ExtResource("52_lantern_post")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 16, 0.3, -8)
+
+[node name="WallLanternNorth" parent="Lighting/Plaza" instance=ExtResource("53_wall_lantern")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 6, 2.3, -30)
+
+[node name="WallLanternWest" parent="Lighting/Plaza" instance=ExtResource("53_wall_lantern")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 2.3, 2)
+
+[node name="Crystals" type="Node3D" parent="Lighting"]
+editor_description = "Glowing crystal clusters at the feet of the mountains (and one on the north-west plateau)."
+
+[node name="CrystalsNorthWestFoot" parent="Lighting/Crystals" instance=ExtResource("57_crystals")]
+transform = Transform3D(1.2216, 0, 0.4446, 0, 1.3, 0, -0.4446, 0, 1.2216, -18.6, 0.25, -16.5)
+
+[node name="CrystalsWestFoot" parent="Lighting/Crystals" instance=ExtResource("57_crystals")]
+transform = Transform3D(-0.766, 0, 0.6428, 0, 1, 0, -0.6428, 0, -0.766, -19.4, 0.25, -9.8)
+
+[node name="CrystalsPlateau" parent="Lighting/Crystals" instance=ExtResource("57_crystals")]
+transform = Transform3D(0.8, 0, -1.3856, 0, 1.6, 0, 1.3856, 0, 0.8, -24.5, 5.25, -14)
+
+[node name="CrystalsNorthEastFoot" parent="Lighting/Crystals" instance=ExtResource("57_crystals")]
+transform = Transform3D(0.7, 0, 1.2124, 0, 1.4, 0, -1.2124, 0, 0.7, 21.4, 0.25, -14.4)
+
+[node name="CrystalsNorthEastSide" parent="Lighting/Crystals" instance=ExtResource("57_crystals")]
+transform = Transform3D(-1.0337, 0, -0.3762, 0, 1.1, 0, 0.3762, 0, -1.0337, 16.6, 0.25, -22)
+
+[node name="CrystalsSouthWestFoot" parent="Lighting/Crystals" instance=ExtResource("57_crystals")]
+transform = Transform3D(-0.4104, 0, -1.1276, 0, 1.2, 0, 1.1276, 0, -0.4104, -19.6, 0.25, 18)
+
 
 [node name="Geometry" type="Node3D" parent="." unique_id=669966051]
 transform = Transform3D(1.5, 0, 0, 0, 1, 0, 0, 0, 1.5, 0, 0, 0)
@@ -500,13 +663,13 @@ height = 20.0
 material = ExtResource("32_65gly")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="Interior/Lights" unique_id=1062005866]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.191499, 1.0311949, 17.478413)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.75, 2.9, 17.478413)
 light_color = Color(0.85100955, 0.3854466, 0.4426567, 1)
 light_energy = 2.745
 omni_range = 8.0
 
 [node name="OmniLight3D2" type="OmniLight3D" parent="Interior/Lights" unique_id=1119926299]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.131617, 1.3044834, 2.317317)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.75, 2.9, 2.317317)
 light_color = Color(0.85100955, 0.3854466, 0.4426567, 1)
 light_energy = 3.473
 omni_range = 8.0
@@ -692,6 +855,43 @@ material_override = SubResource("StandardMaterial3D_v485m")
 use_collision = true
 size = Vector3(3, 2, 2)
 material = SubResource("StandardMaterial3D_crate")
+
+[node name="GlowTrim" type="Node3D" parent="MovementCourse/StepLow"]
+script = ExtResource("56_glow_trim")
+
+[node name="GlowTrim" type="Node3D" parent="MovementCourse/StepHigh"]
+script = ExtResource("56_glow_trim")
+
+[node name="GlowTrim" type="Node3D" parent="MovementCourse/LandingPad"]
+script = ExtResource("56_glow_trim")
+
+[node name="GlowTrim" type="Node3D" parent="Crates/Crate1"]
+script = ExtResource("56_glow_trim")
+style = 1
+color = Color(1, 0.3, 0.75, 1)
+light_energy = 0.7
+light_range = 4.0
+
+[node name="GlowTrim" type="Node3D" parent="Crates/Crate2"]
+script = ExtResource("56_glow_trim")
+style = 1
+color = Color(1, 0.3, 0.75, 1)
+light_energy = 0.7
+light_range = 4.0
+
+[node name="GlowTrim" type="Node3D" parent="Crates/Crate3"]
+script = ExtResource("56_glow_trim")
+style = 1
+color = Color(1, 0.3, 0.75, 1)
+light_energy = 0.7
+light_range = 4.0
+
+[node name="GlowTrim" type="Node3D" parent="Crates/Block"]
+script = ExtResource("56_glow_trim")
+style = 1
+color = Color(1, 0.3, 0.75, 1)
+light_energy = 0.7
+light_range = 4.0
 
 [node name="GrapplePoints" type="Node3D" parent="." unique_id=585039053]
 
@@ -996,6 +1196,8 @@ locked_message = "The arena isn't built yet."
 [node name="CollisionShape3D" type="CollisionShape3D" parent="ArenaPortal" unique_id=1840492728]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
 shape = SubResource("BoxShape3D_portal")
+
+[node name="Veil" parent="ArenaPortal" instance=ExtResource("55_portal_veil")]
 
 [node name="Label" type="Label3D" parent="ArenaPortal" unique_id=17110108]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.6, 0)

@@ -93,4 +93,4 @@ func _tick_cluck(delta: float, panicking: bool) -> void:
 func _die() -> void:
 	Effects.flash(self, global_position + Vector3.UP * 0.5, Color(1, 1, 1), 1.4, 0.35)
 	Effects.float_text(self, global_position + Vector3.UP * 1.4, "*bawk...*", Color(1, 0.9, 0.7), 0.9)
-	queue_free()
+	Effects.dissolve(self, DISSOLVE_TIME, death_edge_color())

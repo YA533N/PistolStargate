@@ -12,6 +12,8 @@ signal changed
 signal focus_changed(pickup: WeaponPickup)
 ## The Infinite Pistol just filled up from kills (or the cheat). The HUD plays its slot machine.
 signal pistol_charged
+## The player switched weapons themselves (Q, wheel, 1/2/3), not by picking one up. For the style meter's SWITCH KILL.
+signal switched
 
 const SLOT_COUNT := 2
 ## Seconds between repeated "out of ammo" messages.
@@ -110,6 +112,7 @@ func select(index: int) -> void:
 	active = index
 	_equip_active()
 	changed.emit()
+	switched.emit()
 
 
 func cycle(step: int) -> void:
@@ -119,6 +122,7 @@ func cycle(step: int) -> void:
 	active = posmod(active + step, count)
 	_equip_active()
 	changed.emit()
+	switched.emit()
 
 
 func pick_up(pickup: WeaponPickup) -> void:

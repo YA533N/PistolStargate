@@ -260,7 +260,7 @@ func _die() -> void:
 	# The prize: an Epic or better weapon on top of the normal drop.
 	Loot.spawn_weapon(self, WeaponSlot.new(WeaponLibrary.random_drop(Rarity.Tier.EPIC)), global_position + Vector3.UP * 2.0,
 		Loot.landing_spot(self, global_position, 2.0, 3.0))
+	# After the death animation he freezes and burns away (he used to sink into the floor).
 	var tween := create_tween()
 	tween.tween_interval(3.0)
-	tween.tween_property(self, "position:y", position.y - 3.5, 2.0)
-	tween.tween_callback(queue_free)
+	tween.tween_callback(func() -> void: Effects.dissolve(self, 2.0, Color(1, 0.45, 0.1)))

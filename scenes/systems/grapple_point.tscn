@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cp24615i52mav"]
 
-[ext_resource type="Material" uid="uid://cwcsvn5cmyv3d" path="res://assets/materials/metal_044a.tres" id="1_ywthd"]
+[ext_resource type="Material" path="res://assets/materials/grapple_point.tres" id="1_ywthd"]
+[ext_resource type="Script" path="res://scripts/levels/light_flicker.gd" id="2_flicker"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_uluht"]
 material = ExtResource("1_ywthd")
@@ -11,3 +12,12 @@ height = 0.5
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1598775049]
 mesh = SubResource("SphereMesh_uluht")
+
+[node name="Glow" type="OmniLight3D" parent="."]
+light_color = Color(1, 0.2, 0.1, 1)
+light_energy = 1.2
+omni_range = 4.0
+script = ExtResource("2_flicker")
+mode = 3
+amount = 0.4
+speed = 0.5

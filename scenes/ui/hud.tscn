@@ -115,12 +115,6 @@ offset_bottom = 213.0
 mouse_filter = 2
 texture = ExtResource("6_dash")
 
-[node name="CurrencyLabel" type="Label" parent="Root/Stats"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_font_sizes/font_size = 24
-text = "Weapon $0     Relic 0"
-
 [node name="ObjectiveLabel" type="Label" parent="Root"]
 unique_name_in_owner = true
 layout_mode = 1

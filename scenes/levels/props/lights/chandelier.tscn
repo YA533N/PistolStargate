@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://ckyk2jds06ci" path="res://assets/models/props/lights/chandelier.glb" id="1_model"]
+[ext_resource type="Script" path="res://scripts/levels/light_flicker.gd" id="2_flicker"]
+
+[node name="Chandelier" type="Node3D"]
+editor_description = "Hangs from its origin: place it at ceiling height. The chain fades out upward. Two tiers of candle bulbs; the light sits between them and flickers gently."
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="Chandelier" parent="Model" index="0"]
+cast_shadow = 0
+
+[node name="Light" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.36, 0)
+light_color = Color(1, 0.78, 0.52, 1)
+light_energy = 3.0
+shadow_enabled = true
+omni_range = 14.0
+omni_attenuation = 0.8
+script = ExtResource("2_flicker")
+amount = 0.08
+speed = 0.5
+
+[editable path="Model"]

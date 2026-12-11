@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/player/player_model.gd" id="1_model"]
+[ext_resource type="PackedScene" uid="uid://bbdl0c52vodh7" path="res://assets/models/characters/kiyotaka/kiyotaka.glb" id="2_kiyotaka"]
+
+[node name="PlayerModel" type="Node3D"]
+script = ExtResource("1_model")
+
+[node name="Kiyotaka" parent="." instance=ExtResource("2_kiyotaka")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)

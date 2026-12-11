@@ -9,6 +9,9 @@ signal killed(enemy: Enemy)
 
 enum Tier { NORMAL, ELITE, BOSS }
 
+## Seconds a normal enemy takes to dissolve when it dies (Effects.dissolve).
+const DISSOLVE_TIME := 0.9
+
 @export var display_name := "Enemy"
 @export var tier := Tier.NORMAL
 @export var gravity := 24.0
@@ -32,6 +35,7 @@ func _ready() -> void:
 	add_to_group("enemies")
 	health.show_damage_numbers = true
 	health.died.connect(_on_died)
+	health.damaged.connect(func(amount: int, kind: Health.Kind) -> void: GameState.enemy_damaged.emit(self, amount, kind))
 
 
 func is_dead() -> bool:
@@ -69,7 +73,13 @@ func _on_died() -> void:
 	_die()
 
 
-## Default death: a puff and gone. Bigger enemies override this to play an animation.
+## Default death: a puff, then the body freezes and dissolves (Effects.dissolve). Bigger enemies override this
+## to play an animation first.
 func _die() -> void:
 	Effects.flash(self, global_position + Vector3.UP * 0.6, Color(1, 0.95, 0.8), 1.2, 0.3)
-	queue_free()
+	Effects.dissolve(self, DISSOLVE_TIME, death_edge_color())
+
+
+## The colour a dying enemy's edges burn in: the Infinite Pistol's cyan for its instakills, else red.
+func death_edge_color() -> Color:
+	return Health.KIND_COLORS[Health.Kind.INSTAKILL] if killed_by_infinite_pistol else Color(1, 0.15, 0.05)

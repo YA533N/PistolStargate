@@ -84,8 +84,8 @@ func _collect(player: Player) -> void:
 			player.arsenal.refill_ammo(AMMO_FRACTION)
 			text = "+AMMO"
 		Kind.MONEY:
-			GameState.add_currency(amount, 0)
-			text = "+$%d" % amount
+			GameState.add_currency(amount, 0, &"pickup")
+			text = "+%d CHIPS" % amount
 		Kind.HEALTH:
 			player.health.heal(amount)
 			text = "+%d HP" % amount

@@ -41,15 +41,20 @@ func reset() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if not is_visible_in_tree() or _rows.is_empty():
 		return
+	# Grab the viewport first: a handler of `chosen` can change scene, which removes this
+	# menu from the tree and makes get_viewport() return null afterwards.
+	var viewport := get_viewport()
 	if event.is_action_pressed("ui_down"):
 		_select(wrapi(_selected + 1, 0, _rows.size()))
 	elif event.is_action_pressed("ui_up"):
 		_select(wrapi(_selected - 1, 0, _rows.size()))
 	elif event.is_action_pressed("ui_accept"):
+		viewport.set_input_as_handled()
 		chosen.emit(_selected)
+		return
 	else:
 		return
-	get_viewport().set_input_as_handled()
+	viewport.set_input_as_handled()
 
 
 func _build_row(text: String, index: int) -> Row:

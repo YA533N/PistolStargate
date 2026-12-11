@@ -219,6 +219,337 @@ Windowed screenshots were also checked for the beams, item card, HUD, boss, spik
 
 ---
 
+## Task 6: Startup errors and the style meter
+
+- **Date:** 2026-12-11
+- **Type:** Debugging + UI/shader development + testing
+- **Tool:** Claude Code (AI coding assistant in VS Code), Godot 4.7 headless runs, Python (Pillow) to inspect the art
+- **Team member:** Mohamed Ashraf
+
+**Task description**
+Fix the errors shown when starting the game. Then add an ULTRAKILL-style style meter on the right of the screen
+using our Aseprite rank art (Demise, Cutie, Afro, StarGate, SStargate), with a shader and a box around it, bonuses
+such as perfect dodge, midair kill, 5 kill streak and switch weapon kill, and the red line under the rank as the time
+left before dropping to the rank below. It should feel rewarding ("dopamine inducing").
+
+**Prompt / instruction used**
+"there's 6 errors when I start the game, pull the latest commit and let's start working", then the error text
+"Cannot call method 'set_input_as_handled' on a null value", then the style meter description above.
+
+**Relevant output**
+- B13: guard in the terrain addon's `rebuild_chunks_structure()`. B14: `RowMenu` marks input handled before emitting.
+- `scripts/ui/style_meter.gd` (`StyleMeter`, built by the HUD): five ranks with their own points to fill and drain
+  speed, a combo multiplier, a bonus feed that stacks repeats, and a debug "rank up" button in the F4 menu.
+  Bonuses: KILL, BIG KILL, BOSS DOWN, JACKPOT, OVERKILL, EXPLODED, CHAIN REACTION, POISONED, MIDAIR / GRAPPLE / DASH /
+  SLIDE KILL, SWITCH KILL, CLOSE CALL, DOUBLE / TRIPLE / MULTIKILL, N KILL STREAK, PERFECT DODGE.
+- Three shaders: `style_rank` (glow from the art's colours, shine sweep, flash, glitch, rainbow at the top rank),
+  `style_bar` (timer drain with a pale trail, low-time blink), `style_box` (dark box with cut corners, drifting
+  stripes, scanlines, rank-coloured border and glow, red flash when hit).
+- Small hooks: `Health.blocked` (a hit soaked up by the dash) and `last_hit_kind` / `last_overkill`,
+  `GameState.enemy_damaged`, `Arsenal.switched`.
+- Rank-up sparks (CPUParticles2D), camera shake, and short chime/blip sounds generated in code (no audio files).
+
+**Errors or incorrect suggestions**
+- The title shader first read `TEXTURE` inside a helper function, which Godot 4.7 doesn't allow (shader compile
+  error in the first test run); the texture is now passed in as a parameter.
+- The first balance (100 points per rank) let six quick kills reach SStargate; ranks now need 90/140/190/250/300.
+- First test version chained all kills inside the multikill window, so TRIPLE KILL read MULTIKILL x5 (test mistake).
+
+**Testing performed**
+Headless and windowed runs in the hub (23 checks, 0 failures): art cut into 5 titles and 5 bars; first kill shows
+Demise; KILL/OVERKILL/MIDAIR/SWITCH/TRIPLE/5 KILL STREAK lines; one PERFECT DODGE per dash with no damage taken;
+a hit resets streak and multiplier and costs style; cheat climbs to SStargate; an empty bar drops one rank;
+Demise running out hides the meter and clears the feed. Screenshots checked at each rank, mid-slam and after a drop.
+
+**Student modifications** *(team)*
+
+**What was learned** *(team)*
+
+**Why suggestions were accepted / modified / rejected** *(team)*
+
+---
+
+## Task 7: Dissolve deaths and blood-red hurt edges (shaders from godotshaders.com)
+
+- **Date:** 2026-12-11
+- **Type:** Shader integration + testing
+- **Tool:** Claude Code (AI coding assistant in VS Code), Godot 4.7 headless and windowed runs
+- **Team member:** Mohamed Ashraf
+
+**Task description**
+Put two shaders from godotshaders.com in the game: "Enhanced Dissolve (+ragdoll alternative tutorial)" and
+"Damage / Hurt: pulsing blood-red screen edge".
+
+**Prompt / instruction used**
+The two shader page links with "put those shaders in the game".
+
+**Relevant output**
+- Both shaders copied unchanged (both CC0) with a credit header: `shaders/dissolve.gdshader`,
+  `shaders/hurt_vignette.gdshader`; dissolve material with a FastNoiseLite noise texture `assets/materials/dissolve.tres`.
+- `Effects.dissolve()`: the "ragdoll alternative" from the shader author's demo project: the dead body freezes
+  (scripts and animations stop), every mesh gets a private copy of the dissolve material, `t` is tweened 0 -> 1, then
+  the body is freed. Used by every enemy death (0.9 s; cyan edges for Infinite Pistol kills) and by the boss after his
+  death animation (2 s, orange edges; he used to sink into the floor).
+- HUD: the flat red hurt flash is replaced by the blood-red edges: a flash on every hit (stronger for bigger hits,
+  fading over 0.6 s as the shader page suggests), and a steady pulse below a third of health that gets stronger and
+  faster as health drops.
+
+**Errors or incorrect suggestions**
+- First tuning of the low-health pulse (0.35 to 0.7) covered too much of the arena at 10 HP; lowered to 0.3 to 0.6.
+- One test threshold was stricter than the intended value (test mistake).
+
+**Testing performed**
+Windowed and headless runs in the hub (17 checks, 0 failures): a dead chicken stays, frozen, with the dissolve
+material on its meshes, reaches t = 0.5 at 0.45 s and is freed after the dissolve; two deaths have independent t;
+a pistol kill burns cyan; a hit flashes the edges and they fade out; at 10 HP they stay on with a faster pulse and
+healing clears them; the boss plays his death animation, then dissolves and is freed. Style meter suite re-run
+(23 checks, 0 failures); Proving Grounds loads with no errors. Screenshots checked mid-dissolve and while hurt.
+
+**Student modifications** *(team)*
+
+**What was learned** *(team)*
+
+**Why suggestions were accepted / modified / rejected** *(team)*
+
+---
+
+## Task 8: Kiyotaka Ayanokoji as the player character (rig and animations)
+
+- **Date:** 2026-12-11
+- **Type:** 3D character rigging + procedural animation + gameplay integration + testing
+- **Tool:** Claude Code (AI coding assistant in VS Code), Blender 5.2 run from scripts, Godot 4.7 headless and windowed runs
+- **Team member:** Mohamed Ashraf
+
+**Task description**
+Make the downloaded Kiyotaka Ayanokoji model (FBX + two textures, no skeleton) the main character: rig it,
+animate it, and put it in the game in place of the yellow capsule.
+
+**Prompt / instruction used**
+"kiyotaka-ayanokoji (1) this is a model, i want it to be the main charecter i want you to rig it and animate it"
+
+**Relevant output**
+- `tools/blender/kiyotaka/rig.py`: imports the FBX, scales him to 1.8 m, joins the 9 meshes (keeping the two
+  materials), builds a 28-bone humanoid skeleton from measured body landmarks, and paints skin weights by rule for
+  each source mesh (pants follow the hips and legs, the jacket blends up the spine and out along the arms, with
+  some thigh weight in the hem so a raised knee doesn't poke through; head, hair and face follow the head).
+- `tools/blender/kiyotaka/anim.py`: 11 clips made from code: idle (gun hand forward, left hand in his pocket,
+  breathing), run forward/backward/left/right (one shared cycle length so they blend in step), jump, fall, land,
+  dash, slide and grapple. The trunk is posed by angles; arms and legs by two-bone IK to target points, so the
+  feet plant on the floor and the right hand grips the gun at `Body/Hand` in every frame of every clip. The
+  script prints the gun-hand error per clip (0 for all) and renders check images.
+- `scripts/player/player_model.gd` + `scenes/player/player_model.tscn`: builds an AnimationTree in code: a 2D
+  blend space of idle and the four runs, driven by the velocity in the direction he faces (so strafing and
+  backpedalling use the right clip), speed-scaled, under a transition for jump / fall / land / dash / slide /
+  grapple chosen from the Player's state.
+- `scenes/player/player.tscn`: capsule mesh replaced by the model (collision capsule unchanged); the Hand
+  marker moved from 0.45 m to 0.17 m right of centre so the gun sits in his hand instead of out to the side
+  (height unchanged at 1.1 m, so bullet height and the low-wall cover from B06/B10 are unaffected).
+
+**Errors or incorrect suggestions**
+- The first gun grip left the thumb pointing straight up like a spike; a thumb bone was added and turned to
+  lie along the gun.
+- The first dash pose made the gun hand leave the gun for a moment during the crossfade (B15).
+- A first attempt to explain a one-frame pose spike blamed zero-length frames; testing disproved it. The spike
+  was only ever seen in the frame or two after the test read a screenshot back from the GPU, and never in runs
+  without screenshots, so the test skips the frames after each screenshot. Not fully explained; if it ever shows
+  up in play it would be a single frame after a long stall.
+
+**Testing performed**
+In Blender: renders of every clip from four angles, close-ups of shoulders, hips and hands, and per-clip
+checks (gun-hand error 0 m for all 11 clips; feet within 2 cm of the floor at the ends of the longest strides).
+In Godot: the model imports with 28 bones, 11 looping/one-shot clips and both materials. Automated player test in
+the hub (25 checks, 0 failures, headless and 3 windowed runs): model 1.8 m tall facing the aim, legs moving while
+running, the run blend matching the velocity, jump -> fall -> land -> idle, dash, slide, grapple, and the right
+wrist staying 0.087-0.099 m from the Hand marker in every state (the designed offset is 0.087 m). Every
+state-to-state crossfade measured with the player frozen: worst 0.108 m. Style meter (23) and dissolve (17)
+suites re-run with 0 failures; Proving Grounds loads with the new player. In-game screenshots checked.
+
+**Student modifications** *(team)*
+
+**What was learned** *(team)*
+
+**Why suggestions were accepted / modified / rejected** *(team)*
+
+---
+
+## Task 9: Lighting from visible sources (lanterns, chandeliers, glowing objects)
+
+- **Date:** 2026-12-11
+- **Type:** Lighting design + procedural 3D models + shaders + testing
+- **Tool:** Claude Code (AI coding assistant in VS Code), Blender 5.2 run from scripts, Godot 4.7 headless and windowed runs
+- **Team member:** Mohamed Ashraf
+
+**Task description**
+Stop lighting the levels automatically (sun and bright ambient light): every light should come from something you
+can see, such as a lantern, a chandelier or, since the hub is a gambling hub, casino lights. After the first
+version, make it less dark with fewer lanterns that each light a much bigger area, and let some objects give off
+a little light of their own.
+
+**Prompt / instruction used**
+1. "i want the things not autoamtically lighted i wnat either a lantern or a chandalier but isnce its a gambling hub maybe a light source i just dont wnat things to be lighted automatically i want soemthing thats a source of light"
+2. "okay use less lanterns but also same principles but some objects emit small light cu this feels too dark make each lantern gets alot of radius of light around them so u get less lanterns"
+
+**Relevant output**
+- Both levels: the sun is removed, the sky used for reflections is dark, and the ambient light is a faint
+  coloured tint (`ambient_light_energy` 0.14, the one knob for overall brightness).
+- `tools/blender/lights/fixtures.py`: builds five models from code: a two-tier gold chandelier with candles and
+  crystal drops, a green-shaded pendant lamp, an iron lantern post, a wall lantern and a glowing crystal cluster.
+  Each has a scene in `scenes/levels/props/lights/` that puts the light at its glowing part; the lamp models never
+  shadow their own light.
+- `scripts/levels/light_flicker.gd` (`LightFlicker`): flame flicker, neon drop-outs, slow pulse or colour cycle.
+- Hub: 4 chandeliers and 3 table lamps in the casino, colour-cycling slot machine glows, neon sign and screen
+  lights, the two pink interior lights moved next to the neon tubes they come from; outside, 6 lantern posts and
+  2 wall lanterns (range 17 m with a soft falloff, so one post lights about a 15 m circle) and 6 crystal clusters
+  at the feet of the mountains.
+- Proving Grounds: 9 lantern posts and 3 wall lanterns (down from 16 and 8 in the first version).
+- `scripts/levels/glow_trim.gd` (`GlowTrim`): glowing strips plus a small unshadowed light on a box: a cyan
+  outline on the movement-course blocks, a pink seam on the crates, an orange outline on the arena's low walls.
+- `shaders/portal_veil.gdshader`: a swirling violet veil inside both portal arches, which gives the portal's
+  light a visible source.
+- Grapple points got a glowing material and a small pulsing light; every shot now flashes a short light in the
+  bullet's colour at the muzzle (`scripts/weapons/weapon.gd`).
+- `assets/materials/arena_floor.tres`: a matte version of the arena floor (B16).
+
+**Errors or incorrect suggestions**
+- The first version was too dark and used too many small lanterns (16 posts and 8 wall lanterns in the arena);
+  reworked after the team's feedback (prompt 2).
+- The arena floor went black once the sun was gone, and later showed streaks that looked like light from nowhere
+  (B16).
+- The portal's light first had nothing glowing to come from (the frame only has two small red eyes), so the veil
+  was added.
+- The first trim lights sat just above the blocks and made bright hot spots on their tops; they now sit just
+  inside the box, under the top face, so only the ground round the block lights up.
+- Testing mistakes, not game bugs: the lighting test first seemed to hang, because a type error stopped the test
+  script from loading; it also counted every lantern post twice (the post and its model share a name). The older
+  suites hung when given a screenshot folder in a headless run, where no frames are drawn.
+- A faint idle glow on the spike traps was considered and left out: the traps are meant to be hidden until
+  stepped on.
+
+**Testing performed**
+Automated lighting test on both levels (47 checks, 0 failures): no sun, faint colour ambient, dark reflection
+sky, every level light within 1.5 m of something visibly glowing, at most 10 lantern posts per level, every glow
+trim built, each fixture's light next to its glowing part and not shadowed by its own model, the four flicker
+modes, and the muzzle light turning on and fading. Screenshots of both levels from fixed camera spots after each
+change. Frame rate at 1920x1080, vsync off, RTX 3050 Ti laptop GPU: 154-254 fps (see PERFORMANCE.md, O4).
+Style meter (23), dissolve (17) and player (25) suites re-run with 0 failures.
+
+**Student modifications** *(team)*
+
+**What was learned** *(team)*
+
+**Why suggestions were accepted / modified / rejected** *(team)*
+
+---
+
+## Task 10: Wallet HUD (poker chips and relics) paid by the style meter
+
+- **Date:** 2026-12-11
+- **Type:** UI / HUD + game economy + testing
+- **Tool:** Claude Code (AI coding assistant in VS Code), OpenGameArt (CC0 icons), Godot 4.7 headless and windowed runs
+- **Team member:** Mohamed Ashraf
+
+**Task description**
+Replace the plain "Weapon $0 Relic 0" text under the health bar with a proper money display: a poker chip icon
+with the weapon money next to it, a suitable icon for relics, and make the style meter the source of money, so
+the more style the player has, the more money they earn. After the first version: use real icons instead of the
+generated ones, and put the display under the health and dash bar.
+
+**Prompt / instruction used**
+1. "okay i want the weapons money in the right i want it to be poker chips logo with the money number next to it and the relics find a suitable relic icon and this is the style meter currency the more you get style how much u get money so fix that UI better"
+2. "the icons for momney and poker chips look ai generated try to get it and add it underneath the health bar and dash bar"
+
+**Relevant output**
+- `scripts/ui/wallet.gd` (`Wallet`): a small box right under the health and dash bar: the poker chip and the
+  chip count, under it the relic icon and the relic count, and the style payout at the bottom. Gains count up,
+  bump their icon and slide a "+N" out to the right of the count (in the style rank's colour for style payouts,
+  green for cash on the floor, red "-N" when spent; quick gains add up into one "+N"). Large numbers get commas.
+- Icons (`assets/textures/ui/wallet/`, both CC0, ASSETS.md #40 and #41): the red-and-white chip from Kenney's
+  Boardgame Pack and the cyan eye amulet from the Dungeon Crawl Stone Soup tiles (an ancient-looking charm, to
+  fit the Stargate theme).
+- `scripts/ui/style_meter.gd`: every style bonus (kills and tricks, not plain hits and not the debug rank-up)
+  pays 0.05 chips per style point, times the rank's payout: x1 Demise, x1.5 Cutie, x2 Afro, x3 StarGate,
+  x5 SStargate. Fractions carry over to the next bonus. The wallet shows "STYLE PAYOUT x2" in the rank's colour
+  while the meter is up (a "STYLE EARNS CHIPS" reminder shown while it was down was removed in Task 11).
+- `scripts/systems/game_state.gd`: new `currency_added(weapon, relic, source)` signal so the HUD knows where
+  money came from. Cash on the floor still drops and now shows "+N CHIPS".
+- The old text line (`CurrencyLabel` in `scenes/ui/hud.tscn`) is removed.
+
+**Errors or incorrect suggestions**
+- The first version drew its own 16 x 16 icons from a Python script and put the box at the bottom right, above
+  the weapon panel. The team found the icons looked AI-generated (prompt 2), so they were replaced with CC0 art
+  from OpenGameArt, the script was deleted (running it again would have overwritten the new icons), and the box
+  moved under the vitals. There, a "+N" rising above the count would cover the dash bar, so the two currencies
+  are stacked and the "+N" slides out to the right instead.
+- The debug rank-up cheat first paid chips too, which inflated the count while testing; it no longer pays.
+- How relics are earned was not specified, so it is unchanged (only the F3 cheat gives relics for now).
+
+**Testing performed**
+Automated wallet test in the hub (34 checks, 0 failures): the old text is gone, the wallet sits right under the
+health/dash bar, lined up with the dash block and no wider than the bar, the chip is drawn smooth and the amulet
+pixel-sharp, and the two counts line up; the first kill pays
+exactly 3 chips (65 style points x 0.05, fraction 0.25 kept); hits alone pay nothing; quick kills merge their
+"+N"; SStargate pays 5x; pickup, relic and spend pops in the right colours; the counts end on the real values;
+the caption follows the meter's rank and resets when it fades; floor cash is still collected. Screenshots at
+1920x1080 at each step. Style meter suite re-run: 23 checks, 0 failures.
+
+**Student modifications** *(team)*
+
+**What was learned** *(team)*
+
+**Why suggestions were accepted / modified / rejected** *(team)*
+
+---
+
+## Task 11: Bottom-right box art, grapple rope and preview line
+
+- **Date:** 2026-12-11
+- **Type:** UI / HUD + gameplay feedback + asset sourcing + testing
+- **Tool:** Claude Code (AI coding assistant in VS Code), ambientCG (CC0 texture), Godot 4.7 headless and windowed runs
+- **Team member:** Mohamed Ashraf
+
+**Task description**
+Remove the "style earns chips" words from the wallet, use the team's exported `bottom-right-box-UI.png` as the
+bottom-right box, and find a grappling hook line so the grapple shows where the rope goes.
+
+**Prompt / instruction used**
+"remove the words style earns points , and also i exported bottom-right-box-ui.png i want it to replace th ebottom right box plz and also try to get fetch a grabbling hook line so we can add it to the grabbling hook mechanic so we know where the line goes"
+
+**Relevant output**
+- Wallet: the "STYLE EARNS CHIPS" line is gone; the payout line ("STYLE PAYOUT x2") only appears while the style
+  meter is up.
+- `scripts/ui/weapon_panel.gd`: the panel's background is the team's Aseprite box (found in the Aseprite folder
+  and copied to `assets/textures/ui/weapon_panel/`), trimmed, scaled 3x with sharp pixels and stretched as a
+  nine-slice so the rounded corners never stretch. All text got black outlines for the red background; an empty
+  gun's ammo is amber instead of red. The rarity-coloured border is gone (the art has its own border); the weapon
+  name keeps its rarity colour.
+- `scripts/player/grapple_rope.gd` (`GrappleRope`, added to the player in code): a textured rope (ambientCG
+  Rope 001, CC0) from Kiyotaka's left hand bone to the grapple point. It shoots out in 0.12 s, wobbles, sags when
+  slack and snaps back on release. While not grappling, a faint dashed red line points to the grapple point a
+  grapple would catch, so you know where the line will go.
+- `scripts/player/player.gd`: the "which grapple point" choice is now `grapple_candidate()`, shared by the grapple
+  and the preview line; `grapple_target()` and `rope_length()` let the rope read the grapple state.
+
+**Errors or incorrect suggestions**
+- The rope was first too thin and dark to see from the game's camera distance; then, with a glow added, it
+  looked almost white. Settled on a thicker rope with a very faint glow after comparing screenshots.
+- One check in the new test first failed because it looked at the rope before the rope's first update that frame
+  (a timing mistake in the test, not a game bug).
+
+**Testing performed**
+New grapple/HUD test in the hub (16 checks, 0 failures): the rope starts at the LeftHand bone, the preview line
+shows when a point is in range and hides while grappling, the rope's ends are on the hand and the grapple point,
+it retracts and disappears after release, the panel uses the box art at 3x with sharp pixels, and the payout line
+is hidden until the meter is up. Screenshots at 1920x1080. Wallet (34), style meter (23), dissolve (17) and player
+(25) suites re-run with 0 failures.
+
+**Student modifications** *(team)*
+
+**What was learned** *(team)*
+
+**Why suggestions were accepted / modified / rejected** *(team)*
+
+---
+
 ## Task template
 
 - **Date / Type / Tool / Team member:**

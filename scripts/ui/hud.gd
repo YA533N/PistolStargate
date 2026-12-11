@@ -1,34 +1,49 @@
 extends CanvasLayer
 ## Gameplay HUD: the health/dash bar (the team's sprite: three red health segments and a green dash block that
-## refills like water, see shaders/), currencies, current objective and short pop-up messages,
-## plus the weapon panel, the item card for weapons on the floor, a boss health bar and a red flash when hurt.
-## Top right: the Infinite Pistol's charge coins (PistolCharge).
-## The weapon card, panel, pistol coins and boss bar are built in code (see WeaponCard, WeaponPanel, PistolCharge).
-## The style meter gets added here later.
+## refills like water, see shaders/), current objective and short pop-up messages,
+## plus the weapon panel, the item card for weapons on the floor, a boss health bar, and blood-red screen edges
+## (shaders/hurt_vignette.gdshader) that flash when hurt and keep pulsing while health is low.
+## Top right: the Infinite Pistol's charge coins (PistolCharge). Under them on the right: the style meter (StyleMeter).
+## Under the health/dash bar: the wallet (chips and relics, and the style meter's payout). Bottom right: the weapon panel.
+## The weapon card, panel, wallet, pistol coins, style meter and boss bar are built in code (see WeaponCard,
+## WeaponPanel, Wallet, PistolCharge, StyleMeter).
 
 ## Gap between a pickup's position on screen and its item card.
 const CARD_OFFSET := Vector2(70, -40)
 const SCREEN_MARGIN := 16.0
+## The style meter's top edge, below the pistol coins.
+const STYLE_METER_TOP := 140.0
+## The wallet's left edge, in from the health bar's (where the slanted dash block starts in the vitals art).
+const WALLET_INDENT := 40
+const HURT_VIGNETTE := preload("res://shaders/hurt_vignette.gdshader")
+## Below this fraction of max health the screen edges keep pulsing red, stronger and faster the lower it gets.
+const LOW_HEALTH := 0.34
 
 @export var player: Player
 
 @onready var _root: Control = $Root
 @onready var _health_segments: Array[TextureRect] = [%HealthSegment1, %HealthSegment2, %HealthSegment3]
 @onready var _dash_fill: TextureRect = %DashFill
-@onready var _currency_label: Label = %CurrencyLabel
 @onready var _objective_label: Label = %ObjectiveLabel
 @onready var _message_label: Label = %MessageLabel
 
 var _message_tween: Tween
 var _weapon_panel: WeaponPanel
+var _wallet: Wallet
 var _pistol_charge: PistolCharge
 var _card: WeaponCard
 var _card_target: WeaponPickup
+var _style_meter: StyleMeter
 var _boss: Enemy
 var _boss_box: VBoxContainer
 var _boss_name: Label
 var _boss_bar: ProgressBar
-var _hurt_flash: ColorRect
+var _hurt_vignette: ColorRect
+var _hurt_material: ShaderMaterial
+var _hurt_tween: Tween
+## The red edges' strength from the last hit (fades out) and from low health (stays); the stronger one shows.
+var _hurt_level := 0.0
+var _low_health_level := 0.0
 var _health := 0
 var _max_health := 1
 ## Health shown pale in the segments: lags behind real health after a hit, then drains down to it.
@@ -41,10 +56,10 @@ func _ready() -> void:
 	add_to_group("hud")
 	_message_label.modulate.a = 0.0
 	_build_weapon_ui()
+	_build_style_meter()
+	_wallet.watch(_style_meter)
 	_build_boss_bar()
-	_build_hurt_flash()
-	GameState.currency_changed.connect(_on_currency_changed)
-	_on_currency_changed(GameState.weapon_currency, GameState.relic_currency)
+	_build_hurt_vignette()
 
 	if player == null:
 		push_warning("HUD has no player assigned.")
@@ -57,6 +72,7 @@ func _ready() -> void:
 	player.arsenal.changed.connect(_refresh_weapons)
 	player.arsenal.focus_changed.connect(_on_focus_changed)
 	_pistol_charge.watch(player.arsenal)
+	_style_meter.watch(player)
 	_refresh_weapons()
 
 
@@ -142,6 +158,10 @@ func _on_health_changed(current: int, maximum: int) -> void:
 		_ghost_tween.tween_interval(0.35)
 		_ghost_tween.tween_method(_set_ghost_health, _ghost_health, float(current), 0.3)
 	_update_health_segments()
+	# Low health: the red edges stay on, from 0.3 at a third of max health up to 0.6 near zero.
+	var ratio := float(current) / _max_health
+	_low_health_level = lerpf(0.3, 0.6, 1.0 - ratio / LOW_HEALTH) if current > 0 and ratio <= LOW_HEALTH else 0.0
+	_update_hurt_vignette()
 
 
 func _set_ghost_health(value: float) -> void:
@@ -169,13 +189,25 @@ func _set_dash_level(level: float) -> void:
 	(_dash_fill.material as ShaderMaterial).set_shader_parameter("level", level)
 
 
-func _on_player_damaged(_amount: int, _kind: Health.Kind) -> void:
-	_hurt_flash.color.a = 0.35
-	create_tween().tween_property(_hurt_flash, "color:a", 0.0, 0.35)
+## Red screen edges flash, harder for bigger hits, and fade out (the shader page's flash_damage()).
+func _on_player_damaged(amount: int, _kind: Health.Kind) -> void:
+	var strength := clampf(0.6 + 2.0 * amount / _max_health, 0.6, 1.0)
+	if _hurt_tween:
+		_hurt_tween.kill()
+	_hurt_tween = create_tween()
+	_hurt_tween.tween_method(_set_hurt_level, strength, 0.0, 0.6).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 
 
-func _on_currency_changed(weapon: int, relic: int) -> void:
-	_currency_label.text = "Weapon $%d     Relic %d" % [weapon, relic]
+func _set_hurt_level(value: float) -> void:
+	_hurt_level = value
+	_update_hurt_vignette()
+
+
+## Shows the stronger of the hit flash and the low-health pulse. Low health also speeds the pulse up like a heartbeat.
+func _update_hurt_vignette() -> void:
+	_hurt_material.set_shader_parameter("max_alpha", maxf(_hurt_level, _low_health_level))
+	var heartbeat := _low_health_level > 0.0 and _low_health_level >= _hurt_level
+	_hurt_material.set_shader_parameter("pulse_speed", lerpf(1.3, 2.4, inverse_lerp(0.3, 0.6, _low_health_level)) if heartbeat else 1.8)
 
 
 func _build_weapon_ui() -> void:
@@ -184,6 +216,14 @@ func _build_weapon_ui() -> void:
 	_weapon_panel.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT, Control.PRESET_MODE_MINSIZE, 32)
 	_weapon_panel.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	_weapon_panel.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	# Under the health and dash bar, lined up with the dash block's left edge, only as wide as its contents.
+	_wallet = Wallet.new()
+	_wallet.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	var indent := MarginContainer.new()
+	indent.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	indent.add_theme_constant_override("margin_left", WALLET_INDENT)
+	indent.add_child(_wallet)
+	$Root/Stats.add_child(indent)
 	_card = WeaponCard.new()
 	_root.add_child(_card)
 	_pistol_charge = PistolCharge.new()
@@ -191,6 +231,17 @@ func _build_weapon_ui() -> void:
 	# Pinned 32 px from the top right corner; grows to the left as wide as its coins.
 	_pistol_charge.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT, Control.PRESET_MODE_MINSIZE, 32)
 	_pistol_charge.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+
+
+## Right edge, 32 px in like the pistol coins, under them. It draws its own box and grows downward.
+func _build_style_meter() -> void:
+	_style_meter = StyleMeter.new()
+	_root.add_child(_style_meter)
+	_style_meter.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	_style_meter.offset_right = -32.0
+	_style_meter.offset_left = -32.0 - StyleMeter.WIDTH
+	_style_meter.offset_top = STYLE_METER_TOP
+	_style_meter.offset_bottom = STYLE_METER_TOP
 
 
 func _build_boss_bar() -> void:
@@ -217,10 +268,14 @@ func _build_boss_bar() -> void:
 	_boss_box.visible = false
 
 
-func _build_hurt_flash() -> void:
-	_hurt_flash = ColorRect.new()
-	_hurt_flash.color = Color(0.9, 0.05, 0.05, 0.0)
-	_hurt_flash.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_root.add_child(_hurt_flash)
-	_hurt_flash.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_root.move_child(_hurt_flash, 0)
+## Full screen, behind the rest of the HUD, invisible until max_alpha goes up.
+func _build_hurt_vignette() -> void:
+	_hurt_vignette = ColorRect.new()
+	_hurt_vignette.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_hurt_material = ShaderMaterial.new()
+	_hurt_material.shader = HURT_VIGNETTE
+	_hurt_material.set_shader_parameter("max_alpha", 0.0)
+	_hurt_vignette.material = _hurt_material
+	_root.add_child(_hurt_vignette)
+	_hurt_vignette.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_root.move_child(_hurt_vignette, 0)

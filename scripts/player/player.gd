@@ -72,6 +72,7 @@ var _rope_length := 0.0
 
 
 func _ready() -> void:
+	add_child(GrappleRope.new())
 	dash_charges = max_dash_charges
 	_spawn_position = global_position
 	aim_point = global_position - global_basis.z
@@ -211,8 +212,9 @@ func _end_slide() -> void:
 	_slide_time_left = 0.0
 
 
-## Picks the grapple_point nearest the cursor (measured flat on the ground plane) within range.
-func _start_grapple() -> void:
+## The grapple_point a grapple would catch right now: the one nearest the cursor (measured flat on the ground
+## plane) within range. Null if none is in range. GrappleRope shows a faint line to it.
+func grapple_candidate() -> Node3D:
 	var best: Node3D = null
 	var best_dist := INF
 	for node in get_tree().get_nodes_in_group("grapple_point"):
@@ -225,7 +227,21 @@ func _start_grapple() -> void:
 		if d < best_dist:
 			best_dist = d
 			best = point
-	_grapple_target = best
+	return best
+
+
+## The grapple_point we hang from, or null.
+func grapple_target() -> Node3D:
+	return _grapple_target
+
+
+## How long the rope is right now (it reels in while held). The rope sags when we're closer than this.
+func rope_length() -> float:
+	return _rope_length
+
+
+func _start_grapple() -> void:
+	_grapple_target = grapple_candidate()
 	if _grapple_target:
 		_rope_length = _grapple_target.global_position.distance_to(global_position)
 

@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://shaders/portal_veil.gdshader" id="1_shader"]
+[ext_resource type="Script" path="res://scripts/levels/light_flicker.gd" id="2_flicker"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_veil"]
+render_priority = 0
+shader = ExtResource("1_shader")
+shader_parameter/aspect = 1.7
+shader_parameter/speed = 0.4
+
+[sub_resource type="QuadMesh" id="QuadMesh_veil"]
+material = SubResource("ShaderMaterial_veil")
+size = Vector2(1.62, 2.76)
+
+[node name="PortalVeil" type="Node3D"]
+editor_description = "Glowing swirl that fills the opening of portal_frame.fbx, and the light it gives off. Put it at the frame's origin."
+
+[node name="Veil" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.08, 0)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_veil")
+
+[node name="Light" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
+light_color = Color(0.6, 0.4, 1, 1)
+light_energy = 1.6
+omni_range = 6.0
+script = ExtResource("2_flicker")
+mode = 3
+amount = 0.4
+speed = 0.4

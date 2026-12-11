@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://ixfaabmq3oe" path="res://assets/models/props/lights/pendant_lamp.glb" id="1_model"]
+
+[node name="PendantLamp" type="Node3D"]
+editor_description = "Green glass lamp for over a card table. Hangs from its origin (the top of the shade); the rod fades out upward. The spotlight points straight down."
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="PendantLamp" parent="Model" index="0"]
+cast_shadow = 0
+
+[node name="Light" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, -0.2, 0)
+light_color = Color(1, 0.86, 0.62, 1)
+light_energy = 4.0
+shadow_enabled = true
+spot_range = 4.0
+spot_angle = 40.0
+
+[editable path="Model"]

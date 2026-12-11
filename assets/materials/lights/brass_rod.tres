@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/fade_up.gdshader" id="1_shader"]
+
+[resource]
+resource_name = "BrassRod"
+render_priority = 0
+shader = ExtResource("1_shader")
+shader_parameter/albedo = Color(0.86, 0.62, 0.3, 1)
+shader_parameter/metallic = 1.0
+shader_parameter/roughness = 0.38
+shader_parameter/fade_start = 0.4
+shader_parameter/fade_end = 2.0

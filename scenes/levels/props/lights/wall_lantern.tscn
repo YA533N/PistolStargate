@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://bc4p0asa17jov" path="res://assets/models/props/lights/wall_lantern.glb" id="1_model"]
+[ext_resource type="Script" path="res://scripts/levels/light_flicker.gd" id="2_flicker"]
+
+[node name="WallLantern" type="Node3D"]
+editor_description = "Its origin goes on the wall's surface at mount height (about 2.4 m), with +X pointing away from the wall. Reaches about 12 m, so it casts shadows: without them the light would pass through crates and walls."
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="WallLantern" parent="Model" index="0"]
+cast_shadow = 0
+
+[node name="Light" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, -0.31, 0)
+light_color = Color(1, 0.68, 0.38, 1)
+light_energy = 2.2
+light_specular = 0.4
+shadow_enabled = true
+omni_range = 13.0
+omni_attenuation = 0.75
+script = ExtResource("2_flicker")
+
+[editable path="Model"]
