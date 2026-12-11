@@ -1,10 +1,11 @@
 [gd_scene format=3 uid="uid://bpvoq513v7gxu"]
 
-[ext_resource type="Script" uid="uid://d1vukcoj1bcwx" path="res://scenes/levels/arena.gd" id="1_278yd"]
+[ext_resource type="Script" uid="uid://d1vukcoj1bcwx" path="res://scripts/levels/arena.gd" id="1_278yd"]
 [ext_resource type="Material" path="res://assets/materials/arena_floor.tres" id="2_gaio3"]
 [ext_resource type="Material" path="res://assets/materials/metal_plates_013.tres" id="3_oihe3"]
 [ext_resource type="Texture2D" uid="uid://dbpq3swxwo2q0" path="res://assets/textures/christmas_tree_ornament_014/ChristmasTreeOrnament014_2K-JPG_Roughness.jpg" id="4_jfpyw"]
 [ext_resource type="Material" uid="uid://cwcsvn5cmyv3d" path="res://assets/materials/metal_044a.tres" id="5_66mp1"]
+[ext_resource type="Script" uid="uid://cgmt4wh3exdbt" path="res://scripts/levels/gate.gd" id="6_3qy7k"]
 [ext_resource type="PackedScene" uid="uid://cp24615i52mav" path="res://scenes/systems/grapple_point.tscn" id="9_0a8id"]
 [ext_resource type="PackedScene" path="res://scenes/pickups/loot_pickup.tscn" id="10_hred5"]
 [ext_resource type="PackedScene" path="res://scenes/levels/props/lights/lantern_post.tscn" id="11_v4cdm"]
@@ -69,6 +70,7 @@ script = ExtResource("1_278yd")
 environment = SubResource("Environment_arena")
 
 [node name="Geometry" type="Node3D" parent="." unique_id=49704037]
+transform = Transform3D(1.19, 0, 0, 0, 1.19, 0, 0, 0, 1.19, 0, 0, 0)
 
 [node name="Floor" type="StaticBody3D" parent="Geometry" unique_id=951678549]
 
@@ -161,24 +163,29 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34, 2, 15)
 use_collision = true
 size = Vector3(8, 4, 1)
 material = ExtResource("5_66mp1")
+script = ExtResource("6_3qy7k")
+start_open = true
 
 [node name="GateB" type="CSGBox3D" parent="Geometry/Gates" unique_id=316041624]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 15)
 use_collision = true
 size = Vector3(6, 4, 1)
 material = ExtResource("5_66mp1")
+script = ExtResource("6_3qy7k")
 
 [node name="GateC" type="CSGBox3D" parent="Geometry/Gates" unique_id=1483263380]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -32)
 use_collision = true
 size = Vector3(1, 4, 8)
 material = ExtResource("5_66mp1")
+script = ExtResource("6_3qy7k")
 
 [node name="GateD" type="CSGBox3D" parent="Geometry/Gates" unique_id=1272132440]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34, 2, 15)
 use_collision = true
 size = Vector3(8, 4, 1)
 material = ExtResource("5_66mp1")
+script = ExtResource("6_3qy7k")
 
 [node name="LowWalls" type="Node3D" parent="." unique_id=1409524719]
 
