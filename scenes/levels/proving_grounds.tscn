@@ -17,6 +17,7 @@
 [ext_resource type="Material" uid="uid://cwcsvn5cmyv3d" path="res://assets/materials/metal_044a.tres" id="13_wall"]
 [ext_resource type="Material" path="res://assets/materials/metal_062c.tres" id="14_low"]
 [ext_resource type="PackedScene" uid="uid://debm4vwo4vigb" path="res://scenes/levels/space_background.tscn" id="17_7fcaa"]
+[ext_resource type="Script" uid="uid://cy3wfr5nm8ps3" path="res://scripts/enemies/enemy_types.gd" id="18_mmum6"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_arena"]
 sky_top_color = Color(0.42, 0.42, 0.48, 1)
@@ -358,3 +359,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.1652565, 1.692277, -9.6154
 
 [node name="GrapplePoint5" parent="GrapplePoints" unique_id=474562734 instance=ExtResource("7_264vp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.7361336, 7.3656025, -10.536875)
+
+[node name="EnemyTypes" type="Node" parent="." unique_id=1730461249]
+script = ExtResource("18_mmum6")
