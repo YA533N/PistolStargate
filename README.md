@@ -1,6 +1,6 @@
 # Pistol Stargate
 
-**Play it:** [Windows build (Google Drive)](https://drive.google.com/file/d/1VZGlFS-eRH_Wzjay8mTVwlh_GiusO24U/view?usp=sharing) · **Watch it:** [demo video](https://www.youtube.com/watch?v=CxYxx2_LKxQ) · **Source:** [github.com/YA533N/PistolStargate](https://github.com/YA533N/PistolStargate)
+**Play it:** [Windows build (OneDrive)](https://1drv.ms/u/c/17aefb613ef884f2/IQBM6Fp934GWQ4ZWoRh64ELOAQ-EtAwxSGazlFaZcxQbics?e=m2XRZt) · **Watch it:** [demo video](https://www.youtube.com/watch?v=CxYxx2_LKxQ) · **Source:** [github.com/YA533N/PistolStargate](https://github.com/YA533N/PistolStargate)
 
 Isometric bullet hell looter shooter set in space. DMET 909 final team project.
 
