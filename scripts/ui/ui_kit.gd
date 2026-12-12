@@ -14,6 +14,14 @@ static func label(parent: Node, font_size: int, color := Color.WHITE, outline :=
 	return result
 
 
+## 1 -> "1ST", 2 -> "2ND", 3 -> "3RD", 4 -> "4TH", 11 -> "11TH", 22 -> "22ND".
+static func ordinal(number: int) -> String:
+	var suffix := "TH"
+	if number % 100 < 11 or number % 100 > 13:
+		suffix = ["TH", "ST", "ND", "RD", "TH", "TH", "TH", "TH", "TH", "TH"][number % 10]
+	return "%d%s" % [number, suffix]
+
+
 static func panel_style(border: Color, background := Color(0.03, 0.03, 0.06, 0.92), border_width := 3) -> StyleBoxFlat:
 	var style := StyleBoxFlat.new()
 	style.bg_color = background

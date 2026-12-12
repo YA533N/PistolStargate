@@ -28,6 +28,9 @@ const LOW_HEALTH := 0.34
 @onready var _message_label: Label = %MessageLabel
 
 var _message_tween: Tween
+## Small caption at the bottom centre: "1ST WAVE", "WAVE CLEARED" (show_wave, show_caption).
+var _caption: Label
+var _caption_tween: Tween
 var _weapon_panel: WeaponPanel
 var _wallet: Wallet
 var _pistol_charge: PistolCharge
@@ -62,6 +65,7 @@ func _ready() -> void:
 	_build_style_meter()
 	_wallet.watch(_style_meter)
 	_build_boss_bar()
+	_build_caption()
 	_build_hurt_vignette()
 
 	if player == null:
@@ -104,6 +108,22 @@ func show_message(text: String, duration := 2.5) -> void:
 
 
 ## Shows a health bar for this enemy at the top of the screen until it dies.
+## A new wave: a small "1ST WAVE" at the bottom of the screen.
+func show_wave(number: int, duration := 2.5) -> void:
+	show_caption("%s WAVE" % UiKit.ordinal(number), duration)
+
+
+## A short word or two at the bottom centre that fades in, holds and fades out.
+func show_caption(text: String, duration := 2.5) -> void:
+	_caption.text = text
+	if _caption_tween:
+		_caption_tween.kill()
+	_caption_tween = create_tween()
+	_caption_tween.tween_property(_caption, "modulate:a", 1.0, 0.2)
+	_caption_tween.tween_interval(duration)
+	_caption_tween.tween_property(_caption, "modulate:a", 0.0, 0.5)
+
+
 func track_boss(enemy: Enemy) -> void:
 	_boss = enemy
 	_boss_name.text = enemy.display_name
@@ -293,6 +313,17 @@ func _build_boss_bar() -> void:
 	_boss_bar.add_theme_stylebox_override("fill", fill)
 	_boss_box.add_child(_boss_bar)
 	_boss_box.visible = false
+
+
+func _build_caption() -> void:
+	_caption = UiKit.label(_root, 28, Color(1, 0.82, 0.4), 6)
+	_caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_caption.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
+	_caption.offset_left = -300.0
+	_caption.offset_right = 300.0
+	_caption.offset_top = -86.0
+	_caption.offset_bottom = -48.0
+	_caption.modulate.a = 0.0
 
 
 ## Full screen, behind the rest of the HUD, invisible until max_alpha goes up.

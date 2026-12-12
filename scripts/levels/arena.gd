@@ -179,7 +179,7 @@ func _start_zone() -> void:
 		wave = w
 		await _run_wave(z, w)
 		if w < z.waves.size() - 1:
-			_message("WAVE CLEARED", 1.6)
+			get_tree().call_group("hud", "show_caption", "WAVE CLEARED", 1.6)
 			await _wait(BREATHER)
 	if z.get("boss", false):
 		await _run_boss()
@@ -195,7 +195,7 @@ func _run_wave(z: Dictionary, w: int) -> void:
 	_queue.shuffle()
 	# Elites come in the second half of a wave, once the small fry have thinned out.
 	_queue.sort_custom(func(a: int, b: int) -> bool: return _is_elite(a) == false and _is_elite(b))
-	_message("WAVE %d / %d\n%s" % [w + 1, z.waves.size(), data.tip], 3.5)
+	get_tree().call_group("hud", "show_wave", w + 1)
 	var total := _queue.size()
 	var spawned := 0
 	while not _queue.is_empty() or _alive > 0:
@@ -203,7 +203,7 @@ func _run_wave(z: Dictionary, w: int) -> void:
 			var pack := mini(randi_range(PACK_SIZE.x, PACK_SIZE.y), mini(_queue.size(), MAX_ALIVE - _alive))
 			_spawn_pack(pack)
 			spawned += pack
-		_objective("%s  -  wave %d/%d  -  %d left" % [z.objective, w + 1, z.waves.size(), total - spawned + _alive])
+		_objective("%s  -  %s WAVE  -  %d left" % [z.objective, UiKit.ordinal(w + 1), total - spawned + _alive])
 		await _wait(PACK_INTERVAL if not _queue.is_empty() else 0.25)
 		if _player.health.is_dead():
 			return

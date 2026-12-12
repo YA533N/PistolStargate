@@ -49,6 +49,10 @@ func _ready() -> void:
 	_tree.anim_player = _tree.get_path_to(anim_player)
 	_tree.tree_root = _build_tree()
 	_tree.active = true
+	# Evaluate once now so the state machine starts in "loco". A transition request sent before the tree's
+	# first update (the player spawns a little above the floor, so the very first frame asks for "fall") left
+	# it with no current state at all: no clip plays and he stood in the T-pose for the whole level.
+	_tree.advance(0.0)
 
 
 func _process(delta: float) -> void:
@@ -100,7 +104,8 @@ func _pick_state(delta: float) -> StringName:
 
 
 func _set_state(new_state: StringName) -> void:
-	if new_state == state:
+	# Safety net: if the transition ever reports no current state, ask again for the one we want.
+	if new_state == state and String(_tree.get("parameters/state/current_state")) != "":
 		return
 	state = new_state
 	_tree.set("parameters/state/transition_request", String(new_state))

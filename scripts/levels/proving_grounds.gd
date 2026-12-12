@@ -131,7 +131,7 @@ func _run_waves() -> void:
 	AudioManager.set_mood(&"combat")
 	for w in WAVES.size():
 		var wave: Dictionary = WAVES[w]
-		_message("WAVE %d / %d\n%s" % [w + 1, WAVES.size(), wave.tip], 4.0)
+		get_tree().call_group("hud", "show_wave", w + 1)
 		await _wait(1.2)
 		var alive := [0]
 		var spawns := ALIEN_SPAWNS.duplicate()
@@ -143,7 +143,7 @@ func _run_waves() -> void:
 			await _wait(0.35)
 		while alive[0] > 0:
 			await _wait(0.25)
-		_message("WAVE CLEARED", 1.6)
+		get_tree().call_group("hud", "show_caption", "WAVE CLEARED", 1.6)
 		await _wait(2.2)
 	GameState.proving_grounds_checkpoint = "boss"
 
