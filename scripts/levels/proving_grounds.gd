@@ -38,7 +38,7 @@ const WAVES := [
 
 
 func _ready() -> void:
-	AudioManager.play_music(preload("res://assets/audio/music/CasinoJazz.mp3"))
+	AudioManager.set_mood(&"lounge")
 
 	_set_portal_open(false)
 	if GameState.proving_grounds_checkpoint == "boss":
@@ -128,6 +128,7 @@ func _respawn_tutorial_guns() -> void:
 
 ## The three tutorial waves, one after another; each ends when its last alien dies.
 func _run_waves() -> void:
+	AudioManager.set_mood(&"combat")
 	for w in WAVES.size():
 		var wave: Dictionary = WAVES[w]
 		_message("WAVE %d / %d\n%s" % [w + 1, WAVES.size(), wave.tip], 4.0)
@@ -149,6 +150,7 @@ func _run_waves() -> void:
 
 func _start_boss_fight() -> void:
 	_player.input_enabled = true
+	AudioManager.set_mood(&"combat")
 	var boss := FIRST_DESCENDANT.instantiate() as FirstDescendant
 	add_child(boss)
 	boss.global_position = _boss_spawn.global_position + Vector3.UP * 14.0
@@ -160,6 +162,7 @@ func _start_boss_fight() -> void:
 func _on_boss_defeated() -> void:
 	GameState.proving_grounds_checkpoint = ""
 	GameState.proving_grounds_done = true
+	AudioManager.set_mood(&"lounge")
 	_message("PROVING GROUNDS CLEARED", 3.0)
 	await _wait(3.5)
 	_trooper.global_position = Loot.landing_spot(_player, _player.global_position, 2.5, 2.5)

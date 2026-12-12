@@ -26,6 +26,11 @@ var loadout := {}
 var proving_grounds_done := false
 ## Where the Proving Grounds restarts after the player dies: "" (the beginning) or "boss".
 var proving_grounds_checkpoint := ""
+## The Arena: the zone the player has reached (0 the Neon Strip, 1 the Gene Vault, 2 the High Rollers' Floor,
+## 3 the House). Dying, or leaving for the hub and coming back, restarts at that zone with the earlier ones open.
+var arena_checkpoint := 0
+## The Arena's boss has been beaten this run.
+var arena_done := false
 ## Ids of the relics bought this run (see RelicLibrary).
 var relics: Array[StringName] = []
 ## The guns for sale on the hub's bar counter, one weapon id per spot ("" once bought). Rolled again each time
@@ -108,6 +113,8 @@ func reset_run() -> void:
 	loadout = {}
 	proving_grounds_done = false
 	proving_grounds_checkpoint = ""
+	arena_checkpoint = 0
+	arena_done = false
 	relics.clear()
 	bar_stock.clear()
 	wake_up_pending = true

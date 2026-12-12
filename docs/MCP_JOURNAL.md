@@ -705,6 +705,144 @@ Proving Grounds 10/10, hub 25/25, wallet 34/34, player 23 + 17 + 25, grapple rop
 
 ---
 
+## Task 15: Mizo's aliens animated and re-skinned; tutorial waves in the Proving Grounds
+
+- **Date:** 2026-12-12
+- **Type:** Branch merge + animation + texturing + enemy AI + level scripting + testing
+- **Tool:** Claude Code (AI coding assistant in VS Code), Godot 4.7, numpy / Pillow, CC0 creature sounds
+- **Team member:** Mohamed Ashraf
+
+**Task description**
+Mizo pushed three enemies (Scout, Gunner, Brute) with alien models on the `mizo` branch. They had to be merged,
+textured in the game's gritty style, rigged and animated, and some of them used as a tutorial in the Proving Grounds.
+
+**Prompt / instruction used**
+"my friend pushed on branch called mizo , he made 3 enemies and had 3 models for them and he wnated me to texture
+them and u rig it and add animations so merge with his branch and do all of that stuff ater u r done and after that
+put some of those enemies in training grounds and texture them with the artstyle we agreed on"
+
+**Relevant output**
+- Merged `mizo` (enemy archetypes and the Alien Pack models).
+- The pack's models already had a skeleton, so no new rig was needed. Idle, walk, run, attack, hit and death clips
+  are generated in code on that rig.
+- Gritty re-skin with glowing markings in each alien's neon colour.
+- AI:
+  - path-finding round cover on an automatically baked navigation mesh;
+  - horde separation so packs don't stack;
+  - timed claw swipes, eye-spit bolts and a ground slam;
+  - an elite Brute;
+  - death animation, then dissolve.
+- Alien voices made from CC0 creature sounds.
+- Proving Grounds: three tutorial alien waves before the boss, with a checkpoint.
+
+**Errors or incorrect suggestions**
+- Mizo's `enemy_types.gd` sat in `scenes/levels/`; the working copy moved to `scripts/enemies/`.
+- The pack's licence is not recorded yet (see ASSETS.md).
+
+**Testing performed**
+Alien test (attacks, paths, deaths, tutorial waves) passing; regression suite passing at the time of the commit.
+
+**Student modifications** *(team)*
+
+**What was learned** *(team)*
+
+**Why suggestions were accepted / modified / rejected** *(team)*
+
+---
+
+## Task 16: Yaseen's arena merged; casino-cyberpunk art pass, robot hordes, blood, jazz, final polish
+
+- **Date:** 2026-12-12
+- **Type:** Branch merge + level design + art pass + new enemies + audio + VFX + bug fixing + testing
+- **Tool:** Claude Code (AI coding assistant in VS Code), Godot 4.7, numpy / Pillow / ffmpeg, Quaternius (CC0 robots),
+  ambientCG (CC0 textures), Kenney / OpenGameArt (CC0 sounds), incompetech (Kevin MacLeod, CC-BY 4.0 music)
+- **Team member:** Mohamed Ashraf
+
+**Task description**
+Merge Yaseen's `level-design` branch (the arena: neon slums, bio lab, casino). Make its art match the hub and
+Proving Grounds, keeping the first level a cyberpunk casino. Add more animated enemies, including models from the
+internet, in hordes, with alien sounds when they shoot. Add realistic, gritty blood when enemies die, chill lounge
+jazz in the hub and hot jazz in fights. Then finalise: no bugs, fun and fairly hard, presentable as a real game.
+
+**Prompt / instruction used**
+"... merge with level design branch where he made the levels, i want u to then either add more enemies with
+animating so rigging and allat and polish the artstyle of the levels and make the artstyle consistent with what we
+did to the hub and the training grounds ... add sound effects to the enemies maybe weird sounds the aliens make when
+they shoot a gun, make sure theres hords of enemies ... also add music jazzy music that comes from casino change the
+jazzy music in the hub into a more chill jazzy vibe and then when fighting starts more hype jazz, make sure when i
+kill an enemy theres blood on the floor and it looks realistic and gritty ... first level supposed to be a cyberpunk
+casino vibe so get with that vibe and stick to it ... make sure everything is up to the standard of an official game"
+
+**Relevant output**
+- **Arena director (`arena.gd`).** Four zones in order:
+
+  | Zone | Gate that opens when it's cleared |
+  |---|---|
+  | Neon Strip | A |
+  | Gene Vault | C |
+  | High Rollers' Floor | D and B |
+  | The House | none: it ends with the First Descendant boss |
+
+  - Each zone shuts its gates when you enter (walls of red light).
+  - Three waves, each with a tip, arrive in packs of 3 to 5 from the zone's edges, with at most 18 alive at once.
+  - Spawn spots are checked against the navigation mesh and for room to stand.
+  - Clearing a zone opens the next gate, switches the music back to the lounge band and drops health and ammo.
+  - A checkpoint per zone survives dying and trips to the hub.
+- **Robots.** Four Quaternius CC0 robots, already rigged and animated, in black-and-gold casino-security liveries
+  on PaintedMetal textures:
+  - Crawler: a kamikaze that also blows up when shot and hurts the enemies round it.
+  - Enforcer: fires 3-round bursts.
+  - Drone: hovers and strafes.
+  - Juggernaut (elite): a 5-bolt fan and a stomp.
+
+  Each robot has bit-crushed sounds for attacking, hurting, dying and idling.
+- **Gore (`Gore`).**
+  - Hits leave small splashes.
+  - Deaths leave a wet blood pool that spreads out over a second, with sprays and a burst of droplets. Robots leave
+    black oil; training dummies leave nothing.
+  - The decal textures are generated (albedo, normal and ORM maps). At most 120 stay; the oldest fade out.
+- **Music.**
+  - `AudioManager.set_mood()` crossfades between two playlists: lounge (Lobby Time, Bossa Antigua) in the hub and
+    between fights, and combat (Hot Swing, Fast Talkin) when a fight starts.
+- **Arena art pass.**
+  - Neon Strip: wet street.
+  - Gene Vault: green-lit bio-lab deck.
+  - High Rollers' Floor: marble-and-brass checker floor, chandeliers, gold slot-machine rows, and a burgundy vault
+    with gold pillars and card tables.
+  - Brick outer walls with neon bands, neon signs over the gates, an energy-barrier shader for locked gates, and
+    purple fog and glow.
+  - Every casino prop is solid.
+- **Death.** Slow motion, "BUSTED", a dark red fade, then a restart at the checkpoint.
+
+**Errors or incorrect suggestions**
+- **No spawn spots found at first.** The navigation mesh sits about 0.44 m above the floor, and the baked region
+  takes a few frames to apply. The spot check now compares horizontal distance and retries until every zone has
+  spots.
+- **Music didn't compile.** Preloading the new music before Godot had imported it broke the script. It is now
+  loaded by path.
+- **Blood didn't look right.** The first blood decals had speckles across the whole square and read too dark. The
+  noise is now kept inside the splatter, with a fading border and brighter blood.
+- **Drones washed the level out to white.** The Quaternius drone file contains two directional lights, so every
+  drone added a sun to the level and turned every prop near the fight white.
+  - Found by elimination: screenshots with glow off, with enemies hidden, then one kind at a time.
+  - Lights and cameras are now stripped from enemy models.
+  - No other model in the project has embedded lights.
+- **Pale props bloomed into soft white glows.** The emission on the casino props was dimmed, and the glow threshold
+  was raised so only the neon blooms.
+
+**Testing performed**
+New: robots 18/18; arena flow (all four zones start, lock, clear and open the right gates, checkpoint restart,
+boss finale); death sequence 9/9; screenshots of every zone and of a casino fight with every robot kind.
+Regression: see TESTING.md T94 to T102.
+
+**Student modifications** *(team)*
+
+**What was learned** *(team)*
+
+**Why suggestions were accepted / modified / rejected** *(team)*
+
+---
+
 ## Task template
 
 - **Date / Type / Tool / Team member:**

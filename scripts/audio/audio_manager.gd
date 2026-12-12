@@ -1,17 +1,103 @@
 extends Node
-var _music := AudioStreamPlayer.new()
+## Music and one-shot sounds for the whole game (autoload "AudioManager").
+##
+## Music has moods. Each mood is a playlist of jazz tracks that plays through in order and loops:
+## - "lounge": chill casino jazz, for the hub and the quiet moments between fights;
+## - "combat": hot swing, for when the fighting starts.
+## `set_mood()` crossfades from one mood to the other; levels call it as fights start and end.
+
+## Paths, loaded the first time a mood plays.
+const MOODS := {
+	&"lounge": [
+		"res://assets/audio/music/lounge_lobby_time.ogg",
+		"res://assets/audio/music/lounge_bossa_antigua.ogg",
+	],
+	&"combat": [
+		"res://assets/audio/music/combat_hot_swing.ogg",
+		"res://assets/audio/music/combat_fast_talkin.ogg",
+	],
+}
+## Loudness of each mood, in dB (the tracks are normalised to the same level; combat sits a little hotter).
+const MOOD_VOLUME := {&"lounge": -19.0, &"combat": -16.0}
+const SILENT_DB := -60.0
+const FADE_TIME := 1.6
+## Loudness of a single song from play_music() (the menus).
+const SONG_VOLUME := -20.0
+
+var mood: StringName = &""
+
+var _players: Array[AudioStreamPlayer] = []
+var _active := 0
+var _track := {}
+var _fade: Tween
+
 
 func _ready() -> void:
-	_music.volume_db = -20.0
-	add_child(_music)
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	for i in 2:
+		var p := AudioStreamPlayer.new()
+		p.volume_db = SILENT_DB
+		p.finished.connect(_on_track_finished.bind(p))
+		add_child(p)
+		_players.append(p)
 
-## Plays a song. If that song is already playing, it keeps going instead of restarting.
+
+## Plays one song (looped by its own import settings). If that song is already playing, it keeps going.
 func play_music(stream: AudioStream) -> void:
-	if _music.stream == stream and _music.playing:
+	if _players[_active].stream == stream and _players[_active].playing:
 		return
-	_music.stream = stream
-	_music.play()
-	
+	mood = &""
+	_crossfade_to(stream, SONG_VOLUME, 0.6)
+
+
+## Crossfades to a mood's playlist ("lounge" or "combat"). Asking for the mood already playing does nothing,
+## so levels can call it every time a fight starts or ends.
+func set_mood(new_mood: StringName, fade_time := FADE_TIME) -> void:
+	if new_mood == mood and _players[_active].playing:
+		return
+	mood = new_mood
+	var list: Array = MOODS[new_mood]
+	var index: int = _track.get(new_mood, 0) % list.size()
+	_crossfade_to(load(list[index]), MOOD_VOLUME[new_mood], fade_time)
+
+
+## Fades all music out.
+func stop_music(fade_time := FADE_TIME) -> void:
+	mood = &""
+	_crossfade_to(null, SILENT_DB, fade_time)
+
+
+func _crossfade_to(stream: AudioStream, volume_db: float, fade_time: float) -> void:
+	var old := _players[_active]
+	_active = 1 - _active
+	var new := _players[_active]
+	if _fade:
+		_fade.kill()
+	_fade = create_tween().set_parallel()
+	if stream:
+		new.stream = stream
+		new.volume_db = SILENT_DB
+		new.play()
+		_fade.tween_property(new, "volume_db", volume_db, fade_time).set_trans(Tween.TRANS_SINE)
+	else:
+		new.stop()
+	if old.playing:
+		_fade.tween_property(old, "volume_db", SILENT_DB, fade_time).set_trans(Tween.TRANS_SINE)
+		_fade.chain().tween_callback(old.stop)
+
+
+func _on_track_finished(player: AudioStreamPlayer) -> void:
+	if player != _players[_active]:
+		return
+	if mood == &"":
+		player.play()  # a single song loops
+		return
+	var list: Array = MOODS[mood]
+	_track[mood] = (_track.get(mood, 0) + 1) % list.size()
+	player.stream = load(list[_track[mood]])
+	player.play()
+
+
 const SFX = {
 	"health_pickup": preload("res://assets/audio/sfx/HealthPickup.mp3"),
 	"weapon_pickup": preload("res://assets/audio/sfx/WeaponPickup.mp3"),

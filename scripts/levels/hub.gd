@@ -9,7 +9,8 @@ extends Node3D
 
 
 func _ready() -> void:
-	AudioManager.play_music(preload("res://assets/audio/music/CasinoJazz.mp3"))
+	# Chill lounge jazz in the casino; the fights elsewhere swing it up (AudioManager moods).
+	AudioManager.set_mood(&"lounge")
 	if GameState.wake_up_pending:
 		GameState.wake_up_pending = false
 		WakeUp.play(self)

@@ -1,0 +1,19 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/casino_checker.gdshader" id="1_shader"]
+[ext_resource type="Texture2D" path="res://assets/textures/marble_016/Marble016_1K-JPG_Color.jpg" id="2_dark"]
+[ext_resource type="Texture2D" path="res://assets/textures/marble_021/Marble021_1K-JPG_Color.jpg" id="3_light"]
+[ext_resource type="Texture2D" path="res://assets/textures/marble_016/Marble016_1K-JPG_NormalGL.jpg" id="4_normal"]
+
+[resource]
+resource_name = "Casino marble checker"
+render_priority = 0
+shader = ExtResource("1_shader")
+shader_parameter/marble_dark = ExtResource("2_dark")
+shader_parameter/marble_light = ExtResource("3_light")
+shader_parameter/marble_normal = ExtResource("4_normal")
+shader_parameter/tile_size = 1.6
+shader_parameter/texture_scale = 0.35
+shader_parameter/light_tint = Color(0.92, 0.88, 0.82, 1)
+shader_parameter/seam_color = Color(0.75, 0.55, 0.2, 1)
+shader_parameter/seam_width = 0.025

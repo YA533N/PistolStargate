@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/energy_barrier.gdshader" id="1_shader"]
+
+[resource]
+resource_name = "Gate barrier"
+render_priority = 0
+shader = ExtResource("1_shader")
+shader_parameter/color = Color(1, 0.12, 0.3, 1)
+shader_parameter/intensity = 1.6
+shader_parameter/line_density = 9.0
+shader_parameter/speed = 1.4

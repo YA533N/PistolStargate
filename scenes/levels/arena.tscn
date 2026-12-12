@@ -4,7 +4,6 @@
 [ext_resource type="Material" path="res://assets/materials/arena_floor.tres" id="2_gaio3"]
 [ext_resource type="Material" path="res://assets/materials/metal_plates_013.tres" id="3_oihe3"]
 [ext_resource type="Shader" uid="uid://dtev47t3nybn" path="res://assets/materials/Interior/checkered_floor.gdshader" id="4_j81am"]
-[ext_resource type="Texture2D" uid="uid://dbpq3swxwo2q0" path="res://assets/textures/christmas_tree_ornament_014/ChristmasTreeOrnament014_2K-JPG_Roughness.jpg" id="4_jfpyw"]
 [ext_resource type="Material" uid="uid://cwcsvn5cmyv3d" path="res://assets/materials/metal_044a.tres" id="5_66mp1"]
 [ext_resource type="Script" uid="uid://cgmt4wh3exdbt" path="res://scripts/levels/gate.gd" id="6_3qy7k"]
 [ext_resource type="PackedScene" uid="uid://cwjfvu5juwjeo" path="res://assets/models/Neon_slums/dumpster.glb" id="7_14gy6"]
@@ -60,6 +59,22 @@
 [ext_resource type="PackedScene" uid="uid://biwboqxqlqnvs" path="res://assets/models/CasinoSection/roulette_table.glb" id="57_jhe7h"]
 [ext_resource type="PackedScene" uid="uid://w31nbymouswv" path="res://assets/models/CasinoSection/slot_machine_gold.glb" id="58_6o5lo"]
 [ext_resource type="PackedScene" uid="uid://eomacjb6x8b3" path="res://assets/models/CasinoSection/velvet_rope.glb" id="59_b8kx1"]
+[ext_resource type="Material" path="res://assets/materials/arena/street.tres" id="70_street"]
+[ext_resource type="Material" path="res://assets/materials/arena/bio_floor.tres" id="71_bio_floor"]
+[ext_resource type="Material" path="res://assets/materials/arena/casino_floor.tres" id="72_casino_floor"]
+[ext_resource type="Material" path="res://assets/materials/arena/gate_barrier.tres" id="73_gate"]
+[ext_resource type="Material" path="res://assets/materials/arena/vault_carpet.tres" id="74_red_carpet"]
+[ext_resource type="Material" path="res://assets/materials/hub/concrete_wall.tres" id="75_concrete"]
+[ext_resource type="Material" path="res://assets/materials/hub/black_marble.tres" id="76_black_marble"]
+[ext_resource type="Material" path="res://assets/materials/hub/brick_wall.tres" id="77_brick"]
+[ext_resource type="Material" path="res://assets/materials/hub/gold.tres" id="78_gold"]
+[ext_resource type="PackedScene" path="res://scenes/levels/props/lights/chandelier.tscn" id="79_chandelier"]
+[ext_resource type="PackedScene" path="res://scenes/hub/fire_barrel.tscn" id="80_fire_barrel"]
+[ext_resource type="PackedScene" path="res://assets/models/props/polyhaven/trashbag/trashbag_1k.gltf" id="81_trashbag"]
+[ext_resource type="PackedScene" path="res://assets/models/props/polyhaven/concrete_road_barrier/concrete_road_barrier_1k.gltf" id="82_barrier"]
+[ext_resource type="PackedScene" path="res://assets/models/props/polyhaven/metal_trash_can/metal_trash_can_1k.gltf" id="83_trash_can"]
+[ext_resource type="PackedScene" path="res://assets/models/props/polyhaven/cardboard_box_01/cardboard_box_01_1k.gltf" id="84_cardboard"]
+[ext_resource type="Script" path="res://scripts/levels/prop_collider.gd" id="99_prop_collider"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_arena"]
 sky_top_color = Color(0.03, 0.015, 0.025, 1)
@@ -72,15 +87,28 @@ sky_material = SubResource("ProceduralSkyMaterial_arena")
 
 [sub_resource type="Environment" id="Environment_arena"]
 background_mode = 3
-background_color = Color(0.06, 0.02, 0.03, 1)
+background_color = Color(0.03, 0.02, 0.07, 1)
 background_canvas_max_layer = -1
 sky = SubResource("Sky_arena")
 ambient_light_source = 2
-ambient_light_color = Color(0.55, 0.42, 0.6, 1)
-ambient_light_energy = 0.14
+ambient_light_color = Color(0.55, 0.4, 0.82, 1)
+ambient_light_energy = 0.4
 reflected_light_source = 2
 tonemap_mode = 2
+ssao_enabled = true
+ssao_intensity = 2.5
 glow_enabled = true
+glow_intensity = 1.0
+glow_hdr_threshold = 1.25
+glow_blend_mode = 1
+fog_enabled = true
+fog_light_color = Color(0.36, 0.18, 0.46, 1)
+fog_density = 0.0035
+fog_height = 1.2
+fog_height_density = 0.1
+adjustment_enabled = true
+adjustment_contrast = 1.1
+adjustment_saturation = 1.18
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_floor"]
 size = Vector3(100, 1, 100)
@@ -95,18 +123,6 @@ shader = ExtResource("4_j81am")
 shader_parameter/color_a = Color(0.72882164, 0.72882205, 0.7288219, 1)
 shader_parameter/color_b = Color(0, 0, 0, 1)
 shader_parameter/tile_size = 0.4
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7fcaa"]
-albedo_texture = ExtResource("4_jfpyw")
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mmum6"]
-albedo_texture = ExtResource("4_jfpyw")
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x1bf0"]
-albedo_texture = ExtResource("4_jfpyw")
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gp70r"]
-albedo_texture = ExtResource("4_jfpyw")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_lldgs"]
 size = Vector3(2.1, 1.24, 1.1)
@@ -339,7 +355,7 @@ size = Vector3(2.1, 0.3, 2.1)
 [sub_resource type="BoxShape3D" id="BoxShape3D_portal"]
 size = Vector3(3, 3.5, 1)
 
-[node name="ProvingGrounds" type="Node3D" unique_id=749632208]
+[node name="Arena" type="Node3D" unique_id=749632208]
 script = ExtResource("1_278yd")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1212451100]
@@ -356,45 +372,45 @@ shape = SubResource("BoxShape3D_floor")
 
 [node name="Mesh" type="MeshInstance3D" parent="Geometry/Floor" unique_id=810876645]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
-material_override = ExtResource("2_gaio3")
+material_override = ExtResource("70_street")
 mesh = SubResource("BoxMesh_floor")
 
 [node name="CheckeredFloor4" type="CSGBox3D" parent="Geometry/Floor/Mesh" unique_id=165085307]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.081318, 0.41345653, -18.211145)
 size = Vector3(35, 0.2, 66)
-material = SubResource("ShaderMaterial_fauyr")
+material = ExtResource("72_casino_floor")
 
 [node name="CheckeredFloor4" type="CSGBox3D" parent="Geometry/Floor/Mesh/CheckeredFloor4" unique_id=1421101939]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.846504, 0.050000016, -14.287729)
 size = Vector3(16, 0.2, 35)
-material = SubResource("ShaderMaterial_fauyr")
+material = ExtResource("72_casino_floor")
 
 [node name="Walling" type="Node3D" parent="Geometry" unique_id=1804333590]
 
 [node name="WallNorth" type="CSGBox3D" parent="Geometry/Walling" unique_id=115661399]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -50.499996)
-material_override = SubResource("StandardMaterial3D_7fcaa")
+material_override = ExtResource("77_brick")
 use_collision = true
 size = Vector3(102, 10, 1)
 material = ExtResource("5_66mp1")
 
 [node name="WallSouth" type="CSGBox3D" parent="Geometry/Walling" unique_id=2144333750]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 50.499996)
-material_override = SubResource("StandardMaterial3D_mmum6")
+material_override = ExtResource("77_brick")
 use_collision = true
 size = Vector3(102, 10, 1)
 material = ExtResource("5_66mp1")
 
 [node name="WallEast" type="CSGBox3D" parent="Geometry/Walling" unique_id=1164414737]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50.499996, 4, 0)
-material_override = SubResource("StandardMaterial3D_x1bf0")
+material_override = ExtResource("77_brick")
 use_collision = true
 size = Vector3(1, 10, 100)
 material = ExtResource("5_66mp1")
 
 [node name="WallWest" type="CSGBox3D" parent="Geometry/Walling" unique_id=234225613]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -50.499996, 4, 0)
-material_override = SubResource("StandardMaterial3D_gp70r")
+material_override = ExtResource("77_brick")
 use_collision = true
 size = Vector3(1, 10, 100)
 material = ExtResource("5_66mp1")
@@ -403,46 +419,55 @@ material = ExtResource("5_66mp1")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.999996, 2, 14.999999)
 use_collision = true
 size = Vector3(12, 4, 1)
+material = ExtResource("75_concrete")
 
 [node name="DivSouth2" type="CSGBox3D" parent="Geometry/Walling" unique_id=478184796]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.5, 2, 14.999999)
 use_collision = true
 size = Vector3(27, 4, 1)
+material = ExtResource("75_concrete")
 
 [node name="DivSouth3" type="CSGBox3D" parent="Geometry/Walling" unique_id=1190488435]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.5, 2, 14.999999)
 use_collision = true
 size = Vector3(27, 4, 1)
+material = ExtResource("75_concrete")
 
 [node name="DivSouth4" type="CSGBox3D" parent="Geometry/Walling" unique_id=47761174]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43.999996, 2, 14.999999)
 use_collision = true
 size = Vector3(12, 4, 1)
+material = ExtResource("75_concrete")
 
 [node name="BossWallW" type="CSGBox3D" parent="Geometry/Walling" unique_id=807852710]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.999999, 2, 0)
 use_collision = true
 size = Vector3(1, 4, 30)
+material = ExtResource("76_black_marble")
 
 [node name="BossWallE" type="CSGBox3D" parent="Geometry/Walling" unique_id=225291252]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.999999, 2, 0)
 use_collision = true
 size = Vector3(1, 4, 30)
+material = ExtResource("76_black_marble")
 
 [node name="BossWallN" type="CSGBox3D" parent="Geometry/Walling" unique_id=1946005955]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -14.999999)
 use_collision = true
 size = Vector3(31, 4, 1)
+material = ExtResource("76_black_marble")
 
 [node name="DivNorthA" type="CSGBox3D" parent="Geometry/Walling" unique_id=1138478439]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -43)
 use_collision = true
 size = Vector3(1, 4, 14)
+material = ExtResource("75_concrete")
 
 [node name="DivNorthB" type="CSGBox3D" parent="Geometry/Walling" unique_id=2053071765]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -21.5)
 use_collision = true
 size = Vector3(1, 4, 13)
+material = ExtResource("75_concrete")
 
 [node name="Gates" type="Node3D" parent="Geometry" unique_id=2133457233]
 
@@ -450,7 +475,7 @@ size = Vector3(1, 4, 13)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34, 2, 15)
 use_collision = true
 size = Vector3(8, 4, 1)
-material = ExtResource("5_66mp1")
+material = ExtResource("73_gate")
 script = ExtResource("6_3qy7k")
 start_open = true
 
@@ -458,21 +483,21 @@ start_open = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 15)
 use_collision = true
 size = Vector3(6, 4, 1)
-material = ExtResource("5_66mp1")
+material = ExtResource("73_gate")
 script = ExtResource("6_3qy7k")
 
 [node name="GateC" type="CSGBox3D" parent="Geometry/Gates" unique_id=1483263380]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -32)
 use_collision = true
 size = Vector3(1, 4, 8)
-material = ExtResource("5_66mp1")
+material = ExtResource("73_gate")
 script = ExtResource("6_3qy7k")
 
 [node name="GateD" type="CSGBox3D" parent="Geometry/Gates" unique_id=1272132440]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34, 2, 15)
 use_collision = true
 size = Vector3(8, 4, 1)
-material = ExtResource("5_66mp1")
+material = ExtResource("73_gate")
 script = ExtResource("6_3qy7k")
 
 [node name="Obstacles" type="Node3D" parent="Geometry" unique_id=1076613760]
@@ -1034,111 +1059,150 @@ transform = Transform3D(0.8403361, 0, 0, 0, 0.8403361, 0, 0, 0, 0.8403361, 0, 0,
 
 [node name="chip_stack_cluster" parent="Geometry/Casino" unique_id=16829452 instance=ExtResource("52_2j3y1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, -30)
+script = ExtResource("99_prop_collider")
 
 [node name="chip_stack_cluster2" parent="Geometry/Casino" unique_id=1023710955 instance=ExtResource("52_2j3y1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, -28)
+script = ExtResource("99_prop_collider")
 
 [node name="chip_stack_cluster3" parent="Geometry/Casino" unique_id=268479361 instance=ExtResource("52_2j3y1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, -27)
+script = ExtResource("99_prop_collider")
 
 [node name="chip_stack_cluster4" parent="Geometry/Casino" unique_id=914610312 instance=ExtResource("52_2j3y1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 1, -28)
+script = ExtResource("99_prop_collider")
 
 [node name="chip_stack_cluster5" parent="Geometry/Casino" unique_id=695948978 instance=ExtResource("52_2j3y1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 0, -33)
+script = ExtResource("99_prop_collider")
 
 [node name="chip_stack_cluster6" parent="Geometry/Casino" unique_id=774091371 instance=ExtResource("52_2j3y1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 0, -31)
+script = ExtResource("99_prop_collider")
 
 [node name="chip_stack_cluster7" parent="Geometry/Casino" unique_id=1656788994 instance=ExtResource("52_2j3y1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 0, -30)
+script = ExtResource("99_prop_collider")
 
 [node name="chip_stack_cluster8" parent="Geometry/Casino" unique_id=41624246 instance=ExtResource("52_2j3y1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 1, -31)
+script = ExtResource("99_prop_collider")
 
 [node name="chip_stack_cluster9" parent="Geometry/Casino" unique_id=1638758570 instance=ExtResource("52_2j3y1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 0, -11)
+script = ExtResource("99_prop_collider")
 
 [node name="chip_stack_cluster10" parent="Geometry/Casino" unique_id=1988855223 instance=ExtResource("52_2j3y1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 0, -9)
+script = ExtResource("99_prop_collider")
 
 [node name="chip_stack_cluster11" parent="Geometry/Casino" unique_id=250341042 instance=ExtResource("52_2j3y1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 0, -8)
+script = ExtResource("99_prop_collider")
 
 [node name="chip_stack_cluster12" parent="Geometry/Casino" unique_id=1927454791 instance=ExtResource("52_2j3y1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27, 1, -9)
+script = ExtResource("99_prop_collider")
 
 [node name="chip_stack_cluster13" parent="Geometry/Casino" unique_id=1450658697 instance=ExtResource("52_2j3y1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 0, 2)
+script = ExtResource("99_prop_collider")
 
 [node name="chip_stack_cluster14" parent="Geometry/Casino" unique_id=1889598421 instance=ExtResource("52_2j3y1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 0, 4)
+script = ExtResource("99_prop_collider")
 
 [node name="chip_stack_cluster15" parent="Geometry/Casino" unique_id=1638623713 instance=ExtResource("52_2j3y1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 0, 5)
+script = ExtResource("99_prop_collider")
 
 [node name="chip_stack_cluster16" parent="Geometry/Casino" unique_id=181640023 instance=ExtResource("52_2j3y1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, 1, 4)
+script = ExtResource("99_prop_collider")
 
 [node name="giant_dice" parent="Geometry/Casino" unique_id=778680381 instance=ExtResource("53_j81am")]
 transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, -26, 0, -27)
+script = ExtResource("99_prop_collider")
 
 [node name="giant_dice2" parent="Geometry/Casino" unique_id=1348324295 instance=ExtResource("53_j81am")]
 transform = Transform3D(0.6123724, 0.5, -0.6123724, -0.35355338, 0.8660254, 0.35355338, 0.70710677, 0, 0.70710677, -29, 0, -26)
+script = ExtResource("99_prop_collider")
 
 [node name="giant_dice3" parent="Geometry/Casino" unique_id=1997785561 instance=ExtResource("53_j81am")]
 transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, -32, 0, -43)
+script = ExtResource("99_prop_collider")
 
 [node name="giant_dice4" parent="Geometry/Casino" unique_id=1745803829 instance=ExtResource("53_j81am")]
 transform = Transform3D(0.6123724, 0.5, -0.6123724, -0.35355338, 0.8660254, 0.35355338, 0.70710677, 0, 0.70710677, -35, 0, -42)
+script = ExtResource("99_prop_collider")
 
 [node name="neon_sign_777" parent="Geometry/Casino" unique_id=1364237113 instance=ExtResource("54_fauyr")]
 transform = Transform3D(-0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, -0.70710677, -49, 0, -53)
+script = ExtResource("99_prop_collider")
 
 [node name="gold_pillar" parent="Geometry/Casino" unique_id=844904413 instance=ExtResource("55_mou2f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -53, 0, -27)
+script = ExtResource("99_prop_collider")
 
 [node name="gold_pillar2" parent="Geometry/Casino" unique_id=1190695305 instance=ExtResource("55_mou2f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -46, 0, -36)
+script = ExtResource("99_prop_collider")
 
 [node name="gold_pillar3" parent="Geometry/Casino" unique_id=1133879913 instance=ExtResource("55_mou2f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 0, -34)
+script = ExtResource("99_prop_collider")
 
 [node name="poker_table" parent="Geometry/Casino" unique_id=166017721 instance=ExtResource("56_0blta")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -47, 0, -23)
+script = ExtResource("99_prop_collider")
 
 [node name="poker_table2" parent="Geometry/Casino" unique_id=1928095191 instance=ExtResource("56_0blta")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23, 0, -48)
+script = ExtResource("99_prop_collider")
 
 [node name="roulette_table" parent="Geometry/Casino" unique_id=1215187826 instance=ExtResource("57_jhe7h")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42, 0, -43)
+script = ExtResource("99_prop_collider")
 
 [node name="roulette_table3" parent="Geometry/Casino" unique_id=62758689 instance=ExtResource("57_jhe7h")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42, 0, -41)
+script = ExtResource("99_prop_collider")
 
 [node name="roulette_table4" parent="Geometry/Casino" unique_id=1180534566 instance=ExtResource("57_jhe7h")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42, 0, -39)
+script = ExtResource("99_prop_collider")
 
 [node name="roulette_table2" parent="Geometry/Casino" unique_id=221660476 instance=ExtResource("57_jhe7h")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 0, -20)
+script = ExtResource("99_prop_collider")
 
 [node name="slot_machine_gold" parent="Geometry/Casino" unique_id=1779196262 instance=ExtResource("58_6o5lo")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -56, 0, -14)
+script = ExtResource("99_prop_collider")
 
 [node name="slot_machine_gold2" parent="Geometry/Casino" unique_id=169518793 instance=ExtResource("58_6o5lo")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -56, 0, -13)
+script = ExtResource("99_prop_collider")
 
 [node name="slot_machine_gold3" parent="Geometry/Casino" unique_id=1886761428 instance=ExtResource("58_6o5lo")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -56, 0, -12)
+script = ExtResource("99_prop_collider")
 
 [node name="velvet_rope" parent="Geometry/Casino" unique_id=893726036 instance=ExtResource("59_b8kx1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -51, 0, -1)
+script = ExtResource("99_prop_collider")
+footprint = 0.5
 
 [node name="velvet_rope2" parent="Geometry/Casino" unique_id=1927236743 instance=ExtResource("59_b8kx1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -49, 0, -1)
+script = ExtResource("99_prop_collider")
+footprint = 0.5
 
 [node name="velvet_rope3" parent="Geometry/Casino" unique_id=873919605 instance=ExtResource("59_b8kx1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -47, 0, -1)
+script = ExtResource("99_prop_collider")
+footprint = 0.5
 
 [node name="BioLab" type="Node3D" parent="Geometry" unique_id=207692724]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.092436, 0, -17.647058)
@@ -1789,32 +1853,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 0, 15.6)
 [node name="LanternPostFarEast" parent="Lights" unique_id=1268385652 instance=ExtResource("11_v4cdm")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 22, 0, 15.6)
 
-[node name="LanternPostCoverWest" parent="Lights" unique_id=550218627 instance=ExtResource("11_v4cdm")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.8, 0, 5.2)
-
-[node name="LanternPostCoverEast" parent="Lights" unique_id=1981511250 instance=ExtResource("11_v4cdm")]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 12.8, 0, 5.2)
-
-[node name="LanternPostBossWest" parent="Lights" unique_id=559621274 instance=ExtResource("11_v4cdm")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.5, 0, -6)
-
-[node name="LanternPostBossEast" parent="Lights" unique_id=1268874475 instance=ExtResource("11_v4cdm")]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 9.5, 0, -8)
-
 [node name="LanternPostNorthWest" parent="Lights" unique_id=816636023 instance=ExtResource("11_v4cdm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, -22)
 
 [node name="LanternPostNorthEast" parent="Lights" unique_id=1332294036 instance=ExtResource("11_v4cdm")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 22, 0, -16)
-
-[node name="WallLanternNorth1" parent="Lights" unique_id=384199547 instance=ExtResource("12_vmfu2")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -8, 2.6, -30)
-
-[node name="WallLanternNorth2" parent="Lights" unique_id=316615868 instance=ExtResource("12_vmfu2")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 8, 2.6, -30)
-
-[node name="WallLanternWest" parent="Lights" unique_id=689210822 instance=ExtResource("12_vmfu2")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 2.6, -4)
 
 [node name="BossSpawn" type="Marker3D" parent="." unique_id=674533005]
 
@@ -1927,17 +1970,841 @@ transform = Transform3D(-0.25881904, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, -0.25
 [node name="GrapplePoint10" parent="GrapplePoints2" unique_id=495413847 instance=ExtResource("9_0a8id")]
 transform = Transform3D(-0.25881904, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, -0.25881904, -37.66246, 7.3656025, 30.186464)
 
-[node name="GrapplePoint11" parent="GrapplePoints2" unique_id=1829441749 instance=ExtResource("9_0a8id")]
-transform = Transform3D(-0.25881904, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, -0.25881904, 51.68024, 3.3963633, 33.275154)
-
 [node name="GrapplePoint12" parent="GrapplePoints2" unique_id=1458959870 instance=ExtResource("9_0a8id")]
 transform = Transform3D(-0.25881904, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, -0.25881904, 31.63327, 3.3963633, 40.613365)
-
-[node name="GrapplePoint13" parent="GrapplePoints2" unique_id=546509293 instance=ExtResource("9_0a8id")]
-transform = Transform3D(-0.25881904, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, -0.25881904, 37.68436, 3.3963633, 25.242048)
 
 [node name="GrapplePoint14" parent="GrapplePoints2" unique_id=627001638 instance=ExtResource("9_0a8id")]
 transform = Transform3D(-0.25881904, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, -0.25881904, 23.563587, 1.692277, 20.737928)
 
 [node name="GrapplePoint15" parent="GrapplePoints2" unique_id=380622481 instance=ExtResource("9_0a8id")]
 transform = Transform3D(-0.25881904, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, -0.25881904, 24.33754, 7.3656025, 27.186464)
+
+[node name="NeonTrim" type="Node3D" parent="Geometry/Walling/DivSouth1"]
+script = ExtResource("32_wbgcq")
+color = Color(1, 0.22, 0.72, 1)
+thickness = 0.06
+glow_strength = 3.5
+light_energy = 0.7
+light_range = 5.0
+
+[node name="NeonTrim" type="Node3D" parent="Geometry/Walling/DivSouth2"]
+script = ExtResource("32_wbgcq")
+color = Color(1, 0.22, 0.72, 1)
+thickness = 0.06
+glow_strength = 3.5
+light_energy = 0.7
+light_range = 5.0
+
+[node name="NeonTrim" type="Node3D" parent="Geometry/Walling/DivSouth3"]
+script = ExtResource("32_wbgcq")
+color = Color(1, 0.22, 0.72, 1)
+thickness = 0.06
+glow_strength = 3.5
+light_energy = 0.7
+light_range = 5.0
+
+[node name="NeonTrim" type="Node3D" parent="Geometry/Walling/DivSouth4"]
+script = ExtResource("32_wbgcq")
+color = Color(1, 0.22, 0.72, 1)
+thickness = 0.06
+glow_strength = 3.5
+light_energy = 0.7
+light_range = 5.0
+
+[node name="NeonTrim" type="Node3D" parent="Geometry/Walling/BossWallW"]
+script = ExtResource("32_wbgcq")
+color = Color(1, 0.72, 0.3, 1)
+thickness = 0.06
+glow_strength = 3.5
+light_energy = 0.7
+light_range = 5.0
+
+[node name="NeonTrim" type="Node3D" parent="Geometry/Walling/BossWallE"]
+script = ExtResource("32_wbgcq")
+color = Color(1, 0.72, 0.3, 1)
+thickness = 0.06
+glow_strength = 3.5
+light_energy = 0.7
+light_range = 5.0
+
+[node name="NeonTrim" type="Node3D" parent="Geometry/Walling/BossWallN"]
+script = ExtResource("32_wbgcq")
+color = Color(1, 0.72, 0.3, 1)
+thickness = 0.06
+glow_strength = 3.5
+light_energy = 0.7
+light_range = 5.0
+
+[node name="NeonTrim" type="Node3D" parent="Geometry/Walling/DivNorthA"]
+script = ExtResource("32_wbgcq")
+color = Color(0.25, 0.85, 1, 1)
+thickness = 0.06
+glow_strength = 3.5
+light_energy = 0.7
+light_range = 5.0
+
+[node name="NeonTrim" type="Node3D" parent="Geometry/Walling/DivNorthB"]
+script = ExtResource("32_wbgcq")
+color = Color(0.25, 0.85, 1, 1)
+thickness = 0.06
+glow_strength = 3.5
+light_energy = 0.7
+light_range = 5.0
+
+[node name="NeonBand" type="Node3D" parent="Geometry/Walling/WallNorth"]
+script = ExtResource("32_wbgcq")
+style = 1
+band_height = 0.4
+color = Color(1, 0.22, 0.72, 1)
+thickness = 0.08
+glow_strength = 2.5
+light_energy = 0.0
+
+[node name="NeonBand" type="Node3D" parent="Geometry/Walling/WallSouth"]
+script = ExtResource("32_wbgcq")
+style = 1
+band_height = 0.4
+color = Color(1, 0.22, 0.72, 1)
+thickness = 0.08
+glow_strength = 2.5
+light_energy = 0.0
+
+[node name="NeonBand" type="Node3D" parent="Geometry/Walling/WallEast"]
+script = ExtResource("32_wbgcq")
+style = 1
+band_height = 0.4
+color = Color(1, 0.22, 0.72, 1)
+thickness = 0.08
+glow_strength = 2.5
+light_energy = 0.0
+
+[node name="NeonBand" type="Node3D" parent="Geometry/Walling/WallWest"]
+script = ExtResource("32_wbgcq")
+style = 1
+band_height = 0.4
+color = Color(1, 0.22, 0.72, 1)
+thickness = 0.08
+glow_strength = 2.5
+light_energy = 0.0
+
+[node name="ArtPass" type="Node3D" parent="."]
+editor_description = "Art pass (tools: patch_arena.py). Floors per zone over the base street, neon light pools, chandeliers, signs and dressing. Everything here is decoration: the gameplay layout is Yaseen's, under Geometry."
+
+[node name="Floors" type="Node3D" parent="ArtPass"]
+
+[node name="GeneVaultDeck" type="CSGBox3D" parent="ArtPass/Floors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0.01, -38.9)
+size = Vector3(60, 0.02, 42.1)
+material = ExtResource("71_bio_floor")
+
+[node name="GeneVaultDeck2" type="CSGBox3D" parent="ArtPass/Floors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39, 0.01, 0)
+size = Vector3(42.2, 0.02, 35.7)
+material = ExtResource("71_bio_floor")
+
+[node name="VaultCarpet" type="CSGBox3D" parent="ArtPass/Floors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.012, 0)
+size = Vector3(34.4, 0.024, 34.4)
+material = ExtResource("74_red_carpet")
+
+[node name="VaultCarpetTrim" type="Node3D" parent="ArtPass/Floors/VaultCarpet"]
+script = ExtResource("32_wbgcq")
+color = Color(1, 0.72, 0.3, 1)
+thickness = 0.08
+glow_strength = 3.0
+light_energy = 0.0
+
+[node name="Lights" type="Node3D" parent="ArtPass"]
+
+[node name="StripNeon1" type="OmniLight3D" parent="ArtPass/Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45, 4.2, 48)
+light_color = Color(1, 0.22, 0.72, 1)
+light_energy = 2.2
+omni_range = 11
+omni_attenuation = 1.4
+
+[node name="StripNeon2" type="OmniLight3D" parent="ArtPass/Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 4.2, 36)
+light_color = Color(0.25, 0.85, 1, 1)
+light_energy = 2.2
+omni_range = 11
+omni_attenuation = 1.4
+
+[node name="StripNeon3" type="OmniLight3D" parent="ArtPass/Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 4.2, 24)
+light_color = Color(1, 0.22, 0.72, 1)
+light_energy = 2.2
+omni_range = 11
+omni_attenuation = 1.4
+
+[node name="StripNeon4" type="OmniLight3D" parent="ArtPass/Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 4.2, 31)
+light_color = Color(0.25, 0.85, 1, 1)
+light_energy = 2.2
+omni_range = 11
+omni_attenuation = 1.4
+
+[node name="StripNeon5" type="OmniLight3D" parent="ArtPass/Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 4.2, 48)
+light_color = Color(1, 0.22, 0.72, 1)
+light_energy = 2.2
+omni_range = 11
+omni_attenuation = 1.4
+
+[node name="StripNeon6" type="OmniLight3D" parent="ArtPass/Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 4.2, 28)
+light_color = Color(0.25, 0.85, 1, 1)
+light_energy = 2.2
+omni_range = 11
+omni_attenuation = 1.4
+
+[node name="StripNeon7" type="OmniLight3D" parent="ArtPass/Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38, 4.2, 46)
+light_color = Color(1, 0.22, 0.72, 1)
+light_energy = 2.2
+omni_range = 11
+omni_attenuation = 1.4
+
+[node name="StripNeon8" type="OmniLight3D" parent="ArtPass/Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52, 4.2, 34)
+light_color = Color(0.25, 0.85, 1, 1)
+light_energy = 2.2
+omni_range = 11
+omni_attenuation = 1.4
+
+[node name="StripNeon9" type="OmniLight3D" parent="ArtPass/Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 4.2, 57)
+light_color = Color(1, 0.22, 0.72, 1)
+light_energy = 2.2
+omni_range = 11
+omni_attenuation = 1.4
+
+[node name="StripNeon10" type="OmniLight3D" parent="ArtPass/Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 4.2, 22)
+light_color = Color(0.25, 0.85, 1, 1)
+light_energy = 2.2
+omni_range = 11
+omni_attenuation = 1.4
+
+[node name="StripNeon11" type="OmniLight3D" parent="ArtPass/Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 4.2, 56)
+light_color = Color(0.25, 0.85, 1, 1)
+light_energy = 2.2
+omni_range = 11
+omni_attenuation = 1.4
+
+[node name="StripNeon12" type="OmniLight3D" parent="ArtPass/Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 4.2, 56)
+light_color = Color(1, 0.22, 0.72, 1)
+light_energy = 2.2
+omni_range = 11
+omni_attenuation = 1.4
+
+[node name="LabToxic1" type="OmniLight3D" parent="ArtPass/Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34, 1.4, -37)
+light_color = Color(0.3, 1, 0.4, 1)
+light_energy = 2.6
+omni_range = 7
+omni_attenuation = 1.4
+
+[node name="LabToxic2" type="OmniLight3D" parent="ArtPass/Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 1.4, -25)
+light_color = Color(0.3, 1, 0.4, 1)
+light_energy = 2.6
+omni_range = 7
+omni_attenuation = 1.4
+
+[node name="LabToxic3" type="OmniLight3D" parent="ArtPass/Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29, 1.4, -15)
+light_color = Color(0.3, 1, 0.4, 1)
+light_energy = 2.6
+omni_range = 7
+omni_attenuation = 1.4
+
+[node name="LabToxic4" type="OmniLight3D" parent="ArtPass/Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 1.4, -52)
+light_color = Color(0.3, 1, 0.4, 1)
+light_energy = 2.6
+omni_range = 7
+omni_attenuation = 1.4
+
+[node name="LabToxic5" type="OmniLight3D" parent="ArtPass/Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 1.4, -30)
+light_color = Color(0.3, 1, 0.4, 1)
+light_energy = 2.6
+omni_range = 7
+omni_attenuation = 1.4
+
+[node name="LabToxic6" type="OmniLight3D" parent="ArtPass/Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39, 1.4, 2)
+light_color = Color(0.3, 1, 0.4, 1)
+light_energy = 2.6
+omni_range = 7
+omni_attenuation = 1.4
+
+[node name="LabToxic7" type="OmniLight3D" parent="ArtPass/Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50, 1.4, 10)
+light_color = Color(0.3, 1, 0.4, 1)
+light_energy = 2.6
+omni_range = 7
+omni_attenuation = 1.4
+
+[node name="LabCold1" type="OmniLight3D" parent="ArtPass/Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 6, -5)
+light_color = Color(0.6, 0.85, 1, 1)
+light_energy = 2
+omni_range = 15
+omni_attenuation = 1.4
+
+[node name="LabCold2" type="OmniLight3D" parent="ArtPass/Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46, 6, -46)
+light_color = Color(0.6, 0.85, 1, 1)
+light_energy = 2
+omni_range = 15
+omni_attenuation = 1.4
+
+[node name="LabCold3" type="OmniLight3D" parent="ArtPass/Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 6, -46)
+light_color = Color(0.6, 0.85, 1, 1)
+light_energy = 2
+omni_range = 15
+omni_attenuation = 1.4
+
+[node name="LabCold4" type="OmniLight3D" parent="ArtPass/Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50, 6, -2)
+light_color = Color(0.6, 0.85, 1, 1)
+light_energy = 2
+omni_range = 15
+omni_attenuation = 1.4
+
+[node name="LabCold5" type="OmniLight3D" parent="ArtPass/Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 6, -30)
+light_color = Color(0.6, 0.85, 1, 1)
+light_energy = 2
+omni_range = 15
+omni_attenuation = 1.4
+
+[node name="LabCold6" type="OmniLight3D" parent="ArtPass/Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50, 6, -24)
+light_color = Color(0.6, 0.85, 1, 1)
+light_energy = 2
+omni_range = 15
+omni_attenuation = 1.4
+
+[node name="CasinoNeon1" type="OmniLight3D" parent="ArtPass/Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -58, 3.5, -30)
+light_color = Color(1, 0.22, 0.72, 1)
+light_energy = 2.4
+omni_range = 10
+omni_attenuation = 1.4
+
+[node name="CasinoNeon2" type="OmniLight3D" parent="ArtPass/Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -58, 3.5, -2)
+light_color = Color(1, 0.15, 0.2, 1)
+light_energy = 2.4
+omni_range = 10
+omni_attenuation = 1.4
+
+[node name="CasinoNeon3" type="OmniLight3D" parent="ArtPass/Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 3.5, -58)
+light_color = Color(1, 0.22, 0.72, 1)
+light_energy = 2.4
+omni_range = 10
+omni_attenuation = 1.4
+
+[node name="CasinoNeon4" type="OmniLight3D" parent="ArtPass/Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 3.5, -58)
+light_color = Color(1, 0.15, 0.2, 1)
+light_energy = 2.4
+omni_range = 10
+omni_attenuation = 1.4
+
+[node name="CasinoNeon5" type="OmniLight3D" parent="ArtPass/Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -48, 3.5, -52)
+light_color = Color(1, 0.22, 0.72, 1)
+light_energy = 2.4
+omni_range = 10
+omni_attenuation = 1.4
+
+[node name="VaultGlow" type="OmniLight3D" parent="ArtPass/Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, 0)
+light_color = Color(1, 0.6, 0.3, 1)
+light_energy = 1.4
+omni_range = 20
+omni_attenuation = 1.4
+
+[node name="StreetLamp1" type="OmniLight3D" parent="ArtPass/Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 4.3, 31.5)
+light_color = Color(0.25, 0.85, 1, 1)
+light_energy = 2.6
+omni_range = 12
+omni_attenuation = 1.4
+
+[node name="StreetLamp2" type="OmniLight3D" parent="ArtPass/Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.6, 4.3, 48.7)
+light_color = Color(0.25, 0.85, 1, 1)
+light_energy = 2.6
+omni_range = 12
+omni_attenuation = 1.4
+
+[node name="StreetLamp3" type="OmniLight3D" parent="ArtPass/Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.6, 4.3, 35.7)
+light_color = Color(0.25, 0.85, 1, 1)
+light_energy = 2.6
+omni_range = 12
+omni_attenuation = 1.4
+
+[node name="StreetLamp4" type="OmniLight3D" parent="ArtPass/Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.7, 4.3, 39.6)
+light_color = Color(0.25, 0.85, 1, 1)
+light_energy = 2.6
+omni_range = 12
+omni_attenuation = 1.4
+
+[node name="StreetLamp5" type="OmniLight3D" parent="ArtPass/Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.7, 4.3, 55.6)
+light_color = Color(0.25, 0.85, 1, 1)
+light_energy = 2.6
+omni_range = 12
+omni_attenuation = 1.4
+
+[node name="StreetLamp6" type="OmniLight3D" parent="ArtPass/Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39.7, 4.3, 28.6)
+light_color = Color(0.25, 0.85, 1, 1)
+light_energy = 2.6
+omni_range = 12
+omni_attenuation = 1.4
+
+[node name="StripFill1" type="OmniLight3D" parent="ArtPass/Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 44)
+light_color = Color(1, 0.22, 0.72, 1)
+light_energy = 1.6
+omni_range = 13
+omni_attenuation = 1.4
+
+[node name="StripFill2" type="OmniLight3D" parent="ArtPass/Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 5, 42)
+light_color = Color(0.25, 0.85, 1, 1)
+light_energy = 1.6
+omni_range = 13
+omni_attenuation = 1.4
+
+[node name="StripFill3" type="OmniLight3D" parent="ArtPass/Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 5, 38)
+light_color = Color(1, 0.22, 0.72, 1)
+light_energy = 1.6
+omni_range = 13
+omni_attenuation = 1.4
+
+[node name="StripFill4" type="OmniLight3D" parent="ArtPass/Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -48, 5, 34)
+light_color = Color(1, 0.22, 0.72, 1)
+light_energy = 1.6
+omni_range = 13
+omni_attenuation = 1.4
+
+[node name="StripFill5" type="OmniLight3D" parent="ArtPass/Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, 5, 52)
+light_color = Color(1, 0.22, 0.72, 1)
+light_energy = 1.6
+omni_range = 13
+omni_attenuation = 1.4
+
+[node name="StripFill6" type="OmniLight3D" parent="ArtPass/Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 5, 34)
+light_color = Color(1, 0.22, 0.72, 1)
+light_energy = 1.6
+omni_range = 13
+omni_attenuation = 1.4
+
+[node name="Chandeliers" type="Node3D" parent="ArtPass"]
+
+[node name="Chandelier1" parent="ArtPass/Chandeliers" instance=ExtResource("79_chandelier")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -47, 4.6, -23)
+
+[node name="Light" parent="ArtPass/Chandeliers/Chandelier1"]
+shadow_enabled = false
+
+[node name="Chandelier2" parent="ArtPass/Chandeliers" instance=ExtResource("79_chandelier")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42, 4.6, -41)
+
+[node name="Light" parent="ArtPass/Chandeliers/Chandelier2"]
+shadow_enabled = false
+
+[node name="Chandelier3" parent="ArtPass/Chandeliers" instance=ExtResource("79_chandelier")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23, 4.6, -48)
+
+[node name="Light" parent="ArtPass/Chandeliers/Chandelier3"]
+shadow_enabled = false
+
+[node name="Chandelier4" parent="ArtPass/Chandeliers" instance=ExtResource("79_chandelier")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 4.6, -20)
+
+[node name="Light" parent="ArtPass/Chandeliers/Chandelier4"]
+shadow_enabled = false
+
+[node name="Chandelier5" parent="ArtPass/Chandeliers" instance=ExtResource("79_chandelier")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36, 4.6, -6)
+
+[node name="Light" parent="ArtPass/Chandeliers/Chandelier5"]
+shadow_enabled = false
+
+[node name="Chandelier6" parent="ArtPass/Chandeliers" instance=ExtResource("79_chandelier")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -50, 4.6, -10)
+
+[node name="Light" parent="ArtPass/Chandeliers/Chandelier6"]
+shadow_enabled = false
+
+[node name="Chandelier7" parent="ArtPass/Chandeliers" instance=ExtResource("79_chandelier")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 4.6, -40)
+
+[node name="Light" parent="ArtPass/Chandeliers/Chandelier7"]
+shadow_enabled = false
+
+[node name="Chandelier8" parent="ArtPass/Chandeliers" instance=ExtResource("79_chandelier")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34, 4.6, -32)
+
+[node name="Light" parent="ArtPass/Chandeliers/Chandelier8"]
+shadow_enabled = false
+
+[node name="Chandelier9" parent="ArtPass/Chandeliers" instance=ExtResource("79_chandelier")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 4.6, -9)
+
+[node name="Light" parent="ArtPass/Chandeliers/Chandelier9"]
+shadow_enabled = true
+
+[node name="Chandelier10" parent="ArtPass/Chandeliers" instance=ExtResource("79_chandelier")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 4.6, -9)
+
+[node name="Light" parent="ArtPass/Chandeliers/Chandelier10"]
+shadow_enabled = true
+
+[node name="Chandelier11" parent="ArtPass/Chandeliers" instance=ExtResource("79_chandelier")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 4.6, 9)
+
+[node name="Light" parent="ArtPass/Chandeliers/Chandelier11"]
+shadow_enabled = true
+
+[node name="Chandelier12" parent="ArtPass/Chandeliers" instance=ExtResource("79_chandelier")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 4.6, 9)
+
+[node name="Light" parent="ArtPass/Chandeliers/Chandelier12"]
+shadow_enabled = true
+
+[node name="Signs" type="Node3D" parent="ArtPass"]
+
+[node name="GateASign" type="Label3D" parent="ArtPass/Signs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.5, 5.6, 18.6)
+pixel_size = 0.008
+modulate = Color(0.6, 3, 1.2, 1)
+outline_modulate = Color(0.05, 0.6, 0.2, 1)
+text = "GENE VAULT"
+font_size = 110
+outline_size = 18
+
+[node name="GateBSign" type="Label3D" parent="ArtPass/Signs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.6, 18.6)
+pixel_size = 0.008
+modulate = Color(3.2, 2.3, 0.6, 1)
+outline_modulate = Color(1.2, 0.2, 0.05, 1)
+text = "THE HOUSE"
+font_size = 110
+outline_size = 18
+
+[node name="GateDSign" type="Label3D" parent="ArtPass/Signs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40.5, 5.6, 18.6)
+pixel_size = 0.008
+modulate = Color(3, 0.7, 2.4, 1)
+outline_modulate = Color(0.8, 0.05, 0.6, 1)
+text = "HIGH ROLLERS"
+font_size = 110
+outline_size = 18
+
+[node name="GateCSign" type="Label3D" parent="ArtPass/Signs"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0.6, 5.6, -38.1)
+pixel_size = 0.008
+modulate = Color(3, 0.7, 2.4, 1)
+outline_modulate = Color(0.8, 0.05, 0.6, 1)
+text = "HIGH ROLLERS"
+font_size = 110
+outline_size = 18
+
+[node name="Marquee" type="Label3D" parent="ArtPass/Signs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.5, 7.4, 18.6)
+pixel_size = 0.008
+modulate = Color(3.2, 2.3, 0.6, 1)
+outline_modulate = Color(1.4, 0.1, 0.8, 1)
+text = "LUCKY STARGATE"
+font_size = 180
+outline_size = 18
+
+[node name="Marquee2" type="Label3D" parent="ArtPass/Signs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.5, 7, 18.6)
+pixel_size = 0.008
+modulate = Color(0.6, 2.4, 3.2, 1)
+outline_modulate = Color(0.1, 0.3, 1, 1)
+text = "CASINO  *  HOTEL  *  ARENA"
+font_size = 120
+outline_size = 18
+
+[node name="CasinoSign" type="Label3D" parent="ArtPass/Signs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 8, -59.3)
+pixel_size = 0.008
+modulate = Color(3, 0.7, 2.4, 1)
+outline_modulate = Color(0.8, 0.05, 0.6, 1)
+text = "HIGH ROLLERS' FLOOR"
+font_size = 200
+outline_size = 18
+
+[node name="VaultSign" type="Label3D" parent="ArtPass/Signs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.4, -17.2)
+pixel_size = 0.008
+modulate = Color(3.2, 2.3, 0.6, 1)
+outline_modulate = Color(1.2, 0.2, 0.05, 1)
+text = "THE HOUSE ALWAYS WINS"
+font_size = 120
+outline_size = 18
+
+[node name="LabSign" type="Label3D" parent="ArtPass/Signs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 8, -59.3)
+pixel_size = 0.008
+modulate = Color(0.6, 3, 1.2, 1)
+outline_modulate = Color(0.05, 0.6, 0.2, 1)
+text = "GENE VAULT  -  BIOHAZARD"
+font_size = 180
+outline_size = 18
+
+[node name="CasinoDressing" type="Node3D" parent="ArtPass"]
+
+[node name="SlotRowW1" parent="ArtPass/CasinoDressing" instance=ExtResource("58_6o5lo")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -58.4, 0, -50)
+script = ExtResource("99_prop_collider")
+
+[node name="SlotRowW2" parent="ArtPass/CasinoDressing" instance=ExtResource("58_6o5lo")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -58.4, 0, -49)
+script = ExtResource("99_prop_collider")
+
+[node name="SlotRowW3" parent="ArtPass/CasinoDressing" instance=ExtResource("58_6o5lo")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -58.4, 0, -48)
+script = ExtResource("99_prop_collider")
+
+[node name="SlotRowW4" parent="ArtPass/CasinoDressing" instance=ExtResource("58_6o5lo")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -58.4, 0, -47)
+script = ExtResource("99_prop_collider")
+
+[node name="SlotRowW5" parent="ArtPass/CasinoDressing" instance=ExtResource("58_6o5lo")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -58.4, 0, -46)
+script = ExtResource("99_prop_collider")
+
+[node name="SlotRowW6" parent="ArtPass/CasinoDressing" instance=ExtResource("58_6o5lo")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -58.4, 0, -40)
+script = ExtResource("99_prop_collider")
+
+[node name="SlotRowW7" parent="ArtPass/CasinoDressing" instance=ExtResource("58_6o5lo")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -58.4, 0, -39)
+script = ExtResource("99_prop_collider")
+
+[node name="SlotRowW8" parent="ArtPass/CasinoDressing" instance=ExtResource("58_6o5lo")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -58.4, 0, -38)
+script = ExtResource("99_prop_collider")
+
+[node name="SlotRowW9" parent="ArtPass/CasinoDressing" instance=ExtResource("58_6o5lo")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -58.4, 0, -37)
+script = ExtResource("99_prop_collider")
+
+[node name="SlotRowW10" parent="ArtPass/CasinoDressing" instance=ExtResource("58_6o5lo")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -58.4, 0, -36)
+script = ExtResource("99_prop_collider")
+
+[node name="SlotRowN1" parent="ArtPass/CasinoDressing" instance=ExtResource("58_6o5lo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45, 0, -58.4)
+script = ExtResource("99_prop_collider")
+
+[node name="SlotRowN2" parent="ArtPass/CasinoDressing" instance=ExtResource("58_6o5lo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44, 0, -58.4)
+script = ExtResource("99_prop_collider")
+
+[node name="SlotRowN3" parent="ArtPass/CasinoDressing" instance=ExtResource("58_6o5lo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43, 0, -58.4)
+script = ExtResource("99_prop_collider")
+
+[node name="SlotRowN4" parent="ArtPass/CasinoDressing" instance=ExtResource("58_6o5lo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42, 0, -58.4)
+script = ExtResource("99_prop_collider")
+
+[node name="SlotRowN5" parent="ArtPass/CasinoDressing" instance=ExtResource("58_6o5lo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -41, 0, -58.4)
+script = ExtResource("99_prop_collider")
+
+[node name="SlotRowN6" parent="ArtPass/CasinoDressing" instance=ExtResource("58_6o5lo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, -58.4)
+script = ExtResource("99_prop_collider")
+
+[node name="SlotRowN7" parent="ArtPass/CasinoDressing" instance=ExtResource("58_6o5lo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19, 0, -58.4)
+script = ExtResource("99_prop_collider")
+
+[node name="SlotRowN8" parent="ArtPass/CasinoDressing" instance=ExtResource("58_6o5lo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, -58.4)
+script = ExtResource("99_prop_collider")
+
+[node name="SlotRowN9" parent="ArtPass/CasinoDressing" instance=ExtResource("58_6o5lo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 0, -58.4)
+script = ExtResource("99_prop_collider")
+
+[node name="SlotRowN10" parent="ArtPass/CasinoDressing" instance=ExtResource("58_6o5lo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0, -58.4)
+script = ExtResource("99_prop_collider")
+
+[node name="CasinoGrapple1" parent="ArtPass/CasinoDressing" instance=ExtResource("9_0a8id")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 4.6, -30)
+
+[node name="CasinoGrapple2" parent="ArtPass/CasinoDressing" instance=ExtResource("9_0a8id")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, 4.6, -40)
+
+[node name="CasinoGrapple3" parent="ArtPass/CasinoDressing" instance=ExtResource("9_0a8id")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -48, 4.6, -8)
+
+[node name="CasinoGrapple4" parent="ArtPass/CasinoDressing" instance=ExtResource("9_0a8id")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 4.6, -12)
+
+[node name="CasinoGrapple5" parent="ArtPass/CasinoDressing" instance=ExtResource("9_0a8id")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 4.6, -50)
+
+[node name="CasinoGrapple6" parent="ArtPass/CasinoDressing" instance=ExtResource("9_0a8id")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -52, 4.6, -44)
+
+[node name="CasinoGrapple7" parent="ArtPass/CasinoDressing" instance=ExtResource("9_0a8id")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 4.6, -26)
+
+[node name="VaultDressing" type="Node3D" parent="ArtPass"]
+
+[node name="VaultPillar1" parent="ArtPass/VaultDressing" instance=ExtResource("55_mou2f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 0, -5)
+script = ExtResource("99_prop_collider")
+
+[node name="VaultPillar2" parent="ArtPass/VaultDressing" instance=ExtResource("55_mou2f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0, -5)
+script = ExtResource("99_prop_collider")
+
+[node name="VaultPillar3" parent="ArtPass/VaultDressing" instance=ExtResource("55_mou2f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 0, 8)
+script = ExtResource("99_prop_collider")
+
+[node name="VaultPillar4" parent="ArtPass/VaultDressing" instance=ExtResource("55_mou2f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0, 8)
+script = ExtResource("99_prop_collider")
+
+[node name="VaultTable1" parent="ArtPass/VaultDressing" instance=ExtResource("57_jhe7h")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 0, -10)
+script = ExtResource("99_prop_collider")
+
+[node name="VaultTable2" parent="ArtPass/VaultDressing" instance=ExtResource("57_jhe7h")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0, -10)
+script = ExtResource("99_prop_collider")
+
+[node name="VaultTable3" parent="ArtPass/VaultDressing" instance=ExtResource("56_0blta")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -7, 0, 4)
+script = ExtResource("99_prop_collider")
+
+[node name="VaultTable4" parent="ArtPass/VaultDressing" instance=ExtResource("56_0blta")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 7, 0, 4)
+script = ExtResource("99_prop_collider")
+
+[node name="VaultTable5" parent="ArtPass/VaultDressing" instance=ExtResource("56_0blta")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 10.5)
+script = ExtResource("99_prop_collider")
+
+[node name="StripDressing" type="Node3D" parent="ArtPass"]
+
+[node name="FireBarrel1" parent="ArtPass/StripDressing" instance=ExtResource("80_fire_barrel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 58.3)
+
+[node name="FireBarrel2" parent="ArtPass/StripDressing" instance=ExtResource("80_fire_barrel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, 0, 58.3)
+
+[node name="FireBarrel3" parent="ArtPass/StripDressing" instance=ExtResource("80_fire_barrel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -58.2, 0, 50)
+
+[node name="FireBarrel4" parent="ArtPass/StripDressing" instance=ExtResource("80_fire_barrel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 58.2, 0, 30)
+
+[node name="TrashBag1" parent="ArtPass/StripDressing" instance=ExtResource("81_trashbag")]
+transform = Transform3D(0.9848, 0, 0.1736, 0, 1, 0, -0.1736, 0, 0.9848, -8, 0, 58.6)
+script = ExtResource("99_prop_collider")
+footprint = 0.75
+
+[node name="TrashBag2" parent="ArtPass/StripDressing" instance=ExtResource("81_trashbag")]
+transform = Transform3D(0.342, 0, 0.9397, 0, 1, 0, -0.9397, 0, 0.342, -4.5, 0, 58.8)
+script = ExtResource("99_prop_collider")
+footprint = 0.75
+
+[node name="TrashBag3" parent="ArtPass/StripDressing" instance=ExtResource("81_trashbag")]
+transform = Transform3D(0.766, 0, 0.6428, 0, 1, 0, -0.6428, 0, 0.766, 34, 0, 58.6)
+script = ExtResource("99_prop_collider")
+footprint = 0.75
+
+[node name="TrashBag4" parent="ArtPass/StripDressing" instance=ExtResource("81_trashbag")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 58.6, 0, 28)
+script = ExtResource("99_prop_collider")
+footprint = 0.75
+
+[node name="TrashBag5" parent="ArtPass/StripDressing" instance=ExtResource("81_trashbag")]
+transform = Transform3D(-0.5, 0, 0.866, 0, 1, 0, -0.866, 0, -0.5, 58.5, 0, 32)
+script = ExtResource("99_prop_collider")
+footprint = 0.75
+
+[node name="TrashBag6" parent="ArtPass/StripDressing" instance=ExtResource("81_trashbag")]
+transform = Transform3D(0.866, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866, -58.6, 0, 52)
+script = ExtResource("99_prop_collider")
+footprint = 0.75
+
+[node name="TrashBag7" parent="ArtPass/StripDressing" instance=ExtResource("81_trashbag")]
+transform = Transform3D(-0.9397, 0, -0.342, 0, 1, 0, 0.342, 0, -0.9397, -58.5, 0, 48)
+script = ExtResource("99_prop_collider")
+footprint = 0.75
+
+[node name="TrashBag8" parent="ArtPass/StripDressing" instance=ExtResource("81_trashbag")]
+transform = Transform3D(0.9659, 0, 0.2588, 0, 1, 0, -0.2588, 0, 0.9659, 9, 0, 58.6)
+script = ExtResource("99_prop_collider")
+footprint = 0.75
+
+[node name="Barrier1" parent="ArtPass/StripDressing" instance=ExtResource("82_barrier")]
+transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, -12, 0, 21)
+script = ExtResource("99_prop_collider")
+
+[node name="Barrier2" parent="ArtPass/StripDressing" instance=ExtResource("82_barrier")]
+transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 12, 0, 21)
+script = ExtResource("99_prop_collider")
+
+[node name="Barrier3" parent="ArtPass/StripDressing" instance=ExtResource("82_barrier")]
+transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, -30, 0, 21)
+script = ExtResource("99_prop_collider")
+
+[node name="Barrier4" parent="ArtPass/StripDressing" instance=ExtResource("82_barrier")]
+transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 30, 0, 21)
+script = ExtResource("99_prop_collider")
+
+[node name="TrashCan1" parent="ArtPass/StripDressing" instance=ExtResource("83_trash_can")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 58.5, 0, 40)
+script = ExtResource("99_prop_collider")
+
+[node name="TrashCan2" parent="ArtPass/StripDressing" instance=ExtResource("83_trash_can")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -58.5, 0, 56)
+script = ExtResource("99_prop_collider")
+
+[node name="TrashCan3" parent="ArtPass/StripDressing" instance=ExtResource("83_trash_can")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 58.5)
+script = ExtResource("99_prop_collider")
+
+[node name="Box1" parent="ArtPass/StripDressing" instance=ExtResource("84_cardboard")]
+transform = Transform3D(1.2216, 0, 0.4446, 0, 1.3, 0, -0.4446, 0, 1.2216, 57.8, 0, 38.6)
+script = ExtResource("99_prop_collider")
+
+[node name="Box2" parent="ArtPass/StripDressing" instance=ExtResource("84_cardboard")]
+transform = Transform3D(0.65, 0, 1.1258, 0, 1.3, 0, -1.1258, 0, 0.65, -57.6, 0, 54.4)
+script = ExtResource("99_prop_collider")
+
+[node name="Box3" parent="ArtPass/StripDressing" instance=ExtResource("84_cardboard")]
+transform = Transform3D(1.2951, 0, 0.1133, 0, 1.3, 0, -0.1133, 0, 1.2951, 21.4, 0, 58.2)
+script = ExtResource("99_prop_collider")

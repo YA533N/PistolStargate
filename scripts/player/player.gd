@@ -350,6 +350,18 @@ func _respawn() -> void:
 	velocity = Vector3.ZERO
 
 
+## Death: a slow-motion beat with "BUSTED" on screen, then the level restarts from its checkpoint (the Proving
+## Grounds and the Arena keep theirs in GameState).
 func _on_died() -> void:
-	# Placeholder until restart/checkpoint behaviour is decided (GDD 13.3).
-	get_tree().reload_current_scene.call_deferred()
+	input_enabled = false
+	_release_grapple()
+	get_tree().call_group("hud", "show_message", "BUSTED", 2.0)
+	Effects.shake(self, 0.5)
+	Engine.time_scale = 0.3
+	await get_tree().create_timer(1.1, true, false, true).timeout
+	Engine.time_scale = 1.0
+	var path := get_tree().current_scene.scene_file_path if get_tree().current_scene else ""
+	if path.is_empty():
+		get_tree().reload_current_scene.call_deferred()
+	else:
+		Transition.change_scene(path, Color(0.35, 0.0, 0.02), 0.5)

@@ -15,6 +15,8 @@ const DISSOLVE_TIME := 0.9
 @export var display_name := "Enemy"
 @export var tier := Tier.NORMAL
 @export var gravity := 24.0
+## What it leaves on the floor when hit and killed (Gore): "blood", "oil" (robots) or "none".
+@export_enum("blood", "oil", "none") var gore := "blood"
 
 @export_group("Loot")
 ## Cash dropped on a normal kill, from x to y.
@@ -38,6 +40,7 @@ func _ready() -> void:
 	health.show_damage_numbers = true
 	health.died.connect(_on_died)
 	health.damaged.connect(func(amount: int, kind: Health.Kind) -> void: GameState.enemy_damaged.emit(self, amount, kind))
+	health.damaged.connect(func(amount: int, _kind: Health.Kind) -> void: Gore.on_hit(self, amount))
 
 
 func is_dead() -> bool:
@@ -67,6 +70,7 @@ func _on_died() -> void:
 	remove_from_group("enemies")
 	set_deferred("collision_layer", 0)
 	GameState.enemy_killed.emit(self)
+	Gore.on_death(self)
 	if killed_by_infinite_pistol:
 		Loot.jackpot(self)
 	else:

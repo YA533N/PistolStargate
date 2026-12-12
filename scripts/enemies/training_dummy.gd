@@ -13,6 +13,7 @@ var _since_hit := 0.0
 
 
 func _ready() -> void:
+	gore = "none"  # a sandbag doesn't bleed
 	super()
 	if unkillable:
 		health.min_health = 1

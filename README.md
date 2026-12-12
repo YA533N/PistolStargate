@@ -72,8 +72,36 @@ after each level:
 
 Title screen (press any button) → Play → wake up in the hub (no weapon) → talk to Pickle-yo (the alien) → he teleports you to the **Proving Grounds**
 (`scenes/levels/proving_grounds.tscn`) → he gives you the Infinite Pistol → shoot the chicken → grab its
-weapons → fight THE FIRST DESCENDANT among spike traps and low walls → portal back to the hub.
-Dying in the boss fight restarts at the boss.
+weapons → three tutorial waves of his "pets" (Scouts, Gunners, a Brute) → fight THE FIRST DESCENDANT among spike
+traps and low walls → portal back to the hub → the **Arena** portal on the red carpet.
+Dying restarts at the waves or the boss, whichever you'd reached.
+
+## The Arena
+
+`scenes/levels/arena.tscn` (layout by Yaseen, `scripts/levels/arena.gd`): the Lucky Stargate's back lots, a
+cyberpunk casino overrun by aliens, fought through as four zones behind gates. Walk into a zone and the gate shuts
+behind you; enemies come in packs from its edges, wave after wave (up to 18 at once); clear it and the next gate
+opens:
+
+1. **The Neon Strip** (south, where you arrive), 2. **the Gene Vault** (the bio-lab, east), 3. **the High Rollers'
+Floor** (the casino, west), 4. **the House** (the vault in the middle): a last wave, then THE FIRST DESCENDANT again.
+
+Dying, or going back to the hub (the portal in the west of the strip) and returning, restarts you at the zone you'd
+reached (`GameState.arena_checkpoint`).
+
+## Enemies
+
+`scripts/enemies/enemy_types.gd` (`EnemyTypes.spawn(context, kind, position)`):
+
+- **Aliens** (Mizo's models, re-skinned and animated by us): **Scout** (fast clawing packs), **Gunner** (keeps its
+  distance and spits bolts), **Brute** (elite, slams the ground).
+- **Casino security robots** (Quaternius, CC0, repainted): **Crawler** (kamikaze; shoot it in a crowd and it takes
+  its neighbours with it), **Enforcer** (3-round bursts), **Drone** (flies and circles), **Juggernaut** (elite: a fan
+  of bolts from range, a stomp up close).
+
+Every enemy has its own attack, hurt, death and idle sounds; aliens bleed and robots leak oil onto the floor
+(`scripts/systems/gore.gd`). Music (`AudioManager.set_mood`) is chill lounge jazz in the hub and between fights and
+hot swing while you fight.
 
 ## Project structure
 
@@ -83,17 +111,18 @@ assets/        art, audio, fonts (raw files only, no scripts)
   materials/   Godot materials built from those textures
   models/      characters/, environment/, weapons/
 resources/     data files: weapons/ (one WeaponData .tres per gun)
-shaders/       rarity beam and ring shaders for weapons on the floor
+shaders/       rarity beams, dissolve, casino floor, gate barrier and other shaders
 scenes/        .tscn files (Godot's equivalent of Unity prefabs)
-  levels/      hub, proving_grounds, props/ (spike trap)
+  levels/      hub, proving_grounds, arena, props/ (spike trap)
   player/  enemies/  pickups/  ui/  systems/
 scripts/       .gd files, mirroring scenes/
   player/  enemies/  weapons/  pickups/  ui/  systems/  levels/
 docs/          MCP journal, test cases, bug log
 ```
 
-Autoloads (global singletons): `GameState` (currencies, the player's weapons between scenes, tutorial progress),
-`DebugCheats` (cheat keys and the F4 menu) and `Transition` (screen fades between scenes).
+Autoloads (global singletons): `GameState` (currencies, the player's weapons between scenes, tutorial and arena progress),
+`DebugCheats` (cheat keys and the F4 menu), `Transition` (screen fades between scenes) and `AudioManager` (music moods,
+one-shot sounds).
 
 Physics layers: 1 world, 2 player, 3 enemies, 4 player projectiles, 5 enemy projectiles, 6 pickups.
 
