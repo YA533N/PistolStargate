@@ -668,6 +668,7 @@ static func _crop(image: Image, band: Vector2i, pad: int) -> ImageTexture:
 
 func _sound_player(stream: AudioStream, volume_db: float) -> AudioStreamPlayer:
 	var player := AudioStreamPlayer.new()
+	player.bus = &"SFX"
 	player.stream = stream
 	player.volume_db = volume_db
 	player.max_polyphony = 4

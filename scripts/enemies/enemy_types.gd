@@ -417,6 +417,7 @@ class Archetype:
 		add_child(_agent)
 
 		_voice = AudioStreamPlayer3D.new()
+		_voice.bus = &"SFX"
 		_voice.unit_size = 14.0
 		_voice.max_db = 2.0
 		_voice.position.y = top_height() * 0.8

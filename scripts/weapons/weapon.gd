@@ -47,6 +47,7 @@ func setup(weapon: WeaponData) -> void:
 	if weapon.fire_sound:
 		for i in SOUND_VOICES:
 			var voice := AudioStreamPlayer.new()
+			voice.bus = &"SFX"
 			voice.stream = weapon.fire_sound
 			voice.volume_db = weapon.fire_volume_db
 			add_child(voice)
