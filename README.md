@@ -84,7 +84,12 @@ behind you; enemies come in packs from its edges, wave after wave (up to 18 at o
 opens:
 
 1. **The Neon Strip** (south, where you arrive), 2. **the Gene Vault** (the bio-lab, east), 3. **the High Rollers'
-Floor** (the casino, west), 4. **the House** (the vault in the middle): a last wave, then THE FIRST DESCENDANT again.
+Floor** (the casino, west), 4. **the House** (the room in the middle, behind the door that opens last): no waves,
+just the final boss, **THE PIT BOSS** (`PitBoss`), a giant gold slot machine ringed by dice, on a turning roulette
+wheel (`HouseRoom`, `shaders/roulette_wheel.gdshader`). It rides the wheel's rim like the ball, rattles into a
+pocket, then plays a game: a spiral of bolts, giant dice crashing down on red circles, a charge across the wheel
+down a red lane, or (below half health, "DOUBLE OR NOTHING") a jackpot of bolt rings with gaps. The First
+Descendant stays the Proving Grounds' tutorial boss.
 
 Dying, or going back to the hub (the portal in the west of the strip) and returning, restarts you at the zone you'd
 reached (`GameState.arena_checkpoint`).

@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/pit_boss.gd" id="1_boss"]
+[ext_resource type="Script" path="res://scripts/systems/health.gd" id="2_health"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
+radius = 1.4
+height = 4.4
+
+[node name="PitBoss" type="CharacterBody3D"]
+collision_layer = 4
+collision_mask = 1
+script = ExtResource("1_boss")
+display_name = "THE PIT BOSS"
+tier = 2
+gore = "oil"
+money_drop = Vector2i(80, 120)
+relic_drop = 5
+ammo_drop_chance = 1.0
+health_drop_chance = 1.0
+weapon_drop_chance = 0.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
+shape = SubResource("CapsuleShape3D_body")
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("2_health")
+max_health = 1500
+number_height = 5.0

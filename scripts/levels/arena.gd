@@ -14,7 +14,7 @@ extends Node3D
 ## enemies come in hordes, in packs from the edges of the zone, wave after wave. Between fights the band plays it
 ## cool. Dying (or leaving for the hub and coming back) restarts you at the zone you'd reached.
 
-const FIRST_DESCENDANT := preload("res://scenes/enemies/first_descendant.tscn")
+const PIT_BOSS := preload("res://scenes/enemies/pit_boss.tscn")
 const K := EnemyTypes.Kind
 
 ## Most enemies alive at once; the rest of a wave waits its turn.
@@ -59,7 +59,7 @@ const ZONES := [
 		"exclude": Rect2(-19, -19, 38, 38),
 		"lock": ["GateC"], "open": ["GateD", "GateB"],
 		"objective": "Break the House's security",
-		"next": "The vault is open. THE HOUSE is waiting in the middle.",
+		"next": "The door to THE HOUSE is open. The Pit Boss is waiting in the middle.",
 		"waves": [
 			{"tip": "Casino security. DRONES circle: lead your shots.", "enemies": [[K.ENFORCER, 4], [K.DRONE, 5], [K.CRAWLER, 6]]},
 			{"tip": "A JUGGERNAUT. Stay out of stomping range.", "enemies": [[K.SCOUT, 10], [K.ENFORCER, 3], [K.GUNNER, 3], [K.JUGGERNAUT, 1]]},
@@ -71,9 +71,8 @@ const ZONES := [
 		"lock": ["GateB"], "open": ["GateB"],
 		"objective": "Beat the House",
 		"next": "",
-		"waves": [
-			{"tip": "The House sends its best.", "enemies": [[K.JUGGERNAUT, 1], [K.CRAWLER, 6], [K.DRONE, 4], [K.SCOUT, 6]]},
-		],
+		# No waves: just the Pit Boss, alone on its roulette wheel (HouseRoom dresses the room).
+		"waves": [],
 		"boss": true,
 	},
 ]
@@ -89,7 +88,7 @@ var state := "intro"
 var _spawn_spots: Array = []
 var _alive := 0
 var _queue: Array = []
-var _boss: FirstDescendant
+var _boss: PitBoss
 
 
 func _ready() -> void:
@@ -104,6 +103,7 @@ func _ready() -> void:
 		zone = ZONES.size()
 		state = "done"
 	_tame_prop_glow($Geometry/Casino)
+	HouseRoom.build(self, _boss_spawn.global_position)
 	_setup.call_deferred()
 
 
@@ -188,6 +188,7 @@ func _start_zone() -> void:
 
 func _run_wave(z: Dictionary, w: int) -> void:
 	var data: Dictionary = z.waves[w]
+	_objective("")   # the "1ST WAVE" caption at the bottom says it all
 	_queue.clear()
 	for entry in data.enemies:
 		for i in entry[1]:
@@ -203,7 +204,6 @@ func _run_wave(z: Dictionary, w: int) -> void:
 			var pack := mini(randi_range(PACK_SIZE.x, PACK_SIZE.y), mini(_queue.size(), MAX_ALIVE - _alive))
 			_spawn_pack(pack)
 			spawned += pack
-		_objective("%s  -  %s WAVE  -  %d left" % [z.objective, UiKit.ordinal(w + 1), total - spawned + _alive])
 		await _wait(PACK_INTERVAL if not _queue.is_empty() else 0.25)
 		if _player.health.is_dead():
 			return
@@ -238,32 +238,20 @@ func _spots_for_zone() -> Array:
 
 
 func _run_boss() -> void:
-	_message("THE FIRST DESCENDANT\nHe's back, and he brought the House's money.", 3.0)
-	await _wait(1.5)
-	_boss = FIRST_DESCENDANT.instantiate() as FirstDescendant
-	var boss_health := _boss.get_node("Health") as Health
-	boss_health.max_health = 900
-	_boss.bullet_damage = 8
-	_boss.relic_drop = 4
+	_objective("")
+	_boss = PIT_BOSS.instantiate() as PitBoss
+	_boss.center = _boss_spawn.global_position
 	add_child(_boss)
-	_boss.global_position = _boss_spawn.global_position + Vector3.UP * 14.0
-	# While he's up, the House keeps sending a few Scouts and Crawlers.
-	var adds := 0.0
+	# The tall tower on the strip stands between the camera and the south of the wheel: hide it for the fight.
+	var tower := get_node_or_null("Geometry/NeonSlum/tower_block2") as Node3D
+	if tower:
+		tower.visible = false
 	while is_instance_valid(_boss) and not _boss.is_dead():
-		await _wait(0.5)
-		adds += 0.5
-		_objective("Beat the House  -  THE FIRST DESCENDANT")
-		if adds >= 9.0 and _alive < 6:
-			adds = 0.0
-			_queue = [K.SCOUT, K.SCOUT, K.CRAWLER] if randf() < 0.6 else [K.CRAWLER, K.DRONE]
-			_spawn_pack(_queue.size())
+		await _wait(0.25)
 		if _player.health.is_dead():
 			return
-	_queue.clear()
-	# Whatever's left of the adds goes down with him.
-	for node in get_tree().get_nodes_in_group("enemies"):
-		if node is EnemyTypes.Archetype:
-			(node as Enemy).health.take_damage(100000)
+	if tower:
+		tower.visible = true
 
 
 func _zone_cleared() -> void:

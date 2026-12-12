@@ -105,6 +105,8 @@ const SFX = {
 	"shotgun_reload": preload("res://assets/audio/sfx/ShotgunReload.mp3"),
 	"explosion": preload("res://assets/audio/sfx/guns/explosion.ogg"),
 	"boss_mg": preload("res://assets/audio/sfx/guns/boss_mg.ogg"),
+	"boss_bolt": preload("res://assets/audio/sfx/guns/capper.ogg"),
+	"boss_stomp": preload("res://assets/audio/sfx/robots/juggernaut_stomp.ogg"),
 }
 
 func play_sfx(sfx_name: String, volume_db: float = 0.0, pitch: float = 1.0) -> void:
