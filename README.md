@@ -1,5 +1,7 @@
 # Pistol Stargate
 
+**Play it:** [Windows build (Google Drive)](https://drive.google.com/file/d/1VZGlFS-eRH_Wzjay8mTVwlh_GiusO24U/view?usp=sharing) · **Watch it:** [demo video](https://www.youtube.com/watch?v=CxYxx2_LKxQ) · **Source:** [github.com/YA533N/PistolStargate](https://github.com/YA533N/PistolStargate)
+
 Isometric bullet hell looter shooter set in space. DMET 909 final team project.
 
 Team: Yaseen Gadalla, Mohamed Ashraf, Moataz Hegazi
