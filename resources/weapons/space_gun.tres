@@ -24,4 +24,4 @@ projectile_range = 45.0
 max_ammo = 70
 homing_turn_rate = 4.0
 fire_sound = ExtResource("9_sound")
-fire_volume_db = -4.0
+fire_volume_db = -6.0

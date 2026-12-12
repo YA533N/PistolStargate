@@ -45,6 +45,20 @@ def pitch(x, factor):
     return np.interp(idx, np.arange(len(x)), x).astype(np.float32)
 
 
+def lowpass(x, cutoff):
+    """Gentle two-pass one-pole low-pass: takes the hiss and squeal off a sound."""
+    a = np.exp(-2 * np.pi * cutoff / SR)
+    y = x.astype(np.float64)
+    for _ in range(2):
+        out = np.empty_like(y)
+        acc = 0.0
+        for i, v in enumerate(y):
+            acc = (1 - a) * v + a * acc
+            out[i] = acc
+        y = out
+    return y.astype(np.float32)
+
+
 def mix(*layers):
     n = max(len(x) for x, _ in layers)
     out = np.zeros(n, np.float32)
@@ -84,7 +98,11 @@ def main():
     finish("cyber_smg", mix((pitch(shot(F("D_32P.wav")), 1.3), 0.9), (pitch(effect(K("laserSmall_003.ogg")), 1.15), 0.4)), 0.24, 0.55)
     # Sci-fi.
     finish("toxic", mix((pitch(effect(K("laserSmall_004.ogg")), 0.8), 0.9), (effect(K("slime_000.ogg")), 0.55)), 0.4)
-    finish("space_gun", effect(K("laserRetro_002.ogg")), 0.5)
+    # Orbit Seeker: a soft, low "thwump" of an orb leaving the barrel (the old retro laser squealed at 3.5 shots a
+    # second). Short enough not to overlap the next shot.
+    finish("space_gun", lowpass(mix((effect(K("laserSmall_000.ogg")), 0.9),
+                                    (pitch(effect(K("forceField_000.ogg")), 1.25), 0.45),
+                                    (effect(K("lowFrequency_explosion_001.ogg")), 0.35)), 2800), 0.22, 0.6)
     finish("plasma", mix((pitch(effect(K("laserLarge_004.ogg")), 0.85), 1.0), (effect(K("thrusterFire_000.ogg")), 0.35)), 0.55)
     finish("railgun", mix((pitch(effect(K("laserLarge_000.ogg")), 0.7), 0.8), (effect(K("forceField_002.ogg")), 0.5),
                           (shot(F("W_29P.wav")), 0.35)), 1.2, 0.6)
