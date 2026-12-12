@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://drxa31dsrmm8x" path="res://scripts/weapons/weapon_data.gd" id="1_script"]
 [ext_resource type="PackedScene" uid="uid://bjt8shlegtf0m" path="res://assets/models/weapons/ares_lmg.glb" id="2_model"]
+[ext_resource type="AudioStream" uid="uid://dlyittusgqv7e" path="res://assets/audio/sfx/guns/ares_lmg.ogg" id="9_sound"]
 
 [resource]
 script = ExtResource("1_script")
@@ -24,3 +25,5 @@ projectile_speed = 40.0
 projectile_size = 0.11
 projectile_color = Color(1, 0.3, 0.8, 1)
 max_ammo = 300
+fire_sound = ExtResource("9_sound")
+fire_volume_db = -7.0

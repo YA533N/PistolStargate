@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://drxa31dsrmm8x" path="res://scripts/weapons/weapon_data.gd" id="1_script"]
 [ext_resource type="PackedScene" uid="uid://dqgiof6e6jrpi" path="res://assets/models/weapons/toy_gun.glb" id="2_model"]
+[ext_resource type="AudioStream" uid="uid://bexvrbnlhsyet" path="res://assets/audio/sfx/guns/toy_gun.ogg" id="9_sound"]
 
 [resource]
 script = ExtResource("1_script")
@@ -24,3 +25,5 @@ max_ammo = 50
 bounces = 4
 explosion_radius = 2.2
 explosion_damage = 22
+fire_sound = ExtResource("9_sound")
+fire_volume_db = -3.0

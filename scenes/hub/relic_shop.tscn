@@ -1,0 +1,142 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/props/hub/relic_pedestal.glb" id="1_relic_pedest"]
+[ext_resource type="Material" path="res://assets/materials/hub/carpet.tres" id="2_carpet"]
+[ext_resource type="Script" path="res://scripts/shop/shop_item.gd" id="3_shop_item"]
+[ext_resource type="PackedScene" path="res://scenes/hub/relic_dealer.tscn" id="4_relic_dealer"]
+[ext_resource type="Resource" path="res://resources/relics/stallion_figurine.tres" id="5_stallion_fig"]
+[ext_resource type="Resource" path="res://resources/relics/gamblers_pocket_watch.tres" id="6_gamblers_poc"]
+[ext_resource type="Resource" path="res://resources/relics/bottomless_ammo_box.tres" id="7_bottomless_a"]
+[ext_resource type="Resource" path="res://resources/relics/card_shark.tres" id="8_card_shark"]
+[ext_resource type="Script" path="res://scripts/levels/light_flicker.gd" id="9_light_flicke"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_rug"]
+size = Vector3(6.6, 0.02, 2.4)
+material = ExtResource("2_carpet")
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_pedestal"]
+height = 1.0
+radius = 0.36
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_spot"]
+radius = 1.15
+
+[node name="RelicShop" type="Node3D"]
+editor_description = "Madame Fortuna's relic stand: four marble pedestals (Blender, tools/blender/hub/hub_props.py) with a relic for sale on each (ShopItem, kind RELIC, paid in relics). Customers stand on the +Z side; the sign goes on the wall behind (-Z)."
+
+[node name="Rug" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0.3)
+mesh = SubResource("BoxMesh_rug")
+
+[node name="Pedestal1" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4, 0.07, 0)
+
+[node name="Model" parent="Pedestal1" instance=ExtResource("1_relic_pedest")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pedestal1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("CylinderShape3D_pedestal")
+
+[node name="Pedestal2" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 0.07, 0)
+
+[node name="Model" parent="Pedestal2" instance=ExtResource("1_relic_pedest")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pedestal2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("CylinderShape3D_pedestal")
+
+[node name="Pedestal3" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0.07, 0)
+
+[node name="Model" parent="Pedestal3" instance=ExtResource("1_relic_pedest")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pedestal3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("CylinderShape3D_pedestal")
+
+[node name="Pedestal4" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4, 0.07, 0)
+
+[node name="Model" parent="Pedestal4" instance=ExtResource("1_relic_pedest")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pedestal4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("CylinderShape3D_pedestal")
+
+[node name="Dealer" parent="." instance=ExtResource("4_relic_dealer")]
+transform = Transform3D(0.8192, 0, -0.5736, 0, 1, 0, 0.5736, 0, 0.8192, 3.75, 0.07, -0.75)
+
+[node name="Relic1" type="Area3D" parent="." node_paths=PackedStringArray("shopkeeper")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4, 1.1, 0)
+script = ExtResource("3_shop_item")
+kind = 1
+relic = ExtResource("5_stallion_fig")
+shopkeeper = NodePath("../Dealer")
+hover_height = 0.45
+thanks_lines = PackedStringArray("May it serve you better than it served its last owner.", "Fortune favours you.", "Lovely choice, darling.")
+broke_lines = PackedStringArray("Relics, darling. Not promises.", "Come back when a boss has paid you.", "Luck isn't free.")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Relic1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0.4)
+shape = SubResource("SphereShape3D_spot")
+
+[node name="Relic2" type="Area3D" parent="." node_paths=PackedStringArray("shopkeeper")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 1.1, 0)
+script = ExtResource("3_shop_item")
+kind = 1
+relic = ExtResource("6_gamblers_poc")
+shopkeeper = NodePath("../Dealer")
+hover_height = 0.45
+thanks_lines = PackedStringArray("May it serve you better than it served its last owner.", "Fortune favours you.", "Lovely choice, darling.")
+broke_lines = PackedStringArray("Relics, darling. Not promises.", "Come back when a boss has paid you.", "Luck isn't free.")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Relic2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0.4)
+shape = SubResource("SphereShape3D_spot")
+
+[node name="Relic3" type="Area3D" parent="." node_paths=PackedStringArray("shopkeeper")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 1.1, 0)
+script = ExtResource("3_shop_item")
+kind = 1
+relic = ExtResource("7_bottomless_a")
+shopkeeper = NodePath("../Dealer")
+hover_height = 0.45
+thanks_lines = PackedStringArray("May it serve you better than it served its last owner.", "Fortune favours you.", "Lovely choice, darling.")
+broke_lines = PackedStringArray("Relics, darling. Not promises.", "Come back when a boss has paid you.", "Luck isn't free.")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Relic3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0.4)
+shape = SubResource("SphereShape3D_spot")
+
+[node name="Relic4" type="Area3D" parent="." node_paths=PackedStringArray("shopkeeper")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4, 1.1, 0)
+script = ExtResource("3_shop_item")
+kind = 1
+relic = ExtResource("8_card_shark")
+shopkeeper = NodePath("../Dealer")
+hover_height = 0.45
+thanks_lines = PackedStringArray("May it serve you better than it served its last owner.", "Fortune favours you.", "Lovely choice, darling.")
+broke_lines = PackedStringArray("Relics, darling. Not promises.", "Come back when a boss has paid you.", "Luck isn't free.")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Relic4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0.4)
+shape = SubResource("SphereShape3D_spot")
+
+[node name="Sign" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.55, -1.56)
+pixel_size = 0.006
+modulate = Color(1, 2.8, 3.2, 1)
+outline_modulate = Color(0.05, 0.6, 1.2, 1)
+text = "RELICS"
+font_size = 140
+outline_size = 20
+
+[node name="SignLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4, -0.9)
+light_color = Color(0.35, 0.9, 1, 1)
+light_energy = 1.4
+omni_range = 5.5
+script = ExtResource("9_light_flicke")
+mode = 2
+amount = 0.2

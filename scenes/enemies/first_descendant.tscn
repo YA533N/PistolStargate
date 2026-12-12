@@ -15,6 +15,7 @@ script = ExtResource("1_boss")
 display_name = "THE FIRST DESCENDANT"
 tier = 2
 money_drop = Vector2i(40, 60)
+relic_drop = 3
 ammo_drop_chance = 1.0
 health_drop_chance = 1.0
 weapon_drop_chance = 0.0

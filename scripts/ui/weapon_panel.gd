@@ -40,7 +40,7 @@ func _ready() -> void:
 	_ammo_max.size_flags_vertical = SIZE_SHRINK_END
 	_slots = UiKit.vbox(column, 2)
 	_hint = UiKit.label(column, 16, SOFT_TEXT, 5)
-	_hint.text = "[Q]/wheel swap   [1][2][3] select   [E] pick up"
+	_hint.text = "[Q]/wheel swap   [1][2][3] select   [E] inspect"
 
 
 func refresh(arsenal: Arsenal) -> void:
@@ -59,7 +59,7 @@ func refresh(arsenal: Arsenal) -> void:
 			_ammo_max.text = ""
 		else:
 			_ammo.text = "EMPTY" if current.is_out_of_ammo() else str(current.ammo)
-			_ammo_max.text = "/ %d" % current.data.max_ammo
+			_ammo_max.text = "/ %d" % current.max_ammo()
 		_ammo.add_theme_color_override("font_color", EMPTY_COLOR if current.is_out_of_ammo() else Color.WHITE)
 
 	for child in _slots.get_children():

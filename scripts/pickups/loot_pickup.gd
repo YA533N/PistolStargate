@@ -1,20 +1,20 @@
 class_name LootPickup
 extends Node3D
-## Ammo, cash or health on the floor. Collected by walking over it; it flies to the player when they're close.
+## Ammo, cash, health or a relic (relic currency, spent at the hub's relic shop) on the floor. Collected by walking over it; it flies to the player when they're close.
 ## Ammo is only taken if a held gun can use it, and health only if the player is hurt.
 ## With respawn_time > 0 it's a cache that comes back after being taken (arena ammo stations).
 
-enum Kind { AMMO, MONEY, HEALTH }
+enum Kind { AMMO, MONEY, HEALTH, RELIC }
 
 const MAGNET_RANGE := 3.0
 const MAGNET_SPEED := 14.0
 const COLLECT_DISTANCE := 0.9
 ## Share of each gun's maximum ammo that one ammo pickup restores.
 const AMMO_FRACTION := 0.35
-const COLORS := {Kind.AMMO: Color(1, 0.75, 0.2), Kind.MONEY: Color(0.35, 1, 0.45), Kind.HEALTH: Color(1, 0.25, 0.3)}
+const COLORS := {Kind.AMMO: Color(1, 0.75, 0.2), Kind.MONEY: Color(0.35, 1, 0.45), Kind.HEALTH: Color(1, 0.25, 0.3), Kind.RELIC: Color(0.35, 0.95, 1)}
 
 @export var kind := Kind.AMMO
-## Cash for MONEY, hit points for HEALTH. Unused for AMMO.
+## Cash for MONEY, hit points for HEALTH, relics for RELIC. Unused for AMMO.
 @export var amount := 10
 ## Seconds until a taken pickup comes back. 0 = it's gone for good.
 @export var respawn_time := 0.0
@@ -89,6 +89,9 @@ func _collect(player: Player) -> void:
 		Kind.HEALTH:
 			player.health.heal(amount)
 			text = "+%d HP" % amount
+		Kind.RELIC:
+			GameState.add_currency(0, amount, &"pickup")
+			text = "+%d RELIC%s" % [amount, "" if amount == 1 else "S"]
 	Effects.float_text(self, player.global_position + Vector3.UP * 2.0, text, COLORS[kind], 0.8)
 	if respawn_time > 0.0:
 		visible = false
@@ -125,6 +128,21 @@ func _build_visual() -> void:
 		Kind.HEALTH:
 			_add_box(Vector3(0.5, 0.16, 0.16), Vector3.ZERO, material)
 			_add_box(Vector3(0.16, 0.5, 0.16), Vector3.ZERO, material)
+		Kind.RELIC:
+			# A cut gem: two square pyramids base to base.
+			var gem := CylinderMesh.new()
+			gem.top_radius = 0.0
+			gem.bottom_radius = 0.22
+			gem.height = 0.26
+			gem.radial_segments = 4
+			gem.rings = 0
+			gem.material = material
+			for flip in [1.0, -1.0]:
+				var half := MeshInstance3D.new()
+				half.mesh = gem
+				half.position.y = 0.13 * flip
+				half.scale.y = flip
+				_visual.add_child(half)
 	var light := OmniLight3D.new()
 	light.light_color = color
 	light.light_energy = 0.8

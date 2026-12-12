@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://drxa31dsrmm8x" path="res://scripts/weapons/weapon_data.gd" id="1_script"]
 [ext_resource type="PackedScene" uid="uid://btyodxiuuykjs" path="res://assets/models/weapons/capper.glb" id="2_model"]
+[ext_resource type="AudioStream" uid="uid://bdjf7stmswbnn" path="res://assets/audio/sfx/guns/capper.ogg" id="9_sound"]
 
 [resource]
 script = ExtResource("1_script")
@@ -16,3 +17,5 @@ damage = 14
 projectile_speed = 34.0
 projectile_size = 0.14
 projectile_color = Color(1, 0.35, 0.2, 1)
+fire_sound = ExtResource("9_sound")
+fire_volume_db = -4.0

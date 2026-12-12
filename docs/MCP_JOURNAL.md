@@ -550,6 +550,161 @@ is hidden until the meter is up. Screenshots at 1920x1080. Wallet (34), style me
 
 ---
 
+## Task 12: The hub: bar, relics, wake-up, yard level design and a shooting range
+
+- **Date:** 2026-12-12
+- **Type:** Level design + gameplay systems + asset sourcing + art direction + testing
+- **Tool:** Claude Code (AI coding assistant in VS Code), Poly Haven and ambientCG (CC0 models and textures), Blender 5.2 (scripted), Godot 4.7 headless and windowed runs
+- **Team member:** Mohamed Ashraf
+
+**Task description**
+Turn the starting hub into a proper home base: a bar that sells weapons, relics with perks next to it, NPCs,
+playable slot machines, breakable boxes, lanterns and greenery, a wake-up intro at the start of a run, and real
+level design outside, in a colourful but gritty, realistic style. Built on top of a teammate's level-design branch.
+
+**Prompt / instruction used**
+"add a bar in the casino room get a model from somewhere and make the starting hub really good level design ... make the bar the shop were u can buy weapons ... make some relics as well next to the bar ... that has perks like faster dodge faster reload more ammo ... make an npc, make the first npc u meet stop emoting"; later "let the start of the game be the player waking up", "add details like bushes models lanterns on the wall boxes u can break ... make it play a slot machine", "these relics looks ai generated ... get something else", "theres not much level design and make the art style look colorful yet gritty and realistic", "change the textures if needs be to the floor and walls" and "add the puppet from the cheats to the hub area so when u buy a gun from the bar u can try it".
+
+**Relevant output**
+- The bar (`scenes/hub/bar.tscn`, `scripts/hub/bar.gd`): a scripted Blender counter and shelves dressed with
+  Poly Haven bottles, goblets, barrels and stools; four guns for chips (`scripts/shop/shop_item.gd`), restocked
+  after every level, not on a plain re-entry (`GameState.bar_stock`). Dee the bartender greets you.
+- The relic stand (`scenes/hub/relic_shop.tscn`): four relics (`resources/relics/`, `scripts/relics/`) bought with
+  relic gems. "Faster reload" became faster fire, because the game has no reload. Owned relics show as sold.
+- NPCs from the casino character pack: Dee, Madame Fortuna, Brick the bouncer (talkable, explains the hub) and two
+  animated guests (`scripts/hub/patron.gd`). Pickle-yo no longer does his fist-fight loop: he stands with his
+  arms down (`pose_bone_rotations` on `NPC`).
+- Slot machines: every machine is playable for 5 chips (`scripts/hub/slot_machine.gd`, `scripts/ui/slot_machine_ui.gd`).
+- Breakable crates and barrels (`scripts/levels/breakable.gd`): shoot or dash into them for chips.
+- Wake-up intro (`scripts/ui/wake_up.gd`, `shaders/wake_up.gdshader`): black screen, eyes opening in blinks.
+- Yard level design (generated into `scenes/levels/hub.tscn` by a patch script): realistic CC0 textures
+  (asphalt, concrete, brick, rusty corrugated steel) lit by neon, fire barrels and floodlights; a fenced training
+  yard round the movement course; a red-carpet walkway between concrete barriers to the arena portal; shipping
+  containers (one stack with a grapple point) and a junkyard.
+- Shooting range: three training dummies from the cheat menu stand in the training yard. A new `min_health`
+  on `Health` makes them unkillable, so they show every hit but drop no loot and never charge the Infinite Pistol.
+
+**Errors or incorrect suggestions**
+- The first relic models looked AI-generated; they were replaced with Poly Haven photoscans.
+- The first art pass (low-poly palms and bushes, clean shapes, a bright carpet) looked cartoony next to the
+  realistic props; it was replaced with photoscanned plants and gritty textures.
+- Hand-written spotlight rotations pointed the floodlights the wrong way; replaced by a look-at helper.
+- The chain-link fence rendered as solid panels, and the floating labels in the yard vanished (B18, B17).
+- The floodlight model was a whole row of lamps that read as tiny tripods; one rig is now cut out in Blender.
+- Test harness mistakes: the first range test held the shoot button, which never fires semi-automatic guns, and
+  older hub tests didn't skip the new wake-up intro.
+
+**Testing performed**
+New hub feature test (25 checks, 0 failures): the wake-up plays once and gives control back, buying a gun with
+and without enough chips, the bar stock surviving a hub reload, buying a relic, a slot spin, smashing a crate,
+the bartender's greeting and a bought gun hitting a range dummy (run with several different guns). Shooting range
+test (11 checks): unkillable under huge hits, instakill and poison, no kill signal, no loot, heals back, and a
+cheat-menu dummy still dies. All scripts and scenes load with no errors. Wallet (34), grapple (16), style meter
+(23), dissolve (17) and player (25) suites re-run with 0 failures. Screenshots at 1920x1080 of every area.
+
+**Student modifications** *(team)*
+
+**What was learned** *(team)*
+
+**Why suggestions were accepted / modified / rejected** *(team)*
+
+---
+
+## Task 13: The Proving Grounds in the hub's style
+
+- **Date:** 2026-12-12
+- **Type:** Level art + level dressing + testing
+- **Tool:** Claude Code (AI coding assistant in VS Code), ambientCG (CC0 textures), Poly Haven (CC0 props reused from the hub), Godot 4.7 windowed runs
+- **Team member:** Mohamed Ashraf
+
+**Task description**
+Give the training ground (the Proving Grounds) the same treatment as the hub: realistic, gritty materials lit by
+colourful light, and more level design, without changing how the tutorial and boss fight play.
+
+**Prompt / instruction used**
+"after u r completely finished with the hub do the same philosophy for training ground"
+
+**Relevant output**
+- New concrete materials (`assets/materials/proving_grounds/`): stained floor, formwork walls and shot-up cover
+  walls with exposed rebar, replacing the flat red metal floor and the walls' leftover test material.
+- Worn floor paint drawn by a script (`tools/textures/pg_decals.py`): the fighting ring round the boss area and
+  hazard stripes round every spike trap, so the traps read from a distance.
+- A fight-pit setting along the walls the camera sees (north and west): stacked shipping containers, a chain-link
+  cage on top of the walls, three floodlights with magenta, cyan and orange spotlights, fire barrels, junk,
+  14 breakable crates and barrels, and NO MERCY / FIGHT PIT 7 neon. The south and east sides stay low.
+- Environment: SSAO, low crimson fog, a little more ambient light and contrast, as in the hub.
+- Applied by a patch script, so the cover walls, traps, grapple points, spawns, ammo and portal stay exactly where they were.
+
+**Errors or incorrect suggestions**
+- Two tyres were first placed against a cover wall; the new test caught it and they were moved.
+- The first version of the test pressed the wrong key to advance Pickle-yo's lines (a test mistake).
+
+**Testing performed**
+New Proving Grounds test (10 checks, 0 failures): no dressing within reach of a trap, ammo cache, lantern, spawn,
+the portal or a cover wall; 14 breakables; the boss spawns at the checkpoint, lands, moves 8.7 m and stays in the
+pit; beating it marks the level done and opens the portal after Pickle-yo's lines. Screenshots of every side of
+the arena at 1920x1080.
+
+**Student modifications** *(team)*
+
+**What was learned** *(team)*
+
+**Why suggestions were accepted / modified / rejected** *(team)*
+
+---
+
+## Task 14: Gun sounds, inspecting guns, the boss aiming up, solid props, a better slot machine screen
+
+- **Date:** 2026-12-12
+- **Type:** Audio + UI + gameplay fix + level collision + testing
+- **Tool:** Claude Code (AI coding assistant in VS Code), OpenGameArt / Kenney (CC0 sounds), ffmpeg and numpy, Godot 4.7
+- **Team member:** Mohamed Ashraf
+
+**Task description**
+Playtest feedback: the boss couldn't hit a player standing up on the cover walls; guns had no sound; the item card
+for a gun on the floor popped up in the middle of fights; the wake-up text should go; the imported props had no
+collision; and the slot machine screen looked bad (reels pushed to one side, symbols cut off).
+
+**Prompt / instruction used**
+"the boss cant shoot up in the training grounds so make him follow the player even up , add sound effect to every
+gun from audio u can find online also, when theres guns in the middle and u go over it the UI of the gun covers the
+screen in the middle of the fight ... make it so when u press e it brings up a ui saying the description fo the gun
+and whether u equip it or not , also remove the text from when the main charecter wakes up , also add colliders to
+the imports u put in the hub and training ground" and "also this does not look very good refine the slot machines"
+
+**Relevant output**
+- Boss: his bullets now cruise at 0.5 m above the ground the player last stood on (or chest height while the player
+  hangs from the grapple), never below his own floor, so cover still works on the floor.
+- Gun sounds: `tools/audio/make_gun_sfx.py` cuts single shots out of real CC0 firearm recordings and layers Kenney
+  sci-fi sounds for the energy guns; `WeaponData.fire_sound` / `fire_volume_db`, played by each gun through four
+  rotating players with a small random pitch. The boss's gun and explosions have sounds too.
+- `WeaponInspect`: E on a gun on the floor pauses the game on its item card; E equips, Q / Esc leaves it. Walking
+  over a gun only shows its name and "[E] Inspect".
+- The wake-up shows no text.
+- `PropCollider`: one box per mesh from the model's bounds on every imported prop in both levels (ferns excepted),
+  and a cylinder round the two casino guests.
+- Slot machine screen rebuilt: fixed-size reel cells (a tall "7" had pushed the old strip out of line), three-row
+  reel window with a payline, round chasing bulbs, an LED strip for the result and a paytable drawn with the symbols.
+
+**Errors or incorrect suggestions**
+- The first cuts of the automatic guns' sounds (boss machine gun, SMG, LMG, rifle) held two or three shots; a
+  waveform sheet showed it and they were cut to the first shot or rebuilt from single-shot takes.
+- The first Godot import failed because the sound manager preloaded files that weren't imported yet.
+- A guest's new collider stood on one slot machine's play spot; checked that it can still be played from beside them.
+
+**Testing performed**
+New tests, all passing: gun sounds 28/28, inspect flow 15/15, boss height 4/4, solid props and clear routes 20/20,
+slot screen (reels stop 0 px off the payline, screenshots). Regression: parse check (0 bad), shooting range 11/11,
+Proving Grounds 10/10, hub 25/25, wallet 34/34, player 23 + 17 + 25, grapple rope 16/16.
+
+**Student modifications** *(team)*
+
+**What was learned** *(team)*
+
+**Why suggestions were accepted / modified / rejected** *(team)*
+
+---
+
 ## Task template
 
 - **Date / Type / Tool / Team member:**

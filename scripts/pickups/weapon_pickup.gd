@@ -1,8 +1,8 @@
 class_name WeaponPickup
 extends Area3D
 ## A weapon lying on the floor, spinning above a beam and ring of light in its rarity colour.
-## When the player walks into range, their Arsenal focuses the nearest one (the HUD shows its item card)
-## and interact (E) picks it up.
+## When the player walks into range, their Arsenal focuses the nearest one (its name and "[E] Inspect" float
+## above it) and interact (E) opens the HUD's inspect screen (WeaponInspect), where the player equips it or not.
 
 ## For weapons placed in the editor. Code sets slot instead (that keeps the ammo of a dropped gun).
 @export var weapon: WeaponData
@@ -71,6 +71,7 @@ func set_focused(focused: bool) -> void:
 	if slot == null:
 		return
 	_name_label.visible = focused
+	_name_label.text = slot.data.display_name + ("\n[E] Inspect" if focused else "")
 	_visual.scale = Vector3.ONE * (1.2 if focused else 1.0)
 
 

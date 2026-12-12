@@ -132,9 +132,15 @@ func is_sliding() -> bool:
 
 ## 0 right after a dash, 1 when the next charge is ready. For the HUD.
 func dash_recharge_progress() -> float:
-	if dash_charges >= max_dash_charges or dash_cooldown <= 0.0:
+	var cooldown := current_dash_cooldown()
+	if dash_charges >= max_dash_charges or cooldown <= 0.0:
 		return 1.0
-	return 1.0 - _recharge_time_left / dash_cooldown
+	return 1.0 - _recharge_time_left / cooldown
+
+
+## dash_cooldown after relics (the Stallion Figurine shortens it).
+func current_dash_cooldown() -> float:
+	return dash_cooldown * GameState.relic_scale(&"dash_cooldown_scale")
 
 
 func _process_movement(delta: float) -> void:
@@ -165,7 +171,7 @@ func _start_dash() -> void:
 	_dash_time_left = dash_duration
 
 	if dash_charges == max_dash_charges:
-		_recharge_time_left = dash_cooldown
+		_recharge_time_left = current_dash_cooldown()
 	dash_charges -= 1
 	health.invulnerable = dash_invulnerable
 	dash_charges_changed.emit(dash_charges, max_dash_charges)
@@ -289,7 +295,7 @@ func _tick_dash_recharge(delta: float) -> void:
 	_recharge_time_left -= delta
 	if _recharge_time_left <= 0.0:
 		dash_charges += 1
-		_recharge_time_left = dash_cooldown if dash_charges < max_dash_charges else 0.0
+		_recharge_time_left = current_dash_cooldown() if dash_charges < max_dash_charges else 0.0
 		dash_charges_changed.emit(dash_charges, max_dash_charges)
 
 

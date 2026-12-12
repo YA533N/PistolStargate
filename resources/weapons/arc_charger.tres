@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://drxa31dsrmm8x" path="res://scripts/weapons/weapon_data.gd" id="1_script"]
 [ext_resource type="PackedScene" uid="uid://cl6vc1div8awm" path="res://assets/models/weapons/arc_charger.glb" id="2_model"]
+[ext_resource type="AudioStream" uid="uid://ddxjatuadd16k" path="res://assets/audio/sfx/guns/arc_charger.ogg" id="9_sound"]
 
 [resource]
 script = ExtResource("1_script")
@@ -23,3 +24,5 @@ max_ammo = 120
 chain_count = 3
 chain_range = 7.0
 chain_damage_factor = 0.7
+fire_sound = ExtResource("9_sound")
+fire_volume_db = -6.0

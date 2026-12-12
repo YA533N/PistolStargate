@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://drxa31dsrmm8x" path="res://scripts/weapons/weapon_data.gd" id="1_script"]
 [ext_resource type="PackedScene" uid="uid://c27hfqjcxpvrn" path="res://assets/models/weapons/toxic.glb" id="2_model"]
+[ext_resource type="AudioStream" uid="uid://cg1uifyjkwh32" path="res://assets/audio/sfx/guns/toxic.ogg" id="9_sound"]
 
 [resource]
 script = ExtResource("1_script")
@@ -23,3 +24,5 @@ projectile_color = Color(0.4, 1, 0.3, 1)
 max_ammo = 120
 poison_dps = 8
 poison_duration = 3.0
+fire_sound = ExtResource("9_sound")
+fire_volume_db = -6.0

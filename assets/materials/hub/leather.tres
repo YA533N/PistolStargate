@@ -1,0 +1,18 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/leather_026/Leather026_1K-JPG_Color.jpg" id="1_color"]
+[ext_resource type="Texture2D" path="res://assets/textures/leather_026/Leather026_1K-JPG_NormalGL.jpg" id="2_normal"]
+[ext_resource type="Texture2D" path="res://assets/textures/leather_026/Leather026_1K-JPG_Roughness.jpg" id="3_roughness"]
+
+[resource]
+resource_name = "Leather026"
+albedo_texture = ExtResource("1_color")
+albedo_color = Color(0.55, 0.3, 0.32, 1)
+roughness = 0.8
+roughness_texture = ExtResource("3_roughness")
+roughness_texture_channel = 4
+normal_enabled = true
+normal_texture = ExtResource("2_normal")
+uv1_scale = Vector3(3.0, 3.0, 3.0)
+uv1_triplanar = true
+texture_filter = 5

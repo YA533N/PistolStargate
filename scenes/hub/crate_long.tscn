@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/levels/breakable.gd" id="1_breakable"]
+[ext_resource type="PackedScene" path="res://assets/models/props/polyhaven/wooden_crate_02/wooden_crate_02_1k.gltf" id="2_wooden_crate"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_body"]
+size = Vector3(0.69, 0.6, 1.52)
+
+[node name="CrateLong" type="StaticBody3D"]
+editor_description = "Breakable long crate (Poly Haven Wooden Crate 02)."
+script = ExtResource("1_breakable")
+max_health = 15
+chip_drop = Vector2i(1, 5)
+relic_chance = 0.04
+debris_color = Color(0.5, 0.36, 0.22, 1)
+size = Vector3(0.69, 0.6, 1.52)
+
+[node name="Model" parent="." instance=ExtResource("2_wooden_crate")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+shape = SubResource("BoxShape3D_body")

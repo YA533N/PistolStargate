@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://drxa31dsrmm8x" path="res://scripts/weapons/weapon_data.gd" id="1_script"]
 [ext_resource type="PackedScene" uid="uid://d2kiw67mj5a8n" path="res://assets/models/weapons/plasma.glb" id="2_model"]
+[ext_resource type="AudioStream" uid="uid://by0l2tf1nfiup" path="res://assets/audio/sfx/guns/plasma.ogg" id="9_sound"]
 
 [resource]
 script = ExtResource("1_script")
@@ -21,3 +22,5 @@ projectile_color = Color(0.9, 0.3, 1, 1)
 max_ammo = 40
 explosion_radius = 2.4
 explosion_damage = 24
+fire_sound = ExtResource("9_sound")
+fire_volume_db = -3.0

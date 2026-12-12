@@ -32,7 +32,10 @@ var _weapon_panel: WeaponPanel
 var _wallet: Wallet
 var _pistol_charge: PistolCharge
 var _card: WeaponCard
-var _card_target: WeaponPickup
+## The pause-and-choose screen for a gun on the floor (E next to it).
+var _inspect: WeaponInspect
+## What the item card describes: a WeaponPickup on the floor or a ShopItem gun. Both have a slot (WeaponSlot).
+var _card_target: Node3D
 var _style_meter: StyleMeter
 var _boss: Enemy
 var _boss_box: VBoxContainer
@@ -71,6 +74,7 @@ func _ready() -> void:
 	_on_health_changed(player.health.current, player.health.max_health)
 	player.arsenal.changed.connect(_refresh_weapons)
 	player.arsenal.focus_changed.connect(_on_focus_changed)
+	player.arsenal.inspect_requested.connect(func(pickup: WeaponPickup) -> void: _inspect.open(pickup, player.arsenal))
 	_pistol_charge.watch(player.arsenal)
 	_style_meter.watch(player)
 	_refresh_weapons()
@@ -114,23 +118,44 @@ func _refresh_weapons() -> void:
 	_weapon_panel.refresh(player.arsenal)
 	_pistol_charge.refresh(player.arsenal)
 	if is_instance_valid(_card_target):
-		_on_focus_changed(_card_target)
+		_show_card(_card_target)
 
 
-func _on_focus_changed(pickup: WeaponPickup) -> void:
-	_card_target = pickup
-	if pickup == null or pickup.slot == null:
+## Guns on the floor no longer pop up a card (it covered the middle of the fight): only their name and
+## "[E] Inspect" float above them, and E opens the inspect screen. Hides the card if it was showing a pickup.
+func _on_focus_changed(_pickup: WeaponPickup) -> void:
+	if _card_target is WeaponPickup:
+		_show_card(null)
+
+
+## Shows the item card for a gun for sale (ShopItem), or hides it again with null if it's still showing that item.
+func show_shop_card(item: Node3D) -> void:
+	if item == null and _card_target is WeaponPickup:
+		return
+	_show_card(item)
+
+
+func _show_card(target: Node3D) -> void:
+	_card_target = target
+	var slot := _card_slot()
+	if slot == null:
 		_card.visible = false
 		return
-	_card.show_weapon(pickup.slot, player.arsenal.current(), player.arsenal.slot_to_replace())
+	_card.show_weapon(slot, player.arsenal.current(), player.arsenal.slot_to_replace())
 	_place_card()
+
+
+func _card_slot() -> WeaponSlot:
+	if not is_instance_valid(_card_target):
+		return null
+	return _card_target.get("slot") as WeaponSlot
 
 
 ## Keeps the item card beside its pickup on screen, inside the screen edges.
 func _place_card() -> void:
 	if not _card.visible:
 		return
-	if not is_instance_valid(_card_target) or _card_target.slot == null:
+	if _card_slot() == null:
 		_card.visible = false
 		return
 	var camera := get_viewport().get_camera_3d()
@@ -226,6 +251,8 @@ func _build_weapon_ui() -> void:
 	$Root/Stats.add_child(indent)
 	_card = WeaponCard.new()
 	_root.add_child(_card)
+	_inspect = WeaponInspect.new()
+	add_child(_inspect)
 	_pistol_charge = PistolCharge.new()
 	_root.add_child(_pistol_charge)
 	# Pinned 32 px from the top right corner; grows to the left as wide as its coins.

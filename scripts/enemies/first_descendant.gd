@@ -4,8 +4,9 @@ extends Enemy
 ## then alternates two attacks, each telegraphed by a short wind-up (a red "!" and a flashing light):
 ##   SWEEP - a spray that sweeps an arc across the player, with gaps to slip through.
 ##   BURST - three quick aimed bursts at where the player is standing (punishes standing still).
-## Bullets leave the gun and dip to knee height, below the top of the low walls: walls and crates are cover,
-## and a dash (invincible) or a well-timed jump gets you through.
+## Bullets leave the gun and dip to knee height above whatever the player stands on: on the floor that is below
+## the top of the low walls, so walls and crates are cover and a dash (invincible) or a well-timed jump gets you
+## through; a player up on a wall or a container, or hanging from a grapple, gets shot at up there.
 ## Drops ammo at 75% and 50% health and health at 25%, so the fight can't stall when the player runs dry.
 
 enum State { FALLING, LANDED, WALK, WINDUP, SWEEP, BURST, REST, DEAD }
@@ -14,8 +15,10 @@ const ANIM_DEATH := "_Action Stash]"
 const ANIM_WALK := "_Action Stash]_001"
 const ANIM_FIRE := "_Action Stash]_002"
 const MUZZLE_BONE := "FX_Muzzle"
-## Bullets fly this high above the boss's feet: under the top of the 0.8 m low walls, so they block them.
+## Bullets fly this high above the ground the player stands on: on the floor, under the top of the low walls.
 const BULLET_HEIGHT := 0.5
+## While the player hangs from a grapple, bullets fly at this height above their feet (chest height).
+const GRAPPLE_AIM_HEIGHT := 1.0
 
 @export var walk_speed := 2.6
 ## Distance it tries to keep from the player.
@@ -50,6 +53,10 @@ var _shots_fired := 0
 var _next_attack_is_sweep := true
 ## Health fractions where it drops supplies.
 var _drops_left := [0.75, 0.5, 0.25]
+## Height of the ground the player last stood on (or of the player while grappling). Not updated mid-jump, so a
+## jump still clears the bullets.
+var _player_ground_y := NAN
+var _last_shot_sound_msec := -1000
 
 
 func _ready() -> void:
@@ -73,6 +80,8 @@ func _physics_process(delta: float) -> void:
 	_state_time += delta
 	apply_gravity(delta)
 	var player := get_player()
+	if player and (player.is_on_floor() or player.is_grappling()):
+		_player_ground_y = player.global_position.y + (GRAPPLE_AIM_HEIGHT if player.is_grappling() else 0.0)
 	match state:
 		State.FALLING:
 			if is_on_floor():
@@ -197,10 +206,21 @@ func _burst_shot_time(n: int) -> float:
 func _shoot(yaw: float) -> void:
 	var direction := Vector3(sin(yaw), 0.0, cos(yaw))
 	var bullet := Projectile.new()
-	bullet.cruise_height = global_position.y + BULLET_HEIGHT
+	bullet.cruise_height = _bullet_height()
 	get_tree().current_scene.add_child(bullet)
 	bullet.launch(_gun, _muzzle.global_position, direction, Combat.ENEMY_SHOT_MASK)
 	Effects.flash(self, _muzzle.global_position, _gun.projectile_color, 0.35, 0.06)
+	# Spread attacks fire several bullets in one frame: they share one bang.
+	var now := Time.get_ticks_msec()
+	if now - _last_shot_sound_msec >= 50:
+		_last_shot_sound_msec = now
+		AudioManager.play_sfx("boss_mg", -7.0, randf_range(0.95, 1.05))
+
+
+## Cruise height for a new bullet: knee height above the ground the player stands on, never below the boss's own.
+func _bullet_height() -> float:
+	var ground := global_position.y if is_nan(_player_ground_y) else maxf(global_position.y, _player_ground_y)
+	return ground + BULLET_HEIGHT
 
 
 ## Measured from the muzzle, not the body: the gun is held about 0.6 m to the side, so aiming from the

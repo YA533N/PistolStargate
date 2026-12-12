@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://drxa31dsrmm8x" path="res://scripts/weapons/weapon_data.gd" id="1_script"]
 [ext_resource type="PackedScene" uid="uid://bhflqmev58022" path="res://assets/models/weapons/space_gun.glb" id="2_model"]
+[ext_resource type="AudioStream" uid="uid://du51twlaw0i4s" path="res://assets/audio/sfx/guns/space_gun.ogg" id="9_sound"]
 
 [resource]
 script = ExtResource("1_script")
@@ -22,3 +23,5 @@ projectile_color = Color(1, 0.4, 0.9, 1)
 projectile_range = 45.0
 max_ammo = 70
 homing_turn_rate = 4.0
+fire_sound = ExtResource("9_sound")
+fire_volume_db = -4.0

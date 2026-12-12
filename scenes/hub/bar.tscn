@@ -1,0 +1,271 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/hub/bar.gd" id="1_bar"]
+[ext_resource type="PackedScene" path="res://assets/models/props/hub/bar_counter.glb" id="2_bar_counter"]
+[ext_resource type="PackedScene" path="res://assets/models/props/hub/bottle_shelf.glb" id="3_bottle_shelf"]
+[ext_resource type="PackedScene" path="res://assets/models/props/polyhaven/vintage_cabinet_01/vintage_cabinet_01_1k.gltf" id="4_vintage_cabi"]
+[ext_resource type="PackedScene" path="res://assets/models/props/polyhaven/wine_bottles_01/wine_bottles_01_1k.gltf" id="5_wine_bottles"]
+[ext_resource type="PackedScene" path="res://assets/models/props/polyhaven/brass_goblets/brass_goblets_1k.gltf" id="6_brass_goblet"]
+[ext_resource type="PackedScene" path="res://assets/models/props/polyhaven/wine_barrel_01/wine_barrel_01_1k.gltf" id="7_wine_barrel_"]
+[ext_resource type="PackedScene" path="res://assets/models/props/polyhaven/bar_chair_round_01/bar_chair_round_01_1k.gltf" id="8_bar_chair_ro"]
+[ext_resource type="PackedScene" path="res://assets/models/props/polyhaven/potted_plant_02/potted_plant_02_1k.gltf" id="9_potted_plant"]
+[ext_resource type="PackedScene" path="res://scenes/hub/bartender.tscn" id="10_bartender"]
+[ext_resource type="Script" path="res://scripts/shop/shop_item.gd" id="11_shop_item"]
+[ext_resource type="PackedScene" path="res://scenes/levels/props/lights/pendant_lamp.tscn" id="12_pendant_lamp"]
+[ext_resource type="Script" path="res://scripts/levels/light_flicker.gd" id="13_light_flicke"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_counter"]
+size = Vector3(7.3, 1.12, 0.95)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_back"]
+size = Vector3(7.3, 2.5, 0.62)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_end"]
+size = Vector3(0.9, 1.4, 2.6)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_stool"]
+height = 0.75
+radius = 0.24
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_spot"]
+radius = 1.2
+
+[node name="Bar" type="Node3D"]
+script = ExtResource("1_bar")
+editor_description = "The hub's bar and weapon shop. Customers stand on the +Z side. Spot1-4 are the guns for sale (filled from GameState.bar_stock by bar.gd); Dee the bartender comments on purchases. The back bar is two bottle shelves (Blender, tools/blender/hub/hub_props.py) around a Poly Haven cabinet; bottles, goblets, barrels, stools and the plant are Poly Haven photoscans."
+
+[node name="Counter" type="StaticBody3D" parent="."]
+
+[node name="Model" parent="Counter" instance=ExtResource("2_bar_counter")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Counter"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.56, -0.02)
+shape = SubResource("BoxShape3D_counter")
+
+[node name="BackBar" type="StaticBody3D" parent="."]
+
+[node name="ShelfLeft" parent="BackBar" instance=ExtResource("3_bottle_shelf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.35, 0, -2.55)
+
+[node name="Cabinet" parent="BackBar" instance=ExtResource("4_vintage_cabi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.5)
+
+[node name="ShelfRight" parent="BackBar" instance=ExtResource("3_bottle_shelf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.35, 0, -2.55)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BackBar"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, -2.5)
+shape = SubResource("BoxShape3D_back")
+
+[node name="Bottles" type="Node3D" parent="."]
+
+[node name="Bottles1" parent="Bottles" instance=ExtResource("5_wine_bottles")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -2.6252, 1.07, -2.56)
+
+[node name="Bottles2" parent="Bottles" instance=ExtResource("5_wine_bottles")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -1.4849, 1.07, -2.56)
+
+[node name="Bottles3" parent="Bottles" instance=ExtResource("5_wine_bottles")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2379, 1.52, -2.56)
+
+[node name="Bottles4" parent="Bottles" instance=ExtResource("5_wine_bottles")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1134, 1.52, -2.56)
+
+[node name="Bottles5" parent="Bottles" instance=ExtResource("5_wine_bottles")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.229, 1.97, -2.56)
+
+[node name="Bottles6" parent="Bottles" instance=ExtResource("5_wine_bottles")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1463, 1.97, -2.56)
+
+[node name="Bottles7" parent="Bottles" instance=ExtResource("5_wine_bottles")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 2.0218, 1.07, -2.56)
+
+[node name="Bottles8" parent="Bottles" instance=ExtResource("5_wine_bottles")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5591, 1.07, -2.56)
+
+[node name="Bottles9" parent="Bottles" instance=ExtResource("5_wine_bottles")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 1.9859, 1.52, -2.56)
+
+[node name="Bottles10" parent="Bottles" instance=ExtResource("5_wine_bottles")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6447, 1.52, -2.56)
+
+[node name="Bottles11" parent="Bottles" instance=ExtResource("5_wine_bottles")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4377, 1.97, -2.56)
+
+[node name="Bottles12" parent="Bottles" instance=ExtResource("5_wine_bottles")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 3.155, 1.97, -2.56)
+
+[node name="Goblets1" parent="Bottles" instance=ExtResource("6_brass_goblet")]
+transform = Transform3D(0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, 0.9397, -2.9, 0.9, -2.5)
+
+[node name="Goblets2" parent="Bottles" instance=ExtResource("6_brass_goblet")]
+transform = Transform3D(0.8192, 0, -0.5736, 0, 1, 0, 0.5736, 0, 0.8192, 1.7, 0.9, -2.5)
+
+[node name="Goblets3" parent="Bottles" instance=ExtResource("6_brass_goblet")]
+transform = Transform3D(0.9848, 0, 0.1736, 0, 1, 0, -0.1736, 0, 0.9848, -3.25, 1.07, -0.12)
+
+[node name="Goblets4" parent="Bottles" instance=ExtResource("6_brass_goblet")]
+transform = Transform3D(0.6428, 0, -0.766, 0, 1, 0, 0.766, 0, 0.6428, 3.2, 1.07, -0.1)
+
+[node name="Ends" type="StaticBody3D" parent="."]
+
+[node name="Barrel1" parent="Ends" instance=ExtResource("7_wine_barrel_")]
+transform = Transform3D(0.9659, 0, 0.2588, 0, 1, 0, -0.2588, 0, 0.9659, 4.3, 0, -2.3)
+
+[node name="Barrel2" parent="Ends" instance=ExtResource("7_wine_barrel_")]
+transform = Transform3D(0.1736, 0, 0.9848, 0, 1, 0, -0.9848, 0, 0.1736, 4.3, 0, -1.45)
+
+[node name="Barrel3" parent="Ends" instance=ExtResource("7_wine_barrel_")]
+transform = Transform3D(-0.766, 0, 0.6428, 0, 1, 0, -0.6428, 0, -0.766, 4.3, 0, -0.6)
+
+[node name="Barrel4" parent="Ends" instance=ExtResource("7_wine_barrel_")]
+transform = Transform3D(0.766, 0, 0.6428, 0, 1, 0, -0.6428, 0, 0.766, -4.3, 0, -1.45)
+
+[node name="Barrel5" parent="Ends" instance=ExtResource("7_wine_barrel_")]
+transform = Transform3D(-0.9397, 0, -0.342, 0, 1, 0, 0.342, 0, -0.9397, -4.3, 0, -0.6)
+
+[node name="Plant" parent="Ends" instance=ExtResource("9_potted_plant")]
+transform = Transform3D(1.1258, 0, 0.65, 0, 1.3, 0, -0.65, 0, 1.1258, -4.3, 0, -2.3)
+
+[node name="BlockA" type="CollisionShape3D" parent="Ends"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.25, 0.7, -1.45)
+shape = SubResource("BoxShape3D_end")
+
+[node name="BlockB" type="CollisionShape3D" parent="Ends"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.25, 0.7, -1.45)
+shape = SubResource("BoxShape3D_end")
+
+[node name="Stools" type="Node3D" parent="."]
+
+[node name="Stool1" type="StaticBody3D" parent="Stools"]
+transform = Transform3D(0.9251, 0, -0.3797, 0, 1, 0, 0.3797, 0, 0.9251, -3.2, 0, 1.05)
+
+[node name="Model" parent="Stools/Stool1" instance=ExtResource("8_bar_chair_ro")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Stools/Stool1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.375, 0)
+shape = SubResource("CylinderShape3D_stool")
+
+[node name="Stool2" type="StaticBody3D" parent="Stools"]
+transform = Transform3D(0.9969, 0, 0.079, 0, 1, 0, -0.079, 0, 0.9969, -1.6, 0, 1.05)
+
+[node name="Model" parent="Stools/Stool2" instance=ExtResource("8_bar_chair_ro")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Stools/Stool2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.375, 0)
+shape = SubResource("CylinderShape3D_stool")
+
+[node name="Stool3" type="StaticBody3D" parent="Stools"]
+transform = Transform3D(0.8717, 0, -0.4901, 0, 1, 0, 0.4901, 0, 0.8717, 0, 0, 1.05)
+
+[node name="Model" parent="Stools/Stool3" instance=ExtResource("8_bar_chair_ro")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Stools/Stool3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.375, 0)
+shape = SubResource("CylinderShape3D_stool")
+
+[node name="Stool4" type="StaticBody3D" parent="Stools"]
+transform = Transform3D(0.9936, 0, -0.1127, 0, 1, 0, 0.1127, 0, 0.9936, 1.6, 0, 1.05)
+
+[node name="Model" parent="Stools/Stool4" instance=ExtResource("8_bar_chair_ro")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Stools/Stool4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.375, 0)
+shape = SubResource("CylinderShape3D_stool")
+
+[node name="Stool5" type="StaticBody3D" parent="Stools"]
+transform = Transform3D(0.9984, 0, 0.0568, 0, 1, 0, -0.0568, 0, 0.9984, 3.2, 0, 1.05)
+
+[node name="Model" parent="Stools/Stool5" instance=ExtResource("8_bar_chair_ro")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Stools/Stool5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.375, 0)
+shape = SubResource("CylinderShape3D_stool")
+
+[node name="Bartender" parent="." instance=ExtResource("10_bartender")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.85, 0, -1.45)
+
+[node name="Spot1" type="Area3D" parent="." node_paths=PackedStringArray("shopkeeper")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4, 1.07, -0.02)
+script = ExtResource("11_shop_item")
+shopkeeper = NodePath("../Bartender")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Spot1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0.45)
+shape = SubResource("SphereShape3D_spot")
+
+[node name="Spot2" type="Area3D" parent="." node_paths=PackedStringArray("shopkeeper")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 1.07, -0.02)
+script = ExtResource("11_shop_item")
+shopkeeper = NodePath("../Bartender")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Spot2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0.45)
+shape = SubResource("SphereShape3D_spot")
+
+[node name="Spot3" type="Area3D" parent="." node_paths=PackedStringArray("shopkeeper")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 1.07, -0.02)
+script = ExtResource("11_shop_item")
+shopkeeper = NodePath("../Bartender")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Spot3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0.45)
+shape = SubResource("SphereShape3D_spot")
+
+[node name="Spot4" type="Area3D" parent="." node_paths=PackedStringArray("shopkeeper")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4, 1.07, -0.02)
+script = ExtResource("11_shop_item")
+shopkeeper = NodePath("../Bartender")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Spot4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0.45)
+shape = SubResource("SphereShape3D_spot")
+
+[node name="Sign" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.82, -2.78)
+pixel_size = 0.006
+modulate = Color(3.2, 1.3, 2.6, 1)
+outline_modulate = Color(1.5, 0.08, 0.9, 1)
+text = "BAR"
+font_size = 170
+outline_size = 24
+
+[node name="SignSub" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.42, -2.36)
+pixel_size = 0.005
+modulate = Color(0.9, 2.6, 3, 1)
+outline_modulate = Color(0.05, 0.5, 0.8, 1)
+text = "GUNS  -  DRINKS  -  NO REFUNDS"
+font_size = 40
+outline_size = 8
+
+[node name="SignLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.75, -2)
+light_color = Color(1, 0.35, 0.8, 1)
+light_energy = 1.6
+omni_range = 5.0
+script = ExtResource("13_light_flicke")
+mode = 2
+amount = 0.25
+
+[node name="LampLeft" parent="." instance=ExtResource("12_pendant_lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 2.75, -0.05)
+
+[node name="LampRight" parent="." instance=ExtResource("12_pendant_lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 2.75, -0.05)
+
+[node name="Light" parent="LampLeft" index="1"]
+light_energy = 1.3
+
+[node name="Light" parent="LampRight" index="1"]
+light_energy = 1.3
+
+[node name="BackGlow" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, -1.9)
+light_color = Color(1, 0.62, 0.32, 1)
+light_energy = 1.2
+omni_range = 4.5
+
+[editable path="LampLeft"]
+
+[editable path="LampRight"]

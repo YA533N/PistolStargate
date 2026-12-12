@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="RelicData" format=3]
+
+[ext_resource type="Script" path="res://scripts/relics/relic_data.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://assets/models/props/polyhaven/horse_statue_01/horse_statue_01_1k.gltf" id="2_model"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"stallion_figurine"
+display_name = "Stallion Figurine"
+perk = "Dash recharges 40% faster"
+flavor_text = "Bolted from a carousel. Still won't stop running."
+price = 2
+color = Color(0.55, 0.95, 1.0, 1)
+model = ExtResource("2_model")
+model_scale = 3.4
+model_rotation_degrees = Vector3(0, 0, 0)
+dash_cooldown_scale = 0.6

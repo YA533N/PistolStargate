@@ -31,6 +31,8 @@ const CHIP_TEXT := Color(1, 0.94, 0.82)
 const RELIC_TEXT := Color(0.62, 0.95, 1)
 const PICKUP_COLOR := Color(0.35, 1, 0.45)
 const SPEND_COLOR := Color(1, 0.35, 0.3)
+## Slot machine winnings.
+const SLOTS_COLOR := Color(1, 0.82, 0.25)
 
 var _style_meter: StyleMeter
 var _counts: Array[Label] = []
@@ -131,7 +133,7 @@ func _on_currency_added(weapon: int, relic: int, source: StringName) -> void:
 	if weapon != 0:
 		_pop(weapon, 0, color)
 	if relic != 0:
-		_pop(relic, 1, color if source == &"style" else RELIC_TEXT)
+		_pop(relic, 1, color if source == &"style" or source == &"spend" else RELIC_TEXT)
 
 
 func _source_color(source: StringName) -> Color:
@@ -142,6 +144,8 @@ func _source_color(source: StringName) -> Color:
 			return PICKUP_COLOR
 		&"spend":
 			return SPEND_COLOR
+		&"slots":
+			return SLOTS_COLOR
 	return CHIP_TEXT
 
 

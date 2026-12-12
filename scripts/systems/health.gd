@@ -26,6 +26,8 @@ const POISON_TICK := 0.5
 @export var show_damage_numbers := false
 ## Height of the damage numbers above the owner's origin.
 @export var number_height := 1.8
+## Damage never takes health below this. 1 makes the owner unkillable (the hub's practice dummies).
+@export var min_health := 0
 
 var current := 0
 ## Set by the owner, e.g. during a dash's invincibility frames.
@@ -62,7 +64,7 @@ func take_damage(amount: int, kind := Kind.NORMAL) -> void:
 		return
 	last_hit_kind = kind
 	last_overkill = maxi(amount - current, 0)
-	current = maxi(current - amount, 0)
+	current = maxi(current - amount, min_health)
 	changed.emit(current, max_health)
 	damaged.emit(amount, kind)
 	if show_damage_numbers:

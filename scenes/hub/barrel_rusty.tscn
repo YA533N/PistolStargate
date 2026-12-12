@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/levels/breakable.gd" id="1_breakable"]
+[ext_resource type="PackedScene" path="res://assets/models/props/polyhaven/barrel_02/Barrel_02_1k.gltf" id="2_Barrel_02_1k"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_body"]
+height = 0.88
+radius = 0.245
+
+[node name="BarrelRusty" type="StaticBody3D"]
+editor_description = "Breakable rusty barrel (Poly Haven Barrel 02)."
+script = ExtResource("1_breakable")
+max_health = 20
+chip_drop = Vector2i(0, 4)
+relic_chance = 0.04
+debris_color = Color(0.45, 0.32, 0.22, 1)
+size = Vector3(0.49, 0.88, 0.49)
+
+[node name="Model" parent="." instance=ExtResource("2_Barrel_02_1k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.44, 0)
+shape = SubResource("CylinderShape3D_body")

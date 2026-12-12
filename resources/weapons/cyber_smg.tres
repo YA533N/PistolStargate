@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://drxa31dsrmm8x" path="res://scripts/weapons/weapon_data.gd" id="1_script"]
 [ext_resource type="PackedScene" uid="uid://b8dn1qvtbuxih" path="res://assets/models/weapons/cyber_smg.glb" id="2_model"]
+[ext_resource type="AudioStream" uid="uid://dubc68v7v4wcv" path="res://assets/audio/sfx/guns/cyber_smg.ogg" id="9_sound"]
 
 [resource]
 script = ExtResource("1_script")
@@ -22,3 +23,5 @@ projectile_speed = 36.0
 projectile_size = 0.09
 projectile_color = Color(0.7, 1, 0.2, 1)
 max_ammo = 240
+fire_sound = ExtResource("9_sound")
+fire_volume_db = -8.0

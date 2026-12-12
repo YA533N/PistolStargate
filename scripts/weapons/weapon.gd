@@ -11,10 +11,16 @@ const MIN_AIM_DISTANCE := 1.5
 ## light source): its brightness, and how fast it fades (energy per second).
 const MUZZLE_LIGHT_ENERGY := 2.0
 const MUZZLE_LIGHT_FADE := 30.0
+## Shot sounds overlap on fast guns, so each gun cycles through a few players.
+const SOUND_VOICES := 4
+## Each shot's pitch is nudged up or down by up to this much, so a held trigger doesn't sound like a loop.
+const SOUND_PITCH_JITTER := 0.05
 
 var data: WeaponData
 ## Set every physics frame by whoever holds the gun. Drives spin-up weapons.
 var trigger_held := false
+## Multiplies the fire rate. The player's Arsenal sets it from relics (the Gambler's Pocket Watch).
+var fire_rate_scale := 1.0
 var collision_mask := Combat.PLAYER_SHOT_MASK
 
 var _model: Node3D
@@ -23,7 +29,8 @@ var _cooldown := 0.0
 var _spin := 0.0
 var _kick := 0.0
 var _muzzle_light: OmniLight3D
-
+var _voices: Array[AudioStreamPlayer] = []
+var _next_voice := 0
 
 
 func setup(weapon: WeaponData) -> void:
@@ -37,6 +44,13 @@ func setup(weapon: WeaponData) -> void:
 	_muzzle_light.visible = false
 	_muzzle_light.position = _muzzle_local
 	add_child(_muzzle_light)
+	if weapon.fire_sound:
+		for i in SOUND_VOICES:
+			var voice := AudioStreamPlayer.new()
+			voice.stream = weapon.fire_sound
+			voice.volume_db = weapon.fire_volume_db
+			add_child(voice)
+			_voices.append(voice)
 
 
 func muzzle_position() -> Vector3:
@@ -45,8 +59,8 @@ func muzzle_position() -> Vector3:
 
 func current_fire_rate() -> float:
 	if data.max_fire_rate <= data.fire_rate:
-		return data.fire_rate
-	return lerpf(data.fire_rate, data.max_fire_rate, _spin)
+		return data.fire_rate * fire_rate_scale
+	return lerpf(data.fire_rate, data.max_fire_rate, _spin) * fire_rate_scale
 
 
 ## 0 to 1, how far a spin-up weapon has wound up.
@@ -101,8 +115,18 @@ func fire(target: Vector3, on_miss := Callable()) -> bool:
 	_muzzle_light.light_color = data.projectile_color.clamp()
 	_muzzle_light.light_energy = MUZZLE_LIGHT_ENERGY
 	_muzzle_light.visible = true
+	_play_shot_sound()
 	fired.emit()
 	return true
+
+
+func _play_shot_sound() -> void:
+	if _voices.is_empty():
+		return
+	var voice := _voices[_next_voice]
+	_next_voice = (_next_voice + 1) % _voices.size()
+	voice.pitch_scale = 1.0 + randf_range(-SOUND_PITCH_JITTER, SOUND_PITCH_JITTER)
+	voice.play()
 
 
 func _spread_angle(pellet: int) -> float:

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://drxa31dsrmm8x" path="res://scripts/weapons/weapon_data.gd" id="1_script"]
 [ext_resource type="PackedScene" uid="uid://diqw4irqq8617" path="res://assets/models/weapons/sniper.glb" id="2_model"]
+[ext_resource type="AudioStream" uid="uid://c7j1k6uh7lqff" path="res://assets/audio/sfx/guns/sniper.ogg" id="9_sound"]
 
 [resource]
 script = ExtResource("1_script")
@@ -22,3 +23,5 @@ projectile_color = Color(1, 0.7, 0.3, 1)
 projectile_range = 70.0
 max_ammo = 24
 pierce = 3
+fire_sound = ExtResource("9_sound")
+fire_volume_db = -1.0

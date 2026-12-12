@@ -1,8 +1,8 @@
 class_name WeaponCard
 extends PanelContainer
-## Borderlands-style item card for the weapon on the floor the player is about to pick up: the gun's
-## silhouette, name, rarity and rank, damage, stats compared with the equipped gun (green/red arrows),
-## what it does and its flavour text. The HUD places it next to the focused WeaponPickup.
+## Borderlands-style item card for a weapon the player could take: the gun's silhouette, name, rarity and rank,
+## damage, stats compared with the equipped gun (green/red arrows), what it does and its flavour text.
+## The HUD places one next to a focused shop item; WeaponInspect shows one for a gun on the floor.
 
 const WIDTH := 470.0
 const PREVIEW_SIZE := Vector2i(434, 150)
@@ -106,7 +106,7 @@ func show_weapon(slot: WeaponSlot, equipped: WeaponSlot, replaces: WeaponSlot) -
 	var rate := maxf(weapon.fire_rate, weapon.max_fire_rate)
 	_add_stat("Fire rate", "%.1f/s" % rate, rate, maxf(compare.fire_rate, compare.max_fire_rate) if compare else -1.0)
 	_add_stat("Accuracy", "%d%%" % weapon.accuracy_percent(), weapon.accuracy_percent(), float(compare.accuracy_percent()) if compare else -1.0)
-	_add_stat("Ammo", "%d/%d" % [slot.ammo, weapon.max_ammo], slot.ammo, -1.0)
+	_add_stat("Ammo", "%d/%d" % [slot.ammo, slot.max_ammo()], slot.ammo, -1.0)
 
 	_tags.text = "  •  ".join(UiKit.weapon_tags(weapon))
 	_tags.add_theme_color_override("font_color", color)
@@ -118,6 +118,11 @@ func show_weapon(slot: WeaponSlot, equipped: WeaponSlot, replaces: WeaponSlot) -
 	visible = true
 	size = Vector2.ZERO
 	reset_size.call_deferred()
+
+
+## Replaces the "[E] Pick up" line at the bottom (the inspect screen says what equipping would replace instead).
+func set_footer(text: String) -> void:
+	_footer.text = text
 
 
 func _add_stat(caption: String, value: String, mine: float, theirs: float) -> void:

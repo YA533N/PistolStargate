@@ -19,6 +19,8 @@ const DISSOLVE_TIME := 0.9
 @export_group("Loot")
 ## Cash dropped on a normal kill, from x to y.
 @export var money_drop := Vector2i(3, 8)
+## Relics (relic currency) dropped on death, each as its own gem. Bosses drop a few; normal enemies none.
+@export var relic_drop := 0
 @export_range(0.0, 1.0) var ammo_drop_chance := 0.35
 @export_range(0.0, 1.0) var health_drop_chance := 0.15
 @export_range(0.0, 1.0) var weapon_drop_chance := 0.1

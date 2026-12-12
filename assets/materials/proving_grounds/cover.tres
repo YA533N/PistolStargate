@@ -1,0 +1,25 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/concrete_042c/Concrete042C_1K-JPG_Color.jpg" id="1_color"]
+[ext_resource type="Texture2D" path="res://assets/textures/concrete_042c/Concrete042C_1K-JPG_NormalGL.jpg" id="2_normal"]
+[ext_resource type="Texture2D" path="res://assets/textures/concrete_042c/Concrete042C_1K-JPG_Roughness.jpg" id="3_roughness"]
+[ext_resource type="Texture2D" path="res://assets/textures/concrete_042c/Concrete042C_1K-JPG_AmbientOcclusion.jpg" id="4_ao"]
+[ext_resource type="Texture2D" path="res://assets/textures/concrete_042c/Concrete042C_1K-JPG_Metalness.jpg" id="5_metal"]
+
+[resource]
+resource_name = "Proving Grounds cover: shot-up concrete with rebar"
+albedo_texture = ExtResource("1_color")
+metallic = 1.0
+metallic_texture = ExtResource("5_metal")
+metallic_texture_channel = 4
+roughness_texture = ExtResource("3_roughness")
+roughness_texture_channel = 4
+normal_enabled = true
+normal_texture = ExtResource("2_normal")
+ao_enabled = true
+ao_texture = ExtResource("4_ao")
+ao_texture_channel = 4
+uv1_scale = Vector3(0.45, 0.45, 0.45)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 5

@@ -36,7 +36,8 @@ Team: Yaseen Gadalla, Mohamed Ashraf, Moataz Hegazi
 | Swap weapon | Q / mouse wheel |
 | Select weapon slot | 1 / 2 / 3 |
 | Talk to NPCs / next dialogue line | E |
-| Pick up weapon | E |
+| Inspect a weapon on the floor (then E equip, Q / Esc leave it) | E |
+| Buy at the bar or relic stand / spin a slot machine | E |
 | Answer a dialogue question | Click, or 1 / 2 |
 | Pause | Esc |
 | Debug cheats (debug builds only) | F1 hurt, F2 heal, F3 add chips and relics, **F4 weapon test menu**, F5 random weapon, F6 training dummy, F7 give/charge Infinite Pistol, F8 refill ammo |
@@ -47,15 +48,29 @@ Team: Yaseen Gadalla, Mohamed Ashraf, Moataz Hegazi
   To add one: import the model, make a `.tres` (copy an existing one), and add it to `WeaponLibrary.ALL`.
 - Rarity tiers (Borderlands colours): Common (white), Uncommon (green), Rare (blue), Epic (purple),
   Legendary (orange), plus the special Infinite tier. Weapons on the floor glow with a beam in their rarity
-  colour, and walking up to one shows an item card (silhouette, rank, damage, stats vs your gun, effect).
+  colour; walking up to one shows its name and "[E] Inspect" above it, and E pauses the game on its item card
+  (silhouette, rank, damage, stats vs your gun, effect, what it replaces) to equip it or leave it.
+- Every gun has its own shot sound (real firearm recordings and sci-fi layers, `tools/audio/make_gun_sfx.py`).
 - The player holds 2 weapons plus the **Infinite Pistol**. It one-shots any normal enemy, which then drops
   2-3 weapons, ammo and cash. It recharges after 7 kills with other guns, and a missed shot returns to the chamber.
 - **F4 opens the weapon test menu** (debug builds): equip any weapon or spawn it on the floor, spawn a
   training dummy, the chicken or the boss, refill ammo, charge the pistol, drop a jackpot, Infinite Health (take no damage).
 
+## The hub
+
+The casino of the Stargate prison, where every run starts (the player wakes up here) and where you come back
+after each level:
+
+- **The bar** (Dee): four guns for chips, restocked after every level. **The relic stand** next to it (Madame
+  Fortuna): relics for relic gems, each with a perk (faster dash recharge, faster fire, more ammo, more chips from style).
+- **Slot machines**: 5 chips a spin. Brick the bouncer at the door explains the place.
+- **The yard** outside: the fenced training yard with the movement course and a **shooting range** of
+  unkillable dummies to try a new gun on, the red carpet to the arena portal, containers, a junkyard and
+  breakable crates (shoot them or dash into them for chips).
+
 ## Story flow so far
 
-Title screen (press any button) → Play → hub (no weapon) → talk to Pickle-yo (the alien) → he teleports you to the **Proving Grounds**
+Title screen (press any button) → Play → wake up in the hub (no weapon) → talk to Pickle-yo (the alien) → he teleports you to the **Proving Grounds**
 (`scenes/levels/proving_grounds.tscn`) → he gives you the Infinite Pistol → shoot the chicken → grab its
 weapons → fight THE FIRST DESCENDANT among spike traps and low walls → portal back to the hub.
 Dying in the boss fight restarts at the boss.

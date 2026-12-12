@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="RelicData" format=3]
+
+[ext_resource type="Script" path="res://scripts/relics/relic_data.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://assets/models/props/polyhaven/vintage_pocket_watch/vintage_pocket_watch_1k.gltf" id="2_model"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"gamblers_pocket_watch"
+display_name = "Gambler's Pocket Watch"
+perk = "Guns fire 25% faster"
+flavor_text = "Runs fast. So do you."
+price = 3
+color = Color(1.0, 0.8, 0.3, 1)
+model = ExtResource("2_model")
+model_scale = 9.0
+model_rotation_degrees = Vector3(0, 0, 0)
+fire_rate_scale = 1.25

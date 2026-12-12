@@ -48,6 +48,12 @@ extends Resource
 @export var max_ammo := 60
 @export var ammo_per_shot := 1
 
+@export_group("Sound")
+## Played once per trigger pull (assets/audio/sfx/guns/, built by tools/audio/make_gun_sfx.py).
+@export var fire_sound: AudioStream
+## Loudness of fire_sound. Fast guns sit lower so a held trigger doesn't drown everything out.
+@export var fire_volume_db := 0.0
+
 @export_group("Special effects")
 ## Enemies a projectile passes through before stopping. -1 = all of them.
 @export var pierce := 0

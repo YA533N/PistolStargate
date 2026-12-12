@@ -57,6 +57,8 @@ static func normal_drop(enemy: Enemy) -> void:
 		spawn_item(enemy, LootPickup.Kind.HEALTH, 15, origin + Vector3.UP, landing_spot(enemy, origin, 0.5, 1.5))
 	if randf() < enemy.weapon_drop_chance:
 		spawn_weapon(enemy, WeaponSlot.new(WeaponLibrary.random_drop()), origin + Vector3.UP, landing_spot(enemy, origin, 1.5, 2.5))
+	for i in enemy.relic_drop:
+		spawn_item(enemy, LootPickup.Kind.RELIC, 1, origin + Vector3.UP, landing_spot(enemy, origin, 1.0, 2.5))
 
 
 ## A point on the floor near origin, min to max metres away (at angle, or a random one),

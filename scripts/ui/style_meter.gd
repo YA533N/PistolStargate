@@ -325,7 +325,7 @@ func _bonus(key: String, text: String, points: float, color: Color) -> void:
 	var payout_rank := maxi(_rank, 0)
 	add_style(points * _multiplier)
 	if key != "cheat":
-		_pay(points * _multiplier * CHIPS_PER_POINT * RANK_PAYOUT[payout_rank])
+		_pay(points * _multiplier * CHIPS_PER_POINT * RANK_PAYOUT[payout_rank] * GameState.relic_scale(&"style_chips_scale"))
 	_add_line(key, text, color)
 	_bar_flash = 1.0
 	_pulse = maxf(_pulse, 0.6)

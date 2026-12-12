@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://bbking58snec0" path="res://scripts/levels/proving_grounds.gd" id="1_level"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
 [ext_resource type="PackedScene" path="res://scenes/systems/camera_rig.tscn" id="3_camera"]
-[ext_resource type="Texture2D" uid="uid://dbpq3swxwo2q0" path="res://assets/textures/christmas_tree_ornament_014/ChristmasTreeOrnament014_2K-JPG_Roughness.jpg" id="4_264vp"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="4_hud"]
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="5_pause"]
 [ext_resource type="PackedScene" path="res://scenes/ui/dialogue_box.tscn" id="6_dialogue"]
@@ -22,6 +21,30 @@
 [ext_resource type="Material" path="res://assets/materials/arena_floor.tres" id="21_arena_floor"]
 [ext_resource type="PackedScene" path="res://scenes/levels/props/lights/portal_veil.tscn" id="22_portal_veil"]
 [ext_resource type="Script" path="res://scripts/levels/glow_trim.gd" id="23_glow_trim"]
+[ext_resource type="Material" path="res://assets/materials/proving_grounds/floor.tres" id="40_pg_floor"]
+[ext_resource type="Material" path="res://assets/materials/proving_grounds/wall.tres" id="41_pg_wall"]
+[ext_resource type="Material" path="res://assets/materials/proving_grounds/cover.tres" id="42_pg_cover"]
+[ext_resource type="Texture2D" path="res://assets/textures/proving_grounds/arena_markings.png" id="43_markings"]
+[ext_resource type="Texture2D" path="res://assets/textures/proving_grounds/hazard_frame.png" id="44_hazard"]
+[ext_resource type="Material" path="res://assets/materials/hub/container_blue.tres" id="45_container_blue"]
+[ext_resource type="Material" path="res://assets/materials/hub/container_red.tres" id="46_container_red"]
+[ext_resource type="Material" path="res://assets/materials/hub/container_yellow.tres" id="47_container_yellow"]
+[ext_resource type="Material" path="res://assets/materials/hub/container_green.tres" id="48_container_green"]
+[ext_resource type="PackedScene" path="res://scenes/hub/fire_barrel.tscn" id="49_fire_barrel"]
+[ext_resource type="PackedScene" path="res://assets/models/props/polyhaven/flood_lights/flood_light.glb" id="50_flood"]
+[ext_resource type="PackedScene" path="res://assets/models/props/polyhaven/chainlink_fence/chainlink_fence_section.glb" id="51_fence"]
+[ext_resource type="PackedScene" path="res://assets/models/props/polyhaven/chainlink_fence/chainlink_fence_post.glb" id="52_fence_post"]
+[ext_resource type="PackedScene" path="res://scenes/hub/crate.tscn" id="53_crate"]
+[ext_resource type="PackedScene" path="res://scenes/hub/crate_long.tscn" id="54_crate_long"]
+[ext_resource type="PackedScene" path="res://scenes/hub/barrel.tscn" id="55_barrel"]
+[ext_resource type="PackedScene" path="res://scenes/hub/barrel_rusty.tscn" id="56_barrel_rusty"]
+[ext_resource type="PackedScene" path="res://assets/models/props/polyhaven/old_tyre/old_tyre_1k.gltf" id="57_tyre"]
+[ext_resource type="PackedScene" path="res://assets/models/props/polyhaven/trashbag/trashbag_1k.gltf" id="58_trashbag"]
+[ext_resource type="PackedScene" path="res://assets/models/props/polyhaven/concrete_road_barrier/concrete_road_barrier_1k.gltf" id="59_barrier"]
+[ext_resource type="PackedScene" path="res://assets/models/props/polyhaven/portable_generator/portable_generator_1k.gltf" id="60_generator"]
+[ext_resource type="Script" path="res://scripts/levels/prop_collider.gd" id="99_prop_collider"]
+[ext_resource type="PackedScene" path="res://assets/models/props/polyhaven/cardboard_box_01/cardboard_box_01_1k.gltf" id="61_cardboard"]
+[ext_resource type="PackedScene" path="res://assets/models/props/polyhaven/metal_trash_can/metal_trash_can_1k.gltf" id="62_trash_can"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_arena"]
 sky_top_color = Color(0.03, 0.015, 0.025, 1)
@@ -39,11 +62,22 @@ background_canvas_max_layer = -1
 sky = SubResource("Sky_arena")
 ambient_light_source = 2
 ambient_light_color = Color(0.55, 0.42, 0.6, 1)
-ambient_light_energy = 0.14
+ambient_light_energy = 0.24
 reflected_light_source = 2
 tonemap_mode = 2
+ssao_enabled = true
+ssao_intensity = 2.5
 glow_enabled = true
+glow_intensity = 1.0
 glow_blend_mode = 1
+fog_enabled = true
+fog_light_color = Color(0.4, 0.16, 0.2, 1)
+fog_density = 0.004
+fog_height = 1.2
+fog_height_density = 0.12
+adjustment_enabled = true
+adjustment_contrast = 1.1
+adjustment_saturation = 1.15
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_floor"]
 size = Vector3(60, 1, 60)
@@ -51,18 +85,6 @@ size = Vector3(60, 1, 60)
 [sub_resource type="BoxMesh" id="BoxMesh_floor"]
 material = ExtResource("12_floor")
 size = Vector3(60, 1, 60)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7fcaa"]
-albedo_texture = ExtResource("4_264vp")
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mmum6"]
-albedo_texture = ExtResource("4_264vp")
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x1bf0"]
-albedo_texture = ExtResource("4_264vp")
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gp70r"]
-albedo_texture = ExtResource("4_264vp")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_portal"]
 size = Vector3(3, 3.5, 1)
@@ -83,33 +105,33 @@ shape = SubResource("BoxShape3D_floor")
 
 [node name="Mesh" type="MeshInstance3D" parent="Geometry/Floor" unique_id=810876645]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
-material_override = ExtResource("21_arena_floor")
+material_override = ExtResource("40_pg_floor")
 mesh = SubResource("BoxMesh_floor")
 
 [node name="WallNorth" type="CSGBox3D" parent="Geometry" unique_id=115661399]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -30.5)
-material_override = SubResource("StandardMaterial3D_7fcaa")
+material_override = ExtResource("41_pg_wall")
 use_collision = true
 size = Vector3(62, 4, 1)
 material = ExtResource("13_wall")
 
 [node name="WallSouth" type="CSGBox3D" parent="Geometry" unique_id=2144333750]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 30.5)
-material_override = SubResource("StandardMaterial3D_mmum6")
+material_override = ExtResource("41_pg_wall")
 use_collision = true
 size = Vector3(62, 4, 1)
 material = ExtResource("13_wall")
 
 [node name="WallEast" type="CSGBox3D" parent="Geometry" unique_id=1164414737]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.5, 2, 0)
-material_override = SubResource("StandardMaterial3D_x1bf0")
+material_override = ExtResource("41_pg_wall")
 use_collision = true
 size = Vector3(1, 4, 60)
 material = ExtResource("13_wall")
 
 [node name="WallWest" type="CSGBox3D" parent="Geometry" unique_id=234225613]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.5, 2, 0)
-material_override = SubResource("StandardMaterial3D_gp70r")
+material_override = ExtResource("41_pg_wall")
 use_collision = true
 size = Vector3(1, 4, 60)
 material = ExtResource("13_wall")
@@ -120,43 +142,43 @@ material = ExtResource("13_wall")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0.96602786, 4)
 use_collision = true
 size = Vector3(8, 1.9320557, 0.8)
-material = ExtResource("14_low")
+material = ExtResource("42_pg_cover")
 
 [node name="LowWall2" type="CSGBox3D" parent="LowWalls" unique_id=1775944366]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.86839604, 4)
 use_collision = true
 size = Vector3(8, 1.736792, 0.8)
-material = ExtResource("14_low")
+material = ExtResource("42_pg_cover")
 
 [node name="LowWall3" type="CSGBox3D" parent="LowWalls" unique_id=1998349290]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0957276, -18)
 use_collision = true
 size = Vector3(12, 2.1914551, 0.8)
-material = ExtResource("14_low")
+material = ExtResource("42_pg_cover")
 
 [node name="LowWall4" type="CSGBox3D" parent="LowWalls" unique_id=124504770]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0.99883425, -9)
 use_collision = true
 size = Vector3(0.8, 1.9976685, 10)
-material = ExtResource("14_low")
+material = ExtResource("42_pg_cover")
 
 [node name="LowWall5" type="CSGBox3D" parent="LowWalls" unique_id=2096747312]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0.789972, -5)
 use_collision = true
 size = Vector3(0.8, 1.5799439, 8)
-material = ExtResource("14_low")
+material = ExtResource("42_pg_cover")
 
 [node name="LowWall6" type="CSGBox3D" parent="LowWalls" unique_id=643158191]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 0.9375855, 14)
 use_collision = true
 size = Vector3(8, 1.875171, 0.8)
-material = ExtResource("14_low")
+material = ExtResource("42_pg_cover")
 
 [node name="LowWall7" type="CSGBox3D" parent="LowWalls" unique_id=604345992]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 0.83940434, 14)
 use_collision = true
 size = Vector3(8, 1.6788086, 0.8)
-material = ExtResource("14_low")
+material = ExtResource("42_pg_cover")
 
 [node name="GlowTrim" type="Node3D" parent="LowWalls/LowWall1"]
 script = ExtResource("23_glow_trim")
@@ -430,3 +452,564 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.1652565, 1.692277, -9.6154
 
 [node name="GrapplePoint5" parent="GrapplePoints" unique_id=474562734 instance=ExtResource("7_264vp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.7361336, 7.3656025, -10.536875)
+
+[node name="FloorPaint" type="Node3D" parent="."]
+editor_description = "Worn paint projected on the floor (procedural textures, tools/textures/pg_decals.py): the fighting ring round the boss area and yellow-black hazard frames round every spike trap, so the traps read from a distance."
+
+[node name="ArenaRing" type="Decal" parent="FloorPaint"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -7)
+size = Vector3(30, 2, 30)
+texture_albedo = ExtResource("43_markings")
+albedo_mix = 0.9
+upper_fade = 0.05
+lower_fade = 0.05
+
+[node name="HazardWest" type="Decal" parent="FloorPaint"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19, 0, 0)
+size = Vector3(7.8, 2, 7.8)
+texture_albedo = ExtResource("44_hazard")
+upper_fade = 0.05
+lower_fade = 0.05
+
+[node name="HazardEast" type="Decal" parent="FloorPaint"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19, 0, -12)
+size = Vector3(7.8, 2, 7.8)
+texture_albedo = ExtResource("44_hazard")
+upper_fade = 0.05
+lower_fade = 0.05
+
+[node name="HazardPathWest" type="Decal" parent="FloorPaint"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, 9)
+size = Vector3(5.8, 2, 3.8)
+texture_albedo = ExtResource("44_hazard")
+upper_fade = 0.05
+lower_fade = 0.05
+
+[node name="HazardPathEast" type="Decal" parent="FloorPaint"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 9)
+size = Vector3(5.8, 2, 3.8)
+texture_albedo = ExtResource("44_hazard")
+upper_fade = 0.05
+lower_fade = 0.05
+
+[node name="HazardCenter1" type="Decal" parent="FloorPaint"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -2)
+size = Vector3(3.8, 2, 3.8)
+texture_albedo = ExtResource("44_hazard")
+upper_fade = 0.05
+lower_fade = 0.05
+
+[node name="HazardCenter2" type="Decal" parent="FloorPaint"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -2)
+size = Vector3(3.8, 2, 3.8)
+texture_albedo = ExtResource("44_hazard")
+upper_fade = 0.05
+lower_fade = 0.05
+
+[node name="HazardCenter3" type="Decal" parent="FloorPaint"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -12)
+size = Vector3(3.8, 2, 3.8)
+texture_albedo = ExtResource("44_hazard")
+upper_fade = 0.05
+lower_fade = 0.05
+
+[node name="HazardCenter4" type="Decal" parent="FloorPaint"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -12)
+size = Vector3(3.8, 2, 3.8)
+texture_albedo = ExtResource("44_hazard")
+upper_fade = 0.05
+lower_fade = 0.05
+
+[node name="Containers" type="Node3D" parent="."]
+editor_description = "Rusty shipping containers (CSG, ambientCG corrugated steel) stacked against the north and west walls, where the camera sees them; the south and east sides stay low so they never hide the fight."
+
+[node name="Container1" type="CSGBox3D" parent="Containers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 1.3, -28.6)
+use_collision = true
+size = Vector3(6.06, 2.59, 2.44)
+material = ExtResource("46_container_red")
+
+[node name="Container2" type="CSGBox3D" parent="Containers"]
+transform = Transform3D(0.9986, 0, 0.0523, 0, 1, 0, -0.0523, 0, 0.9986, -16.4, 3.89, -28.7)
+use_collision = true
+size = Vector3(6.06, 2.59, 2.44)
+material = ExtResource("48_container_green")
+
+[node name="Container3" type="CSGBox3D" parent="Containers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 1.3, -28.6)
+use_collision = true
+size = Vector3(6.06, 2.59, 2.44)
+material = ExtResource("45_container_blue")
+
+[node name="Container4" type="CSGBox3D" parent="Containers"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -28.6, 1.3, 10)
+use_collision = true
+size = Vector3(6.06, 2.59, 2.44)
+material = ExtResource("47_container_yellow")
+
+[node name="Container5" type="CSGBox3D" parent="Containers"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -28.6, 1.3, -14)
+use_collision = true
+size = Vector3(6.06, 2.59, 2.44)
+material = ExtResource("48_container_green")
+
+[node name="Container6" type="CSGBox3D" parent="Containers"]
+transform = Transform3D(0.0698, 0, 0.9976, 0, 1, 0, -0.9976, 0, 0.0698, -28.7, 3.89, -14.6)
+use_collision = true
+size = Vector3(6.06, 2.59, 2.44)
+material = ExtResource("45_container_blue")
+
+[node name="Cage" type="Node3D" parent="."]
+editor_description = "Chain-link fence (Poly Haven) on top of the north and west walls."
+
+[node name="FenceN1" parent="Cage" instance=ExtResource("51_fence")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 4, -30.5)
+script = ExtResource("99_prop_collider")
+
+[node name="FenceN2" parent="Cage" instance=ExtResource("51_fence")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 4, -30.5)
+script = ExtResource("99_prop_collider")
+
+[node name="FenceN3" parent="Cage" instance=ExtResource("51_fence")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 4, -30.5)
+script = ExtResource("99_prop_collider")
+
+[node name="FenceN4" parent="Cage" instance=ExtResource("51_fence")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 4, -30.5)
+script = ExtResource("99_prop_collider")
+
+[node name="FenceN5" parent="Cage" instance=ExtResource("51_fence")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 4, -30.5)
+script = ExtResource("99_prop_collider")
+
+[node name="FenceN6" parent="Cage" instance=ExtResource("51_fence")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 4, -30.5)
+script = ExtResource("99_prop_collider")
+
+[node name="FenceN7" parent="Cage" instance=ExtResource("51_fence")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 4, -30.5)
+script = ExtResource("99_prop_collider")
+
+[node name="FenceN8" parent="Cage" instance=ExtResource("51_fence")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 4, -30.5)
+script = ExtResource("99_prop_collider")
+
+[node name="FenceN9" parent="Cage" instance=ExtResource("51_fence")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 4, -30.5)
+script = ExtResource("99_prop_collider")
+
+[node name="FenceN10" parent="Cage" instance=ExtResource("51_fence")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 4, -30.5)
+script = ExtResource("99_prop_collider")
+
+[node name="FenceN11" parent="Cage" instance=ExtResource("51_fence")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 4, -30.5)
+script = ExtResource("99_prop_collider")
+
+[node name="FenceN12" parent="Cage" instance=ExtResource("51_fence")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 4, -30.5)
+script = ExtResource("99_prop_collider")
+
+[node name="FenceN13" parent="Cage" instance=ExtResource("51_fence")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 4, -30.5)
+script = ExtResource("99_prop_collider")
+
+[node name="FenceN14" parent="Cage" instance=ExtResource("51_fence")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 4, -30.5)
+script = ExtResource("99_prop_collider")
+
+[node name="FenceN15" parent="Cage" instance=ExtResource("51_fence")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 4, -30.5)
+script = ExtResource("99_prop_collider")
+
+[node name="FenceN16" parent="Cage" instance=ExtResource("51_fence")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -30.5)
+script = ExtResource("99_prop_collider")
+
+[node name="FenceN17" parent="Cage" instance=ExtResource("51_fence")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 4, -30.5)
+script = ExtResource("99_prop_collider")
+
+[node name="FenceN18" parent="Cage" instance=ExtResource("51_fence")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 4, -30.5)
+script = ExtResource("99_prop_collider")
+
+[node name="FenceN19" parent="Cage" instance=ExtResource("51_fence")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 4, -30.5)
+script = ExtResource("99_prop_collider")
+
+[node name="FenceN20" parent="Cage" instance=ExtResource("51_fence")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 4, -30.5)
+script = ExtResource("99_prop_collider")
+
+[node name="FenceN21" parent="Cage" instance=ExtResource("51_fence")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 4, -30.5)
+script = ExtResource("99_prop_collider")
+
+[node name="FenceN22" parent="Cage" instance=ExtResource("51_fence")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 4, -30.5)
+script = ExtResource("99_prop_collider")
+
+[node name="FenceN23" parent="Cage" instance=ExtResource("51_fence")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 4, -30.5)
+script = ExtResource("99_prop_collider")
+
+[node name="FenceN24" parent="Cage" instance=ExtResource("51_fence")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 4, -30.5)
+script = ExtResource("99_prop_collider")
+
+[node name="FenceN25" parent="Cage" instance=ExtResource("51_fence")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 4, -30.5)
+script = ExtResource("99_prop_collider")
+
+[node name="FenceN26" parent="Cage" instance=ExtResource("51_fence")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 4, -30.5)
+script = ExtResource("99_prop_collider")
+
+[node name="FenceN27" parent="Cage" instance=ExtResource("51_fence")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 4, -30.5)
+script = ExtResource("99_prop_collider")
+
+[node name="FenceN28" parent="Cage" instance=ExtResource("51_fence")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 4, -30.5)
+script = ExtResource("99_prop_collider")
+
+[node name="FenceN29" parent="Cage" instance=ExtResource("51_fence")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26, 4, -30.5)
+script = ExtResource("99_prop_collider")
+
+[node name="FenceN30" parent="Cage" instance=ExtResource("51_fence")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 4, -30.5)
+script = ExtResource("99_prop_collider")
+
+[node name="PostNE" parent="Cage" instance=ExtResource("52_fence_post")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 4, -30.5)
+script = ExtResource("99_prop_collider")
+
+[node name="FenceW1" parent="Cage" instance=ExtResource("51_fence")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -30.5, 4, 30)
+script = ExtResource("99_prop_collider")
+
+[node name="FenceW2" parent="Cage" instance=ExtResource("51_fence")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -30.5, 4, 28)
+script = ExtResource("99_prop_collider")
+
+[node name="FenceW3" parent="Cage" instance=ExtResource("51_fence")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -30.5, 4, 26)
+script = ExtResource("99_prop_collider")
+
+[node name="FenceW4" parent="Cage" instance=ExtResource("51_fence")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -30.5, 4, 24)
+script = ExtResource("99_prop_collider")
+
+[node name="FenceW5" parent="Cage" instance=ExtResource("51_fence")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -30.5, 4, 22)
+script = ExtResource("99_prop_collider")
+
+[node name="FenceW6" parent="Cage" instance=ExtResource("51_fence")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -30.5, 4, 20)
+script = ExtResource("99_prop_collider")
+
+[node name="FenceW7" parent="Cage" instance=ExtResource("51_fence")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -30.5, 4, 18)
+script = ExtResource("99_prop_collider")
+
+[node name="FenceW8" parent="Cage" instance=ExtResource("51_fence")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -30.5, 4, 16)
+script = ExtResource("99_prop_collider")
+
+[node name="FenceW9" parent="Cage" instance=ExtResource("51_fence")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -30.5, 4, 14)
+script = ExtResource("99_prop_collider")
+
+[node name="FenceW10" parent="Cage" instance=ExtResource("51_fence")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -30.5, 4, 12)
+script = ExtResource("99_prop_collider")
+
+[node name="FenceW11" parent="Cage" instance=ExtResource("51_fence")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -30.5, 4, 10)
+script = ExtResource("99_prop_collider")
+
+[node name="FenceW12" parent="Cage" instance=ExtResource("51_fence")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -30.5, 4, 8)
+script = ExtResource("99_prop_collider")
+
+[node name="FenceW13" parent="Cage" instance=ExtResource("51_fence")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -30.5, 4, 6)
+script = ExtResource("99_prop_collider")
+
+[node name="FenceW14" parent="Cage" instance=ExtResource("51_fence")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -30.5, 4, 4)
+script = ExtResource("99_prop_collider")
+
+[node name="FenceW15" parent="Cage" instance=ExtResource("51_fence")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -30.5, 4, 2)
+script = ExtResource("99_prop_collider")
+
+[node name="FenceW16" parent="Cage" instance=ExtResource("51_fence")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -30.5, 4, 0)
+script = ExtResource("99_prop_collider")
+
+[node name="FenceW17" parent="Cage" instance=ExtResource("51_fence")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -30.5, 4, -2)
+script = ExtResource("99_prop_collider")
+
+[node name="FenceW18" parent="Cage" instance=ExtResource("51_fence")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -30.5, 4, -4)
+script = ExtResource("99_prop_collider")
+
+[node name="FenceW19" parent="Cage" instance=ExtResource("51_fence")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -30.5, 4, -6)
+script = ExtResource("99_prop_collider")
+
+[node name="FenceW20" parent="Cage" instance=ExtResource("51_fence")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -30.5, 4, -8)
+script = ExtResource("99_prop_collider")
+
+[node name="FenceW21" parent="Cage" instance=ExtResource("51_fence")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -30.5, 4, -10)
+script = ExtResource("99_prop_collider")
+
+[node name="FenceW22" parent="Cage" instance=ExtResource("51_fence")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -30.5, 4, -12)
+script = ExtResource("99_prop_collider")
+
+[node name="FenceW23" parent="Cage" instance=ExtResource("51_fence")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -30.5, 4, -14)
+script = ExtResource("99_prop_collider")
+
+[node name="FenceW24" parent="Cage" instance=ExtResource("51_fence")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -30.5, 4, -16)
+script = ExtResource("99_prop_collider")
+
+[node name="FenceW25" parent="Cage" instance=ExtResource("51_fence")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -30.5, 4, -18)
+script = ExtResource("99_prop_collider")
+
+[node name="FenceW26" parent="Cage" instance=ExtResource("51_fence")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -30.5, 4, -20)
+script = ExtResource("99_prop_collider")
+
+[node name="FenceW27" parent="Cage" instance=ExtResource("51_fence")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -30.5, 4, -22)
+script = ExtResource("99_prop_collider")
+
+[node name="FenceW28" parent="Cage" instance=ExtResource("51_fence")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -30.5, 4, -24)
+script = ExtResource("99_prop_collider")
+
+[node name="FenceW29" parent="Cage" instance=ExtResource("51_fence")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -30.5, 4, -26)
+script = ExtResource("99_prop_collider")
+
+[node name="FenceW30" parent="Cage" instance=ExtResource("51_fence")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -30.5, 4, -28)
+script = ExtResource("99_prop_collider")
+
+[node name="Floodlights" type="Node3D" parent="."]
+editor_description = "Floodlight rigs (Poly Haven) on top of the walls, each with a coloured spotlight into the pit."
+
+[node name="Floodlight1" parent="Floodlights" instance=ExtResource("50_flood")]
+transform = Transform3D(1.4142, 0, 1.4142, 0, 2, 0, -1.4142, 0, 1.4142, -29.6, 4, -29.6)
+script = ExtResource("99_prop_collider")
+
+[node name="Spot1" type="SpotLight3D" parent="Floodlights"]
+transform = Transform3D(-0.6149, 0.1566, -0.7729, 0, 0.9801, 0.1986, 0.7886, 0.1221, -0.6027, -29.2464, 7, -29.2464)
+light_color = Color(1, 0.3, 0.75, 1)
+light_energy = 10
+shadow_enabled = true
+spot_range = 42.0
+spot_angle = 30.0
+spot_attenuation = 0.6
+
+[node name="Floodlight2" parent="Floodlights" instance=ExtResource("50_flood")]
+transform = Transform3D(1.4142, 0, -1.4142, 0, 2, 0, 1.4142, 0, 1.4142, 29.4, 4, -29.6)
+script = ExtResource("99_prop_collider")
+
+[node name="Spot2" type="SpotLight3D" parent="Floodlights"]
+transform = Transform3D(-0.6518, -0.1461, 0.7442, 0, 0.9813, 0.1926, -0.7584, 0.1255, -0.6396, 29.0464, 7, -29.2464)
+light_color = Color(0.35, 0.85, 1, 1)
+light_energy = 9
+shadow_enabled = true
+spot_range = 42.0
+spot_angle = 30.0
+spot_attenuation = 0.6
+
+[node name="Floodlight3" parent="Floodlights" instance=ExtResource("50_flood")]
+transform = Transform3D(0, 0, 2, 0, 2, 0, -2, 0, 0, -30.4, 4, 2)
+script = ExtResource("99_prop_collider")
+
+[node name="Spot3" type="SpotLight3D" parent="Floodlights"]
+transform = Transform3D(-0.1971, 0.3196, -0.9268, 0, 0.9454, 0.326, 0.9804, 0.0642, -0.1863, -29.9, 7, 2)
+light_color = Color(1, 0.55, 0.25, 1)
+light_energy = 8
+shadow_enabled = true
+spot_range = 42.0
+spot_angle = 30.0
+spot_attenuation = 0.6
+
+[node name="Dressing" type="Node3D" parent="."]
+editor_description = "Fire barrels, junk and breakable crates along the edges of the pit, clear of the cover, traps and spawns."
+
+[node name="FireBarrel1" parent="Dressing" instance=ExtResource("49_fire_barrel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, -26)
+
+[node name="FireBarrel2" parent="Dressing" instance=ExtResource("49_fire_barrel")]
+transform = Transform3D(0.5736, 0, 0.8192, 0, 1, 0, -0.8192, 0, 0.5736, 5, 0, -26)
+
+[node name="FireBarrel3" parent="Dressing" instance=ExtResource("49_fire_barrel")]
+transform = Transform3D(-0.342, 0, 0.9397, 0, 1, 0, -0.9397, 0, -0.342, -26, 0, -20)
+
+[node name="FireBarrel4" parent="Dressing" instance=ExtResource("49_fire_barrel")]
+transform = Transform3D(-0.9659, 0, 0.2588, 0, 1, 0, -0.2588, 0, -0.9659, -26.5, 0, 4.5)
+
+[node name="FireBarrel5" parent="Dressing" instance=ExtResource("49_fire_barrel")]
+transform = Transform3D(-0.766, 0, -0.6428, 0, 1, 0, 0.6428, 0, -0.766, 25.5, 0, -22)
+
+[node name="FireBarrel6" parent="Dressing" instance=ExtResource("49_fire_barrel")]
+transform = Transform3D(0.0872, 0, -0.9962, 0, 1, 0, 0.9962, 0, 0.0872, -25, 0, 25)
+
+[node name="Junk1" parent="Dressing" instance=ExtResource("57_tyre")]
+transform = Transform3D(0.9848, 0, 0.1736, 0, 1, 0, -0.1736, 0, 0.9848, -21.8, 0.3, -26.6)
+script = ExtResource("99_prop_collider")
+
+[node name="Junk2" parent="Dressing" instance=ExtResource("57_tyre")]
+transform = Transform3D(0.6428, 0, 0.766, 0, 1, 0, -0.766, 0, 0.6428, -21.2, 0.3, -26.2)
+script = ExtResource("99_prop_collider")
+
+[node name="Junk3" parent="Dressing" instance=ExtResource("57_tyre")]
+transform = Transform3D(0.1736, 0, 0.9848, 0, 1, 0, -0.9848, 0, 0.1736, -21.5, 0.62, -26.4)
+script = ExtResource("99_prop_collider")
+
+[node name="Junk4" parent="Dressing" instance=ExtResource("58_trashbag")]
+transform = Transform3D(0.866, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866, -13, 0, -27.5)
+script = ExtResource("99_prop_collider")
+footprint = 0.75
+
+[node name="Junk5" parent="Dressing" instance=ExtResource("58_trashbag")]
+transform = Transform3D(-0.766, 0, 0.6428, 0, 1, 0, -0.6428, 0, -0.766, -12.3, 0, -26.9)
+script = ExtResource("99_prop_collider")
+footprint = 0.75
+
+[node name="Junk6" parent="Dressing" instance=ExtResource("62_trash_can")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.6, 0, -27.8)
+script = ExtResource("99_prop_collider")
+
+[node name="Junk7" parent="Dressing" instance=ExtResource("59_barrier")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4, 0, -24.6)
+script = ExtResource("99_prop_collider")
+
+[node name="Junk8" parent="Dressing" instance=ExtResource("59_barrier")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 0, -24.6)
+script = ExtResource("99_prop_collider")
+
+[node name="Junk9" parent="Dressing" instance=ExtResource("60_generator")]
+transform = Transform3D(-0.9397, 0, -0.342, 0, 1, 0, 0.342, 0, -0.9397, 12.4, 0, -27.6)
+script = ExtResource("99_prop_collider")
+
+[node name="Junk10" parent="Dressing" instance=ExtResource("61_cardboard")]
+transform = Transform3D(0.9659, 0, 0.2588, 0, 1, 0, -0.2588, 0, 0.9659, 20.4, 0, -27.6)
+script = ExtResource("99_prop_collider")
+
+[node name="Junk11" parent="Dressing" instance=ExtResource("61_cardboard")]
+transform = Transform3D(0.6428, 0, 0.766, 0, 1, 0, -0.766, 0, 0.6428, 21, 0, -27)
+script = ExtResource("99_prop_collider")
+
+[node name="Junk12" parent="Dressing" instance=ExtResource("57_tyre")]
+transform = Transform3D(0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, 0.9397, -27.6, 0.3, 17)
+script = ExtResource("99_prop_collider")
+
+[node name="Junk13" parent="Dressing" instance=ExtResource("57_tyre")]
+transform = Transform3D(0.4226, 0, 0.9063, 0, 1, 0, -0.9063, 0, 0.4226, -27, 0.3, 17.6)
+script = ExtResource("99_prop_collider")
+
+[node name="Junk14" parent="Dressing" instance=ExtResource("58_trashbag")]
+transform = Transform3D(0.1736, 0, 0.9848, 0, 1, 0, -0.9848, 0, 0.1736, -27.6, 0, -8.6)
+script = ExtResource("99_prop_collider")
+footprint = 0.75
+
+[node name="Junk15" parent="Dressing" instance=ExtResource("61_cardboard")]
+transform = Transform3D(0.866, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866, -27.4, 0, -18.4)
+script = ExtResource("99_prop_collider")
+
+[node name="Junk16" parent="Dressing" instance=ExtResource("59_barrier")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 27.6, 0, -4)
+script = ExtResource("99_prop_collider")
+
+[node name="Junk17" parent="Dressing" instance=ExtResource("59_barrier")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 27.6, 0, 6)
+script = ExtResource("99_prop_collider")
+
+[node name="Breakable1" parent="Crates" instance=ExtResource("53_crate")]
+transform = Transform3D(0.9962, 0, 0.0872, 0, 1, 0, -0.0872, 0, 0.9962, -24.6, 0, -27.4)
+
+[node name="Breakable2" parent="Crates" instance=ExtResource("54_crate_long")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -23, 0, -27.6)
+
+[node name="Breakable3" parent="Crates" instance=ExtResource("55_barrel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.6, 0, -27.6)
+
+[node name="Breakable4" parent="Crates" instance=ExtResource("56_barrel_rusty")]
+transform = Transform3D(0.866, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866, 9.6, 0, -27.4)
+
+[node name="Breakable5" parent="Crates" instance=ExtResource("53_crate")]
+transform = Transform3D(0.9848, 0, -0.1736, 0, 1, 0, 0.1736, 0, 0.9848, 22.6, 0, -27)
+
+[node name="Breakable6" parent="Crates" instance=ExtResource("56_barrel_rusty")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.4, 0, -25.6)
+
+[node name="Breakable7" parent="Crates" instance=ExtResource("53_crate")]
+transform = Transform3D(0.0872, 0, 0.9962, 0, 1, 0, -0.9962, 0, 0.0872, -27.2, 0, -4)
+
+[node name="Breakable8" parent="Crates" instance=ExtResource("55_barrel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.4, 0, 18.6)
+
+[node name="Breakable9" parent="Crates" instance=ExtResource("54_crate_long")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.4, 0, 20.4)
+
+[node name="Breakable10" parent="Crates" instance=ExtResource("53_crate")]
+transform = Transform3D(0.9781, 0, 0.2079, 0, 1, 0, -0.2079, 0, 0.9781, -8, 0, 24.8)
+
+[node name="Breakable11" parent="Crates" instance=ExtResource("55_barrel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 0, 25.6)
+
+[node name="Breakable12" parent="Crates" instance=ExtResource("56_barrel_rusty")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.4, 0, 25.2)
+
+[node name="Breakable13" parent="Crates" instance=ExtResource("53_crate")]
+transform = Transform3D(0.1736, 0, 0.9848, 0, 1, 0, -0.9848, 0, 0.1736, 27, 0, -14)
+
+[node name="Breakable14" parent="Crates" instance=ExtResource("55_barrel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.2, 0, 12)
+
+[node name="Neon" type="Node3D" parent="."]
+
+[node name="NoMercy" type="Label3D" parent="Neon"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -29.94, 2.7, 4.5)
+pixel_size = 0.008
+modulate = Color(3.2, 0.35, 0.45, 1)
+outline_modulate = Color(0.9, 0.05, 0.1, 1)
+text = "NO MERCY"
+font_size = 110
+outline_size = 16
+
+[node name="NoMercyLight" type="OmniLight3D" parent="Neon"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.8, 2.7, 4.5)
+light_color = Color(1, 0.2, 0.3, 1)
+light_energy = 1.6
+omni_range = 7.0
+
+[node name="Fight" type="Label3D" parent="Neon"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 3.3, -29.94)
+pixel_size = 0.007
+modulate = Color(0.5, 2.6, 3.2, 1)
+outline_modulate = Color(0.05, 0.5, 0.9, 1)
+text = "FIGHT PIT 7"
+font_size = 100
+outline_size = 16
+
+[node name="FightLight" type="OmniLight3D" parent="Neon"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 3, -28.8)
+light_color = Color(0.3, 0.8, 1, 1)
+light_energy = 1.4
+omni_range = 6.0

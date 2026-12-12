@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/npcs/npc.gd" id="1_npc"]
+[ext_resource type="PackedScene" path="res://assets/models/casino_pack/Casino_Free_Characters_glb/18_Security.glb" id="2_18_Security"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
+radius = 0.35
+height = 1.8
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_talk"]
+height = 3.0
+radius = 2.2
+
+[node name="Bouncer" type="StaticBody3D"]
+editor_description = "Brick guards the casino door and explains the hub to new arrivals (E to talk)."
+script = ExtResource("1_npc")
+speaker_name = "Brick"
+lines = PackedStringArray("Easy. You were out cold on the casino floor for a good while.", "This is the Stargate casino. Every prisoner ends up back here between fights.", "Dee's bar on the west wall sells guns for chips. New stock every time you come back.", "Next to it, Madame Fortuna sells relics. She takes relics, the cyan charms: bosses drop them, and so does a lucky slot machine.", "Short on chips? Smash a crate or a barrel. Nobody here's counting.", "Pickle-yo out front runs the Proving Grounds. The arena portal is north, across the plaza. Good luck, kid.")
+idle_animation = "Adult_Security_Idle_1"
+talk_animation = "Adult_TalkGestureActive"
+animate_only_while_talking = false
+bark_height = 2.4
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_body")
+
+[node name="Model" parent="." instance=ExtResource("2_18_Security")]
+
+[node name="TalkArea" type="Area3D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TalkArea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("CylinderShape3D_talk")
+
+[node name="Prompt" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, 0)
+billboard = 1
+modulate = Color(1, 0.65, 0.25, 1)
+text = "[E] Talk"
+font_size = 72
+outline_size = 18

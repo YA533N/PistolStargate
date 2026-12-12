@@ -35,6 +35,7 @@ static func hit(target: Node, weapon: WeaponData, amount: int, kind := Health.Ki
 static func explode(context: Node, center: Vector3, radius: float, amount: int, color: Color, hurts_enemies := true) -> void:
 	Effects.flash(context, center, color, radius, 0.35)
 	Effects.shake(context, 0.12)
+	AudioManager.play_sfx("explosion", -5.0, randf_range(0.92, 1.08))
 	var group := "enemies" if hurts_enemies else "player"
 	for node in context.get_tree().get_nodes_in_group(group):
 		var body := node as Node3D

@@ -8,8 +8,11 @@ extends Node
 
 ## Slots, ammo, the active weapon or the pistol's charge changed.
 signal changed
-## The weapon on the floor that E would pick up changed. Null when there is none.
+## The weapon on the floor that E would inspect changed. Null when there is none.
 signal focus_changed(pickup: WeaponPickup)
+## E was pressed next to a weapon on the floor: the HUD opens its inspect screen (WeaponInspect), where the player
+## equips it or leaves it. With nothing listening (no HUD), E picks it up straight away.
+signal inspect_requested(pickup: WeaponPickup)
 ## The Infinite Pistol just filled up from kills (or the cheat). The HUD plays its slot machine.
 signal pistol_charged
 ## The player switched weapons themselves (Q, wheel, 1/2/3), not by picking one up. For the style meter's SWITCH KILL.
@@ -43,6 +46,7 @@ var _warning_cooldown := 0.0
 
 func _ready() -> void:
 	GameState.enemy_killed.connect(_on_enemy_killed)
+	GameState.relics_changed.connect(_on_relics_changed)
 	changed.connect(_save)
 	_load(GameState.loadout)
 	_equip_active()
@@ -94,7 +98,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		_shot_queued = true
 	elif event.is_action_pressed("interact") and focused_pickup:
 		get_viewport().set_input_as_handled()
-		pick_up(focused_pickup)
+		if inspect_requested.get_connections().is_empty():
+			pick_up(focused_pickup)
+		else:
+			inspect_requested.emit(focused_pickup)
 	elif event.is_action_pressed("swap_weapon"):
 		var mouse := event as InputEventMouseButton
 		cycle(-1 if mouse and mouse.button_index == MOUSE_BUTTON_WHEEL_UP else 1)
@@ -256,6 +263,23 @@ func _equip_active() -> void:
 	held = Weapon.new()
 	hand.add_child(held)
 	held.setup(slot.data)
+	held.fire_rate_scale = GameState.relic_scale(&"fire_rate_scale")
+
+
+## A relic changed the fire rate or the ammo cap. A bigger cap fills up at once, so the purchase shows.
+func _on_relics_changed() -> void:
+	if held:
+		held.fire_rate_scale = GameState.relic_scale(&"fire_rate_scale")
+	for slot in slots:
+		slot.ammo = mini(slot.ammo, slot.max_ammo())
+	changed.emit()
+
+
+## Fills every slot weapon to its (possibly new) maximum. Used when the Bottomless Ammo Box is bought.
+func fill_ammo() -> void:
+	for slot in slots:
+		slot.ammo = slot.max_ammo()
+	changed.emit()
 
 
 func _on_enemy_killed(enemy: Node) -> void:

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://drxa31dsrmm8x" path="res://scripts/weapons/weapon_data.gd" id="1_script"]
 [ext_resource type="PackedScene" uid="uid://ctg01tjvqe20m" path="res://assets/models/weapons/laugo_alien_pistol.glb" id="2_model"]
+[ext_resource type="AudioStream" uid="uid://6pqegppo0jyu" path="res://assets/audio/sfx/guns/infinite_pistol.ogg" id="9_sound"]
 
 [resource]
 script = ExtResource("1_script")
@@ -27,3 +28,5 @@ instant_kill_normal = true
 elite_damage = 150
 kills_per_charge = 7
 refund_on_miss = true
+fire_sound = ExtResource("9_sound")
+fire_volume_db = -1.0

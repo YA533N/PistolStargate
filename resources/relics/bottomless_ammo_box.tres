@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="RelicData" format=3]
+
+[ext_resource type="Script" path="res://scripts/relics/relic_data.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://assets/models/props/polyhaven/ammo_box/ammo_box_1k.gltf" id="2_model"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"bottomless_ammo_box"
+display_name = "Bottomless Ammo Box"
+perk = "+50% max ammo for every gun"
+flavor_text = "200 cartridges. Then 100 more. Don't ask."
+price = 2
+color = Color(1.0, 0.55, 0.2, 1)
+model = ExtResource("2_model")
+model_scale = 3.4
+model_rotation_degrees = Vector3(0, 90, 0)
+max_ammo_scale = 1.5
