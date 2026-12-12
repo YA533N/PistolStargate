@@ -10,6 +10,17 @@ Team: Yaseen Gadalla, Mohamed Ashraf, Moataz Hegazi
 2. Clone the repo, open Godot, choose **Import**, and pick `project.godot`.
 3. Press **F5** to run. The game starts at the main menu.
 
+### Windows build
+
+`export_presets.cfg` has a **Windows Desktop** preset that writes one self-contained `PistolStargate.exe` (the game
+data is embedded) to `builds/windows/`, which git ignores. It needs the Godot 4.7.2 export templates (Editor >
+Manage Export Templates). From the command line:
+
+    Godot_v4.7.2-stable_mono_win64_console.exe --headless --path . --export-release "Windows Desktop" builds/windows/PistolStargate.exe
+
+Docs for the GDD: [level maps, progression and screen flow](docs/LEVELS.md), [testing and bugs](docs/TESTING.md),
+[AI (MCP) journal](docs/MCP_JOURNAL.md), [performance](docs/PERFORMANCE.md), [asset credits](docs/ASSETS.md).
+
 ### VS Code (godot-tools extension)
 
 - Install the recommended extension `geequlim.godot-tools` (VS Code prompts you to).
