@@ -634,6 +634,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1695533, 0.050000012, 0.07
 size = Vector3(10, 0.2, 20)
 material = SubResource("ShaderMaterial_yjhjk")
 
+[node name="CheckeredFloor4" type="CSGBox3D" parent="Interior/InteriorFloor" unique_id=679682268]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1695533, 0.050000012, 0.0745697)
+size = Vector3(10, 0.2, 20)
+material = SubResource("ShaderMaterial_yjhjk")
+
 [node name="CheckeredFloor2" type="CSGBox3D" parent="Interior/InteriorFloor" unique_id=109025107]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 7.4430256, 0.050000012, -2.4587164)
 size = Vector3(5, 0.2, 10)

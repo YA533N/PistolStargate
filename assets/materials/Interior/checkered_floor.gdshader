@@ -2,7 +2,7 @@ shader_type spatial;
 
 uniform vec4 color_a : source_color = vec4(0.0, 0.0, 0.0, 1.0);
 uniform vec4 color_b : source_color = vec4(1.0, 1.0, 1.0, 1.0);
-uniform float tile_size = 0.5;
+uniform float tile_size = 1.0;
 
 varying vec3 world_pos;
 
