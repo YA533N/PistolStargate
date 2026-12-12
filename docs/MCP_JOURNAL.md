@@ -843,6 +843,58 @@ Regression: see TESTING.md T94 to T102.
 
 ---
 
+## Task 17: Playtest fixes, the final boss room and volume settings
+
+- **Date:** 2026-12-12
+- **Type:** Debugging + gameplay + UI + level design + testing
+- **Tool:** Claude Code (AI coding assistant in VS Code), Godot 4.7, numpy / ffmpeg (CC0 Kenney sounds)
+- **Team member:** Mohamed Ashraf
+
+**Task description**
+Fixes and additions from our own playtests in the last days before submission: a crash on the first kill in the
+Arena, an annoying Orbit Seeker sound, the player sometimes standing in a T-pose, a cleaner wave display, a real
+final boss in its own room (the First Descendant is the tutorial boss), and volume settings.
+
+**Prompt / instruction used**
+"i got a crash when i was testing the game and went to the first level ... Trying to assign an array of type
+"Array" to a variable of type "Array[Decal]"", "orbit seeker sound effecf annoying as hell replace it",
+"sometimes the main charecter is stuck ina t pose , also the new wave thing is ... make it minimal and dont add
+sentences , just add 1st wave on the bottom", "how likely can u make a small room with just one boss with unique
+movement, after u finish every room ... u unlock a door to the boss room", "can you also add a setting for the
+sound , sound effects and sound for music bar"
+
+**Relevant output**
+- Crash fix in `Gore` (B20).
+- Orbit Seeker: a soft low "thwump" (low-passed at 2.8 kHz, 0.22 s) instead of a shrill retro laser.
+- T-pose fix in `PlayerModel` (B21).
+- Waves: only a small "1ST WAVE" / "WAVE CLEARED" caption at the bottom (`HUD.show_wave`, `UiKit.ordinal`).
+- THE PIT BOSS (`PitBoss`) in The House, dressed by `HouseRoom` as a turning roulette wheel
+  (`shaders/roulette_wheel.gdshader`): it rides the rim like the ball, rattles into a pocket, then a spiral of
+  bolts, dice crashing on red circles, a charge down a red lane, or (below half health) a jackpot of bolt rings.
+- Volume settings: Music and SFX buses (`default_bus_layout.tres`), `SettingsPanel` in the main and pause menus,
+  saved to `user://settings.cfg`.
+
+**Errors or incorrect suggestions**
+- The first wave redesign (a centre banner with the tip in a strip at the bottom) was rejected by us as too busy;
+  replaced by the minimal caption.
+- The first Pit Boss version overshot the rim when rolling out from the hub (B22).
+- The selected settings row hid its slider (cyan on cyan); the slider is drawn dark on the selected row.
+- A test of the hub reported a failure only because mouse aiming doesn't work in headless mode; it passes in a
+  window.
+
+**Testing performed**
+New tests, all passing: decal list across scene changes, T-pose hunt (0 frames), wave caption, Pit Boss (all
+seven states, phase two, stays on the wheel, hurts the player, arena cleared), volume settings (13 checks).
+Regression: parse check, arena flow, Proving Grounds, hub, death, gun sounds, robots.
+
+**Student modifications** *(team)*
+
+**What was learned** *(team)*
+
+**Why suggestions were accepted / modified / rejected** *(team)*
+
+---
+
 ## Task template
 
 - **Date / Type / Tool / Team member:**
