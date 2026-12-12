@@ -103,7 +103,13 @@ static func clear() -> void:
 
 
 static func _remember(decal: Decal) -> void:
-	_decals = _decals.filter(func(d: Decal) -> bool: return is_instance_valid(d))
+	# Splatters from a previous scene are already freed: keep only live ones. (filter() would return an untyped
+	# Array, which can't be assigned to Array[Decal].)
+	var live: Array[Decal] = []
+	for old_decal in _decals:
+		if is_instance_valid(old_decal):
+			live.append(old_decal)
+	_decals = live
 	_decals.append(decal)
 	while _decals.size() > MAX_DECALS:
 		var old: Decal = _decals.pop_front()
