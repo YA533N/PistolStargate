@@ -4,6 +4,8 @@ class_name Effects
 
 ## Dissolve shader material (shaders/dissolve.gdshader, ProfesorShader, CC0), copied for every death.
 const DISSOLVE := preload("res://assets/materials/dissolve.tres")
+## Decides which floating text stays (the NoWorldText autoload hides the rest).
+const WORLD_TEXT := preload("res://scripts/systems/no_world_text.gd")
 
 static var _materials := {}
 
@@ -120,6 +122,8 @@ static func float_text(context: Node, position: Vector3, text: String, color: Co
 	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	label.no_depth_test = true
 	label.render_priority = 10
+	if WORLD_TEXT.keeps_text(context):
+		label.add_to_group(WORLD_TEXT.KEEP_GROUP)  # damage numbers and shop, slot and NPC pop-ups stay visible
 	root.add_child(label)
 	label.global_position = position + Vector3(randf_range(-0.3, 0.3), 0, randf_range(-0.3, 0.3))
 	var tween := label.create_tween().set_parallel()

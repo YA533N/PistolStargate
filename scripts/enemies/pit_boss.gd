@@ -103,6 +103,7 @@ func _build_model() -> void:
 	_glow.position = Vector3(0, 2.5, 1.5)
 	add_child(_glow)
 	_warning = _sign("!", Color(1, 0.2, 0.1), 110, 5.6)
+	_warning.name = &"Warning"   # NoWorldText keeps the bosses' "!" signs by this name
 	_jackpot_sign = _sign("777", Color(1, 0.8, 0.25), 150, 6.2)
 
 
