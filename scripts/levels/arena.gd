@@ -97,15 +97,17 @@ var _boss: PitBoss
 
 func _ready() -> void:
 	AudioManager.set_mood(&"lounge")
+	# Replay: coming back after beating the Pit Boss starts the Arena again from the Neon Strip, with the guns,
+	# relics and chips the player has now.
+	if GameState.arena_done:
+		GameState.arena_done = false
+		GameState.arena_checkpoint = 0
 	zone = clampi(GameState.arena_checkpoint, 0, ZONES.size())
 	for gate_name in GATES:
 		_gate(gate_name).close()
 	for i in mini(zone, ZONES.size()):
 		for gate_name in ZONES[i].open:
 			_gate(gate_name).open()
-	if GameState.arena_done:
-		zone = ZONES.size()
-		state = "done"
 	_tame_prop_glow($Geometry/Casino)
 	HouseRoom.build(self, _boss_spawn.global_position)
 	_setup.call_deferred()
@@ -146,9 +148,6 @@ func _setup() -> void:
 		if _spawn_spots.all(func(spots: Array) -> bool: return not spots.is_empty()):
 			break
 		await get_tree().physics_frame
-	if state == "done":
-		_objective("The House is cleared. The portal home is in the west of the strip.")
-		return
 	if zone > 0:
 		_player.global_position = ZONES[zone].start
 		_message("%s\nBack in the game." % ZONES[zone].title, 2.5)
