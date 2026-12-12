@@ -21,6 +21,10 @@ signal switched
 const SLOT_COUNT := 2
 ## Seconds between repeated "out of ammo" messages.
 const WARNING_COOLDOWN := 1.5
+## Seconds with every gun and the Infinite Pistol empty before the pistol recharges by itself. Ammo only comes
+## from the pistol (its jackpot, or what an elite or boss spills when hit), so this is what stops a dry player
+## from being stuck for good.
+const DRY_RECHARGE_TIME := 6.0
 
 ## The gun model is parented here (it turns with the player's aim).
 @export var hand: Node3D
@@ -40,6 +44,7 @@ var held: Weapon
 var _nearby: Array[WeaponPickup] = []
 var _shot_queued := false
 var _warning_cooldown := 0.0
+var _dry_time := 0.0
 
 @onready var _player := get_parent() as Player
 
@@ -68,6 +73,7 @@ func current() -> WeaponSlot:
 ## Called by the Player every physics frame.
 func update(aim_point: Vector3, input_enabled: bool, delta: float) -> void:
 	_warning_cooldown = maxf(_warning_cooldown - delta, 0.0)
+	_check_dry(delta)
 	_update_focus()
 	var slot := current()
 	var holding := input_enabled and Input.is_action_pressed("shoot")
@@ -275,13 +281,6 @@ func _on_relics_changed() -> void:
 	changed.emit()
 
 
-## Fills every slot weapon to its (possibly new) maximum. Used when the Bottomless Ammo Box is bought.
-func fill_ammo() -> void:
-	for slot in slots:
-		slot.ammo = slot.max_ammo()
-	changed.emit()
-
-
 func _on_enemy_killed(enemy: Node) -> void:
 	if pistol == null or pistol.is_full():
 		return
@@ -295,6 +294,20 @@ func _on_enemy_killed(enemy: Node) -> void:
 		_message("INFINITE PISTOL CHARGED!  [%s]" % _pistol_key(), 2.0)
 		pistol_charged.emit()
 	changed.emit()
+
+
+## Recharges the pistol once every gun and the pistol have been empty for DRY_RECHARGE_TIME. Not before the
+## player holds any gun (the Proving Grounds tutorial empties the pistol on purpose before handing out guns).
+func _check_dry(delta: float) -> void:
+	if pistol == null or not pistol.is_out_of_ammo() or slots.is_empty() \
+			or slots.any(func(slot: WeaponSlot) -> bool: return not slot.is_out_of_ammo()):
+		_dry_time = 0.0
+		return
+	_dry_time += delta
+	if _dry_time >= DRY_RECHARGE_TIME:
+		_dry_time = 0.0
+		charge_pistol()
+		_message("OUT OF AMMO: INFINITE PISTOL RECHARGED  [%s]" % _pistol_key(), 2.5)
 
 
 func _refund_pistol() -> void:

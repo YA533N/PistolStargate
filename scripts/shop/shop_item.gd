@@ -118,8 +118,6 @@ func buy(player: Player) -> bool:
 	else:
 		GameState.spend(0, price())
 		GameState.add_relic(relic)
-		if relic.max_ammo_scale > 1.0:
-			player.arsenal.fill_ammo()
 		get_tree().call_group("hud", "show_message", "%s: %s" % [relic.display_name, relic.perk], 2.5)
 	AudioManager.play_sfx("weapon_pickup")
 	Effects.flash(self, global_position + Vector3.UP * hover_height, color(), 1.4, 0.35)

@@ -64,6 +64,10 @@ Docs for the GDD: [level maps, progression and screen flow](docs/LEVELS.md), [te
 - Every gun has its own shot sound (real firearm recordings and sci-fi layers, `tools/audio/make_gun_sfx.py`).
 - The player holds 2 weapons plus the **Infinite Pistol**. It one-shots any normal enemy, which then drops
   2-3 weapons, ammo and cash. It recharges after 7 kills with other guns, and a missed shot returns to the chamber.
+- **Ammo only comes from the Infinite Pistol**: its jackpots, and the ammo an elite or boss spills when the pistol
+  hits it. Normal kills, cleared zones and the levels themselves give none. Bosses charge the pistol at 75% and 50%
+  health, and if every gun and the pistol are empty for 6 seconds the pistol recharges itself, so a dry player is
+  never stuck.
 - **F4 opens the weapon test menu** (debug builds): equip any weapon or spawn it on the floor, spawn a
   training dummy, the chicken or the boss, refill ammo, charge the pistol, drop a jackpot, Infinite Health (take no damage).
 

@@ -262,11 +262,9 @@ func _zone_cleared() -> void:
 		_gate(gate_name).open()
 		Effects.flash(self, _gate(gate_name).global_position, Color(0.4, 1.0, 0.7), 4.0, 0.6)
 	AudioManager.set_mood(&"lounge")
-	# A breather and a reward: health and ammo by the player.
+	# A breather and a reward: health by the player (never ammo: that only comes from the Infinite Pistol).
 	for i in 2:
 		Loot.spawn_item(self, LootPickup.Kind.HEALTH, 25, _player.global_position + Vector3.UP * 2.0,
-			Loot.landing_spot(_player, _player.global_position, 1.5, 3.0))
-		Loot.spawn_item(self, LootPickup.Kind.AMMO, 0, _player.global_position + Vector3.UP * 2.0,
 			Loot.landing_spot(_player, _player.global_position, 1.5, 3.0))
 	zone += 1
 	GameState.arena_checkpoint = zone

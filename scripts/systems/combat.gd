@@ -26,6 +26,8 @@ static func hit(target: Node, weapon: WeaponData, amount: int, kind := Health.Ki
 			health.take_damage(health.current, Health.Kind.INSTAKILL)
 			return
 		amount = weapon.elite_damage
+		if enemy:
+			Loot.pistol_spill(enemy)
 	health.take_damage(amount, kind)
 	if weapon.poison_dps > 0:
 		health.apply_poison(weapon.poison_dps, weapon.poison_duration)

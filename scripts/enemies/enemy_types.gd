@@ -327,7 +327,6 @@ class Archetype:
 		var elite := tier != Tier.NORMAL
 		money_drop = Vector2i(10, 18) if elite else Vector2i(3, 8)
 		if elite:
-			ammo_drop_chance = 0.8
 			health_drop_chance = 0.45
 		collision_layer = 4
 		collision_mask = 1 | 2 | 4

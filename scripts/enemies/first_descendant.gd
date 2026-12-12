@@ -7,7 +7,8 @@ extends Enemy
 ## Bullets leave the gun and dip to knee height above whatever the player stands on: on the floor that is below
 ## the top of the low walls, so walls and crates are cover and a dash (invincible) or a well-timed jump gets you
 ## through; a player up on a wall or a container, or hanging from a grapple, gets shot at up there.
-## Drops ammo at 75% and 50% health and health at 25%, so the fight can't stall when the player runs dry.
+## At 75% and 50% health it charges the player's Infinite Pistol (a pistol hit makes it spill ammo), and drops
+## health at 25%, so the fight can't stall when the player runs dry.
 
 enum State { FALLING, LANDED, WALK, WINDUP, SWEEP, BURST, REST, DEAD }
 
@@ -265,9 +266,15 @@ func _attach_muzzle() -> void:
 func _on_health_changed(current: int, maximum: int) -> void:
 	while not _drops_left.is_empty() and current > 0 and current <= maximum * _drops_left[0]:
 		var threshold: float = _drops_left.pop_front()
-		var kind := LootPickup.Kind.HEALTH if threshold <= 0.25 else LootPickup.Kind.AMMO
-		for i in 2:
-			Loot.spawn_item(self, kind, 25, global_position + Vector3.UP * 2.0, Loot.landing_spot(self, global_position, 2.5, 4.0))
+		if threshold <= 0.25:
+			for i in 2:
+				Loot.spawn_item(self, LootPickup.Kind.HEALTH, 25, global_position + Vector3.UP * 2.0, Loot.landing_spot(self, global_position, 2.5, 4.0))
+		else:
+			# No ammo: it charges the Infinite Pistol, and a pistol hit makes the boss spill ammo (Loot.pistol_spill).
+			var player := get_player()
+			if player and player.arsenal.pistol and not player.arsenal.pistol.is_full():
+				player.arsenal.charge_pistol()
+				get_tree().call_group("hud", "show_message", "INFINITE PISTOL CHARGED!", 1.6)
 		Effects.float_text(self, global_position + Vector3.UP * 4.4, "ARMOR CRACKED!", Color(1, 0.6, 0.2), 1.1)
 
 

@@ -45,20 +45,28 @@ static func jackpot(enemy: Enemy) -> void:
 	enemy.get_tree().call_group("hud", "show_message", "JACKPOT!", 1.5)
 
 
-## A normal kill: some cash, maybe ammo, health or a weapon (chances set on the enemy).
+## A normal kill: some cash, maybe health or a weapon (chances set on the enemy). Never ammo: ammo only comes
+## from the Infinite Pistol (its jackpot, and what an elite or boss spills when the pistol hits it).
 static func normal_drop(enemy: Enemy) -> void:
 	var origin := enemy.global_position
 	var cash := randi_range(enemy.money_drop.x, enemy.money_drop.y)
 	if cash > 0:
 		spawn_item(enemy, LootPickup.Kind.MONEY, cash, origin + Vector3.UP, landing_spot(enemy, origin, 0.5, 1.5))
-	if randf() < enemy.ammo_drop_chance:
-		spawn_item(enemy, LootPickup.Kind.AMMO, 0, origin + Vector3.UP, landing_spot(enemy, origin, 0.5, 1.5))
 	if randf() < enemy.health_drop_chance:
 		spawn_item(enemy, LootPickup.Kind.HEALTH, 15, origin + Vector3.UP, landing_spot(enemy, origin, 0.5, 1.5))
 	if randf() < enemy.weapon_drop_chance:
 		spawn_weapon(enemy, WeaponSlot.new(WeaponLibrary.random_drop()), origin + Vector3.UP, landing_spot(enemy, origin, 1.5, 2.5))
 	for i in enemy.relic_drop:
 		spawn_item(enemy, LootPickup.Kind.RELIC, 1, origin + Vector3.UP, landing_spot(enemy, origin, 1.0, 2.5))
+
+
+## What an elite or boss spills when the Infinite Pistol hits it (it can't be one-shot, so no jackpot):
+## two ammo pickups, so even a boss fight can be refuelled, but only through the pistol.
+static func pistol_spill(enemy: Enemy) -> void:
+	var origin := enemy.global_position
+	for i in 2:
+		spawn_item(enemy, LootPickup.Kind.AMMO, 0, origin + Vector3.UP * 1.5, landing_spot(enemy, origin, 2.0, 3.5))
+	Effects.flash(enemy, origin + Vector3.UP, Rarity.color(Rarity.Tier.INFINITE), 2.0, 0.35)
 
 
 ## A point on the floor near origin, min to max metres away (at angle, or a random one),

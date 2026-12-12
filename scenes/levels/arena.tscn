@@ -10,7 +10,6 @@
 [ext_resource type="PackedScene" uid="uid://cg8mjrihffoho" path="res://assets/models/Neon_slums/holo_billboard.glb" id="8_lsvvn"]
 [ext_resource type="PackedScene" uid="uid://cp24615i52mav" path="res://scenes/systems/grapple_point.tscn" id="9_0a8id"]
 [ext_resource type="PackedScene" uid="uid://b3lcf3s7nnj4q" path="res://assets/models/Neon_slums/hover_bike.glb" id="9_mjxde"]
-[ext_resource type="PackedScene" path="res://scenes/pickups/loot_pickup.tscn" id="10_hred5"]
 [ext_resource type="PackedScene" uid="uid://bq2r860qw1nyc" path="res://assets/models/Neon_slums/hover_car.glb" id="10_lldgs"]
 [ext_resource type="PackedScene" uid="uid://c3pj54b8w7q5y" path="res://assets/models/Neon_slums/android_robot.glb" id="11_eivk0"]
 [ext_resource type="PackedScene" path="res://scenes/levels/props/lights/lantern_post.tscn" id="11_v4cdm"]
@@ -1824,22 +1823,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.4637985, 4.812524, 3.02915
 
 [node name="GrapplePoint5" parent="AmmoCaches" unique_id=1799745066 instance=ExtResource("9_0a8id")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.04670286, 4.8748837, -16.222595)
-
-[node name="Ammo1" parent="AmmoCaches" unique_id=260792915 instance=ExtResource("10_hred5")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 0, -26)
-respawn_time = 18.0
-
-[node name="Ammo2" parent="AmmoCaches" unique_id=1356975174 instance=ExtResource("10_hred5")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26, 0, -26)
-respawn_time = 18.0
-
-[node name="Ammo3" parent="AmmoCaches" unique_id=2127624310 instance=ExtResource("10_hred5")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 0, 22)
-respawn_time = 18.0
-
-[node name="Ammo4" parent="AmmoCaches" unique_id=1826692636 instance=ExtResource("10_hred5")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26, 0, 22)
-respawn_time = 18.0
 
 [node name="Lights" type="Node3D" parent="." unique_id=2138979982]
 editor_description = "Every light in the arena comes from something you can see: nine far-reaching lantern posts, three wall lanterns, the exit portal, and small glows from the low walls' trims, grapple points and pickups. There is no sun; the ambient light is a faint tint (raise ambient_light_energy for a brighter arena)."

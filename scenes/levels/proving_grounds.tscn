@@ -9,7 +9,6 @@
 [ext_resource type="PackedScene" uid="uid://cp24615i52mav" path="res://scenes/systems/grapple_point.tscn" id="7_264vp"]
 [ext_resource type="PackedScene" path="res://scenes/npcs/alien_orange_trooper.tscn" id="7_trooper"]
 [ext_resource type="PackedScene" path="res://scenes/levels/props/spike_trap.tscn" id="8_trap"]
-[ext_resource type="PackedScene" path="res://scenes/pickups/loot_pickup.tscn" id="9_loot"]
 [ext_resource type="Script" uid="uid://bqgn63f71n1y3" path="res://scripts/systems/portal.gd" id="10_portal"]
 [ext_resource type="PackedScene" uid="uid://dm8nsu5y804jf" path="res://assets/models/environment/portal_frame.fbx" id="11_frame"]
 [ext_resource type="Material" path="res://assets/materials/metal_plates_013.tres" id="12_floor"]
@@ -321,22 +320,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.04670286, 4.8748837, -18.2
 
 [node name="GrapplePoint4" parent="AmmoCaches" unique_id=1880843219 instance=ExtResource("7_264vp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.454783, 4.812524, 4.1036644)
-
-[node name="Ammo1" parent="AmmoCaches" unique_id=260792915 instance=ExtResource("9_loot")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 0, -26)
-respawn_time = 18.0
-
-[node name="Ammo2" parent="AmmoCaches" unique_id=1356975174 instance=ExtResource("9_loot")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26, 0, -26)
-respawn_time = 18.0
-
-[node name="Ammo3" parent="AmmoCaches" unique_id=2127624310 instance=ExtResource("9_loot")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 0, 22)
-respawn_time = 18.0
-
-[node name="Ammo4" parent="AmmoCaches" unique_id=1826692636 instance=ExtResource("9_loot")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26, 0, 22)
-respawn_time = 18.0
 
 [node name="Signs" type="Node3D" parent="." unique_id=535182340]
 

@@ -9,7 +9,7 @@ extends Enemy
 ##   CHARGE  - a "!" and a red lane across the wheel, then it rolls straight through, hurting whatever it hits.
 ##   JACKPOT - (below half health) rolls to the hub, flashes 777 and bursts rings of bolts outward, with gaps.
 ## While it rolls it takes aimed potshots. At half health it goes DOUBLE OR NOTHING: faster and meaner.
-## Drops ammo at 75% and 50% health and health at 25%, like the First Descendant.
+## At 75% and 50% health it charges the player's Infinite Pistol and at 25% drops health, like the First Descendant.
 
 enum State { INTRO, ORBIT, DROP, SPIRAL, DICE, CHARGE_WINDUP, CHARGE, JACKPOT, DEAD }
 enum Attack { SPIRAL, DICE, CHARGE, JACKPOT }
@@ -488,9 +488,15 @@ func _inside_wheel(point: Vector3, radius: float) -> Vector3:
 func _on_health_changed(current: int, maximum: int) -> void:
 	while not _drops_left.is_empty() and current > 0 and current <= maximum * _drops_left[0]:
 		var threshold: float = _drops_left.pop_front()
-		var kind := LootPickup.Kind.HEALTH if threshold <= 0.25 else LootPickup.Kind.AMMO
-		for i in 2:
-			Loot.spawn_item(self, kind, 25, global_position + Vector3.UP * 2.0, Loot.landing_spot(self, global_position, 3.0, 4.5))
+		if threshold <= 0.25:
+			for i in 2:
+				Loot.spawn_item(self, LootPickup.Kind.HEALTH, 25, global_position + Vector3.UP * 2.0, Loot.landing_spot(self, global_position, 3.0, 4.5))
+		else:
+			# No ammo: it charges the Infinite Pistol, and a pistol hit makes the boss spill ammo (Loot.pistol_spill).
+			var player := get_player()
+			if player and player.arsenal.pistol and not player.arsenal.pistol.is_full():
+				player.arsenal.charge_pistol()
+				get_tree().call_group("hud", "show_message", "INFINITE PISTOL CHARGED!", 1.6)
 	if not _phase2 and current > 0 and current <= maximum * 0.5:
 		_phase2 = true
 		Effects.float_text(self, global_position + Vector3.UP * 6.4, "DOUBLE OR NOTHING!", Color(1, 0.3, 0.2), 1.3)
