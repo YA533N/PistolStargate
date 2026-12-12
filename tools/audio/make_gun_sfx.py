@@ -7,7 +7,7 @@ Usage: python make_gun_sfx.py <firearm wav dir> <kenney sci-fi ogg dir> <kenney 
 import os, subprocess, sys
 import numpy as np
 
-FA, KS, KD, OUT = sys.argv[1:5]
+OUT = "."    # set from the command line in main; make_alien_sfx sets it too
 SR = 44100
 
 
@@ -65,28 +65,35 @@ def finish(name, x, length, fade=0.5, peak=0.89):
     print(name, f"{len(x) / SR:.2f}s")
 
 
-F = lambda n: os.path.join(FA, n)
-K = lambda n: os.path.join(KS, n)
-D = lambda n: os.path.join(KD, n)
+def main():
+    global OUT
+    FA, KS, KD, OUT = sys.argv[1:5]
+    F = lambda n: os.path.join(FA, n)
+    K = lambda n: os.path.join(KS, n)
+    D = lambda n: os.path.join(KD, n)
 
-# Real guns.
-finish("scifi_rifle", shot(F("D_24P.wav")), 0.16, 0.55)                      # AR-15
-finish("ares_lmg", shot(F("C_31P.wav")), 0.13, 0.55)                     # AK-47, cut before the echo for full auto
-finish("collector", shot(F("N_26P.wav")), 1.1, 0.6)                     # Mossberg shotgun
-finish("sniper", shot(F("W_24P.wav")), 1.6, 0.65)                       # Tikka hunting rifle
-# Real guns under sci-fi layers.
-finish("infinite_pistol", mix((shot(F("A_34P.wav")), 0.8), (pitch(effect(K("laserLarge_002.ogg")), 0.9), 0.55)), 0.75)
-finish("capper", mix((effect(K("laserSmall_001.ogg")), 1.0), (shot(F("A_42P.wav")), 0.22)), 0.45)
-# The PPSh takes are bursts (several shots in 0.1 s), so the SMG is the AR-15 shot pitched up, under a laser.
-finish("cyber_smg", mix((pitch(shot(F("D_32P.wav")), 1.3), 0.9), (pitch(effect(K("laserSmall_003.ogg")), 1.15), 0.4)), 0.24, 0.55)
-# Sci-fi.
-finish("toxic", mix((pitch(effect(K("laserSmall_004.ogg")), 0.8), 0.9), (effect(K("slime_000.ogg")), 0.55)), 0.4)
-finish("space_gun", effect(K("laserRetro_002.ogg")), 0.5)
-finish("plasma", mix((pitch(effect(K("laserLarge_004.ogg")), 0.85), 1.0), (effect(K("thrusterFire_000.ogg")), 0.35)), 0.55)
-finish("railgun", mix((pitch(effect(K("laserLarge_000.ogg")), 0.7), 0.8), (effect(K("forceField_002.ogg")), 0.5),
-                      (shot(F("W_29P.wav")), 0.35)), 1.2, 0.6)
-finish("arc_charger", mix((effect(D("zapThreeToneDown.mp3")), 0.8), (effect(K("forceField_001.ogg")), 0.6)), 0.6)
-finish("toy_gun", effect(D("pepSound2.mp3")), 0.45)
-# The boss's machine gun (a different AK-47 take) and explosions.
-finish("boss_mg", pitch(shot(F("C_29P.wav")), 0.85), 0.14, 0.55)   # first shot only: the take is a burst
-finish("explosion", mix((effect(K("explosionCrunch_002.ogg")), 1.0), (effect(K("lowFrequency_explosion_000.ogg")), 0.6)), 1.4, 0.6)
+    # Real guns.
+    finish("scifi_rifle", shot(F("D_24P.wav")), 0.16, 0.55)                      # AR-15
+    finish("ares_lmg", shot(F("C_31P.wav")), 0.13, 0.55)                     # AK-47, cut before the echo for full auto
+    finish("collector", shot(F("N_26P.wav")), 1.1, 0.6)                     # Mossberg shotgun
+    finish("sniper", shot(F("W_24P.wav")), 1.6, 0.65)                       # Tikka hunting rifle
+    # Real guns under sci-fi layers.
+    finish("infinite_pistol", mix((shot(F("A_34P.wav")), 0.8), (pitch(effect(K("laserLarge_002.ogg")), 0.9), 0.55)), 0.75)
+    finish("capper", mix((effect(K("laserSmall_001.ogg")), 1.0), (shot(F("A_42P.wav")), 0.22)), 0.45)
+    # The PPSh takes are bursts (several shots in 0.1 s), so the SMG is the AR-15 shot pitched up, under a laser.
+    finish("cyber_smg", mix((pitch(shot(F("D_32P.wav")), 1.3), 0.9), (pitch(effect(K("laserSmall_003.ogg")), 1.15), 0.4)), 0.24, 0.55)
+    # Sci-fi.
+    finish("toxic", mix((pitch(effect(K("laserSmall_004.ogg")), 0.8), 0.9), (effect(K("slime_000.ogg")), 0.55)), 0.4)
+    finish("space_gun", effect(K("laserRetro_002.ogg")), 0.5)
+    finish("plasma", mix((pitch(effect(K("laserLarge_004.ogg")), 0.85), 1.0), (effect(K("thrusterFire_000.ogg")), 0.35)), 0.55)
+    finish("railgun", mix((pitch(effect(K("laserLarge_000.ogg")), 0.7), 0.8), (effect(K("forceField_002.ogg")), 0.5),
+                          (shot(F("W_29P.wav")), 0.35)), 1.2, 0.6)
+    finish("arc_charger", mix((effect(D("zapThreeToneDown.mp3")), 0.8), (effect(K("forceField_001.ogg")), 0.6)), 0.6)
+    finish("toy_gun", effect(D("pepSound2.mp3")), 0.45)
+    # The boss's machine gun (a different AK-47 take) and explosions.
+    finish("boss_mg", pitch(shot(F("C_29P.wav")), 0.85), 0.14, 0.55)   # first shot only: the take is a burst
+    finish("explosion", mix((effect(K("explosionCrunch_002.ogg")), 1.0), (effect(K("lowFrequency_explosion_000.ogg")), 0.6)), 1.4, 0.6)
+
+
+if __name__ == "__main__":
+    main()

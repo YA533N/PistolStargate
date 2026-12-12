@@ -1,0 +1,24 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/enemies/aliens/gunner_albedo.png" id="1_ofp3f"]
+[ext_resource type="Texture2D" path="res://assets/textures/enemies/aliens/gunner_emission.png" id="2_wtcyl"]
+[ext_resource type="Texture2D" path="res://assets/textures/enemies/aliens/gunner_normal.png" id="3_gdiy5"]
+[ext_resource type="Texture2D" path="res://assets/textures/enemies/aliens/gunner_roughness.png" id="4_jlw7b"]
+
+[resource]
+resource_name = "gunner_skin"
+albedo_texture = ExtResource("1_ofp3f")
+metallic_specular = 0.45
+roughness_texture = ExtResource("4_jlw7b")
+roughness_texture_channel = 4
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+emission_energy_multiplier = 2.0
+emission_operator = 1
+emission_texture = ExtResource("2_wtcyl")
+normal_enabled = true
+normal_scale = 1.2
+normal_texture = ExtResource("3_gdiy5")
+rim_enabled = true
+rim = 0.35
+rim_tint = 0.6

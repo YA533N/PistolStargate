@@ -2,10 +2,12 @@ extends Node3D
 ## The Proving Grounds: the tutorial arena the Orange Trooper teleports the player to from the hub.
 ##   1. He hands over the Infinite Pistol and asks if you understand that you must be merciless.
 ##   2. A chicken appears. You shoot it; the Infinite Pistol makes it spill weapons, ammo and cash.
-##   3. The pistol is now empty, so you grab the chicken's weapons for "the true test":
-##      THE FIRST DESCENDANT drops in. Spike traps and low walls in the arena teach "keep moving" and jumping.
-##   4. Beat it and the exit portal back to the hub opens.
-## Dying during the boss fight restarts at the boss with the chicken's weapons back on the floor.
+##   3. The pistol is now empty, so you grab the chicken's weapons and he sends in his "pets": three waves of the
+##      aliens (EnemyTypes), one kind at a time with a tip each: Scouts, then Gunners, then a Brute. Their kills
+##      recharge the Infinite Pistol, which is the lesson.
+##   4. "The true test": THE FIRST DESCENDANT drops in. Spike traps and low walls teach "keep moving" and jumping.
+##   5. Beat it and the exit portal back to the hub opens.
+## Dying restarts at the waves or the boss (whichever you reached) with the chicken's weapons back on the floor.
 
 const CHICKEN := preload("res://scenes/enemies/chicken.tscn")
 const FIRST_DESCENDANT := preload("res://scenes/enemies/first_descendant.tscn")
@@ -16,6 +18,17 @@ const TUTORIAL_WEAPONS: Array[WeaponData] = [
 	preload("res://resources/weapons/sniper.tres"),
 ]
 const TROOPER_COLOR := Color(1, 0.6, 0.2)
+## Where the aliens teleport in: round the edge of the pit, clear of the traps, cover walls and dressing.
+const ALIEN_SPAWNS: Array[Vector3] = [
+	Vector3(-22, 0, -16), Vector3(22, 0, 2), Vector3(-12, 0, -22), Vector3(12, 0, -22),
+	Vector3(-23, 0, 12), Vector3(22, 0, 20), Vector3(0, 0, -20), Vector3(-15, 0, 22), Vector3(15, 0, 22),
+]
+## The tutorial waves: what comes in, and the tip shown with it.
+const WAVES := [
+	{"tip": "SCOUTS: fast and fragile. Don't let them surround you.", "aliens": [0, 0, 0, 0]},
+	{"tip": "GUNNERS spit from range. Break their line of sight behind the low walls.", "aliens": [1, 1, 0, 0, 0]},
+	{"tip": "BRUTE: tough, and the Infinite Pistol can't one-shot it. Stay out of its slam.", "aliens": [2, 0, 0, 0, 0]},
+]
 
 @onready var _player: Player = $Player
 @onready var _trooper: NPC = $OrangeTrooper
@@ -30,6 +43,8 @@ func _ready() -> void:
 	_set_portal_open(false)
 	if GameState.proving_grounds_checkpoint == "boss":
 		_restart_at_boss.call_deferred()
+	elif GameState.proving_grounds_checkpoint == "waves":
+		_restart_at_waves.call_deferred()
 	else:
 		_intro.call_deferred()
 
@@ -74,26 +89,62 @@ func _intro() -> void:
 		"That's how it works in here. Every life the Infinite Pistol takes pays out.",
 		"But it's empty now. It only recharges after you kill a few things with other guns.",
 		"So grab those weapons off the floor. Walk up to one and press E. Fast hands live longer.",
-		"Now you're ready for the true test.",
+		"Then say hello to my pets.",
 	]))
-	GameState.proving_grounds_checkpoint = "boss"
+	GameState.proving_grounds_checkpoint = "waves"
 	await _trooper.say(PackedStringArray(["I'll be watching. From somewhere very, very safe."]))
 	_set_trooper_present(false)
-	await _wait(0.8)
+	_player.input_enabled = true
+	await _wait(3.0)
+	await _run_waves()
+	_start_boss_fight()
+
+
+func _restart_at_waves() -> void:
+	_set_trooper_present(false)
+	_respawn_tutorial_guns()
+	_message("Round two. Grab the guns!", 2.5)
+	await _wait(3.0)
+	await _run_waves()
 	_start_boss_fight()
 
 
 func _restart_at_boss() -> void:
 	_set_trooper_present(false)
+	_respawn_tutorial_guns()
+	_message("Round two. Grab the guns!", 2.5)
+	await _wait(2.5)
+	_start_boss_fight()
+
+
+func _respawn_tutorial_guns() -> void:
 	_player.arsenal.clear()
 	_player.arsenal.give_infinite_pistol(false)
 	for i in TUTORIAL_WEAPONS.size():
 		var angle := TAU * i / TUTORIAL_WEAPONS.size()
 		Loot.spawn_weapon(self, WeaponSlot.new(TUTORIAL_WEAPONS[i]), _chicken_spawn.global_position + Vector3.UP,
 			Loot.landing_spot(_player, _chicken_spawn.global_position, 2.5, 3.0, angle))
-	_message("Round two. Grab the guns!", 2.5)
-	await _wait(2.5)
-	_start_boss_fight()
+
+
+## The three tutorial waves, one after another; each ends when its last alien dies.
+func _run_waves() -> void:
+	for w in WAVES.size():
+		var wave: Dictionary = WAVES[w]
+		_message("WAVE %d / %d\n%s" % [w + 1, WAVES.size(), wave.tip], 4.0)
+		await _wait(1.2)
+		var alive := [0]
+		var spawns := ALIEN_SPAWNS.duplicate()
+		spawns.sort_custom(func(a: Vector3, b: Vector3) -> bool: return a.distance_to(_player.global_position) > b.distance_to(_player.global_position))
+		for i in wave.aliens.size():
+			var alien := EnemyTypes.spawn(self, wave.aliens[i], spawns[i % 5])
+			alive[0] += 1
+			alien.killed.connect(func(_e: Enemy) -> void: alive[0] -= 1)
+			await _wait(0.35)
+		while alive[0] > 0:
+			await _wait(0.25)
+		_message("WAVE CLEARED", 1.6)
+		await _wait(2.2)
+	GameState.proving_grounds_checkpoint = "boss"
 
 
 func _start_boss_fight() -> void:
