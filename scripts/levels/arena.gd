@@ -89,6 +89,10 @@ var _spawn_spots: Array = []
 var _alive := 0
 var _queue: Array = []
 var _boss: PitBoss
+## The portal home in the west of the strip. Sealed while any zone's fight is on, so the waves can't be skipped
+## by running back to the hub.
+@onready var _exit_portal: Portal = $ExitPortal
+@onready var _hub_scene: String = _exit_portal.target_scene
 
 
 func _ready() -> void:
@@ -172,6 +176,7 @@ func _start_zone() -> void:
 	GameState.arena_checkpoint = zone
 	for gate_name in z.lock:
 		_gate(gate_name).close()
+	_seal_portal(true)
 	AudioManager.set_mood(&"combat")
 	_message(z.title, 2.6)
 	await _wait(2.0)
@@ -254,6 +259,18 @@ func _run_boss() -> void:
 		tower.visible = true
 
 
+## Seals the portal home (no veil, a red "SEALED" sign, and walking in only shows a message) or opens it again.
+func _seal_portal(sealed: bool) -> void:
+	_exit_portal.target_scene = "" if sealed else _hub_scene
+	_exit_portal.locked_message = "The portal home is sealed until this fight is over."
+	_exit_portal.get_node("Veil").visible = not sealed
+	var label := _exit_portal.get_node("Label") as Label3D
+	label.text = "SEALED" if sealed else "HUB"
+	label.modulate = Color(1.0, 0.3, 0.3) if sealed else Color.WHITE
+	if not sealed:
+		Effects.flash(self, _exit_portal.global_position + Vector3.UP * 2.0, Color(0.6, 0.9, 1), 3.0, 0.5)
+
+
 func _zone_cleared() -> void:
 	if _player.health.is_dead():
 		return
@@ -262,6 +279,7 @@ func _zone_cleared() -> void:
 		_gate(gate_name).open()
 		Effects.flash(self, _gate(gate_name).global_position, Color(0.4, 1.0, 0.7), 4.0, 0.6)
 	AudioManager.set_mood(&"lounge")
+	_seal_portal(false)
 	# A breather and a reward: health by the player (never ammo: that only comes from the Infinite Pistol).
 	for i in 2:
 		Loot.spawn_item(self, LootPickup.Kind.HEALTH, 25, _player.global_position + Vector3.UP * 2.0,

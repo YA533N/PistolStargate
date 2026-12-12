@@ -107,7 +107,8 @@ down a red lane, or (below half health, "DOUBLE OR NOTHING") a jackpot of bolt r
 Descendant stays the Proving Grounds' tutorial boss.
 
 Dying, or going back to the hub (the portal in the west of the strip) and returning, restarts you at the zone you'd
-reached (`GameState.arena_checkpoint`).
+reached (`GameState.arena_checkpoint`). The portal home is sealed (red "SEALED" sign, no veil) while a zone's fight
+is on, so the waves can't be skipped; it opens again when the zone is cleared.
 
 ## Enemies
 
