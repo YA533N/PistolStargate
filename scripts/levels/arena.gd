@@ -27,8 +27,6 @@ const SPAWN_DISTANCE := Vector2(13.0, 34.0)
 ## Spacing of the grid of possible spawn spots in each zone.
 const SPAWN_GRID := 2.5
 const BREATHER := 3.5
-## The objective once the Arena is cleared.
-const PORTAL_HOME := "Portal home: west of the strip"
 
 ## The zones in order. rect: the zone's floor (x, z, width, depth); a fight starts when the player is inside it.
 ## start: where the player restarts at this zone. lock: gates shut while its fight is on. open: gates opened
@@ -38,7 +36,7 @@ const ZONES := [
 		"title": "THE NEON STRIP", "rect": Rect2(-59, 19, 118, 40), "start": Vector3(0, 0.1, 44),
 		"lock": ["GateA", "GateB", "GateD"], "open": ["GateA"],
 		"objective": "Survive the Neon Strip",
-		"next": "Gate A open: east to the Gene Vault",
+		"next": "Gate A is open: head east into the Gene Vault.",
 		"waves": [
 			{"tip": "They smelled the jackpot on you. Here they come.", "enemies": [[K.SCOUT, 12], [K.GUNNER, 2]]},
 			{"tip": "CRAWLERS blow up. Shoot them before they reach you, or in a crowd.", "enemies": [[K.SCOUT, 10], [K.GUNNER, 3], [K.CRAWLER, 4]]},
@@ -49,7 +47,7 @@ const ZONES := [
 		"title": "THE GENE VAULT", "rect": Rect2(19, -59, 40, 74), "start": Vector3(40.5, 0.1, 22),
 		"lock": ["GateA", "GateC"], "open": ["GateC"],
 		"objective": "Purge the Gene Vault",
-		"next": "Gate C open: north-west to the High Rollers' Floor",
+		"next": "Gate C is open: the High Rollers' Floor is through the north-west.",
 		"waves": [
 			{"tip": "The nest. Mind the spikes.", "enemies": [[K.SCOUT, 14], [K.GUNNER, 3]]},
 			{"tip": "BRUTES can't be one-shot. Keep moving.", "enemies": [[K.SCOUT, 8], [K.GUNNER, 4], [K.BRUTE, 1], [K.CRAWLER, 3]]},
@@ -61,7 +59,7 @@ const ZONES := [
 		"exclude": Rect2(-19, -19, 38, 38),
 		"lock": ["GateC"], "open": ["GateD", "GateB"],
 		"objective": "Break the House's security",
-		"next": "The House is open: the Pit Boss waits inside",
+		"next": "The door to THE HOUSE is open. The Pit Boss is waiting in the middle.",
 		"waves": [
 			{"tip": "Casino security. DRONES circle: lead your shots.", "enemies": [[K.ENFORCER, 4], [K.DRONE, 5], [K.CRAWLER, 6]]},
 			{"tip": "A JUGGERNAUT. Stay out of stomping range.", "enemies": [[K.SCOUT, 10], [K.ENFORCER, 3], [K.GUNNER, 3], [K.JUGGERNAUT, 1]]},
@@ -148,17 +146,17 @@ func _setup() -> void:
 		if _spawn_spots.all(func(spots: Array) -> bool: return not spots.is_empty()):
 			break
 		await get_tree().physics_frame
-	# Arriving shows one short line at most: the screen stays on the fight, not on text.
 	if state == "done":
-		_objective(PORTAL_HOME)
+		_objective("The House is cleared. The portal home is in the west of the strip.")
 		return
 	if zone > 0:
-		# Back at a checkpoint, at the zone's gate: only a small pointer at the top, the zone's name shows on entry.
 		_player.global_position = ZONES[zone].start
+		_message("%s\nBack in the game." % ZONES[zone].title, 2.5)
 		_objective("Enter " + _title_case(ZONES[zone].title))
 	else:
 		# You arrive in the middle of the strip: a few seconds to look round before they find you.
-		_message("THE ARENA", 2.0)
+		_message("THE ARENA\nThe Lucky Stargate's back lots", 3.0)
+		_objective("Get ready")
 		await _wait(4.0)
 	state = "waiting"
 
@@ -195,7 +193,7 @@ func _start_zone() -> void:
 
 func _run_wave(z: Dictionary, w: int) -> void:
 	var data: Dictionary = z.waves[w]
-	_objective("")   # nothing at the top during a fight
+	_objective("")   # the "1ST WAVE" caption at the bottom says it all
 	_queue.clear()
 	for entry in data.enemies:
 		for i in entry[1]:
@@ -203,9 +201,7 @@ func _run_wave(z: Dictionary, w: int) -> void:
 	_queue.shuffle()
 	# Elites come in the second half of a wave, once the small fry have thinned out.
 	_queue.sort_custom(func(a: int, b: int) -> bool: return _is_elite(a) == false and _is_elite(b))
-	# The zone's name has just announced the first wave; later waves get the small caption at the bottom.
-	if w > 0:
-		get_tree().call_group("hud", "show_wave", w + 1)
+	get_tree().call_group("hud", "show_wave", w + 1)
 	var total := _queue.size()
 	var spawned := 0
 	while not _queue.is_empty() or _alive > 0:
@@ -293,12 +289,11 @@ func _zone_cleared() -> void:
 	if zone >= ZONES.size():
 		state = "done"
 		GameState.arena_done = true
-		_message("THE HOUSE ALWAYS LOSES", 3.0)
-		_objective(PORTAL_HOME)
+		_message("THE HOUSE ALWAYS LOSES\nArena cleared", 4.0)
+		_objective("The House is cleared. The portal home is in the west of the strip.")
 		return
 	state = "waiting"
-	# One line in the middle; where to go next stays in the small objective line at the top.
-	_message("%s CLEARED" % z.title, 2.5)
+	_message("%s CLEARED\n%s" % [z.title, z.next], 4.0)
 	_objective(z.next)
 
 

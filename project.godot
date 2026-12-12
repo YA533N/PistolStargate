@@ -24,7 +24,6 @@ DebugCheats="*res://scripts/systems/debug_cheats.gd"
 Transition="*res://scripts/systems/transition.gd"
 CursorAnimator="*res://scripts/systems/cursor_animator.gd"
 AudioManager="*uid://dex7y5bj3tfqa"
-NoWorldText="*res://scripts/systems/no_world_text.gd"
 
 [display]
 
