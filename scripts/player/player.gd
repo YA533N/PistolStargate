@@ -50,6 +50,12 @@ signal dash_charges_changed(charges: int, max_charges: int)
 ## Falling below this height respawns the player at their start point.
 @export var kill_height := -20.0
 
+## How near the cursor (in screen pixels at 1080p, beyond the body's edge) an enemy can be and still be the one
+## shots go to. Makes aiming forgiving without pulling shots towards enemies the cursor isn't near.
+const AIM_ASSIST_PIXELS := 24.0
+## Enemies further than this from the player are never picked by the aim assist.
+const AIM_ASSIST_RANGE := 45.0
+
 @onready var health: Health = $Health
 @onready var body: Node3D = $Body
 @onready var arsenal: Arsenal = $Arsenal
@@ -326,9 +332,11 @@ func _update_aim() -> void:
 	var under := get_world_3d().direct_space_state.intersect_ray(
 			PhysicsRayQueryParameters3D.create(ray_origin, ray_origin + ray_normal * 500.0, Combat.PLAYER_SHOT_MASK))
 	var hit: Variant = null
-	if not under.is_empty() and not is_on_floor() and Combat.health_of(under.collider):
-		# In the air (grapple, jump) with the cursor on an enemy: shoot down at exactly that spot on it.
-		hit = under.position
+	var target := _enemy_at_cursor(camera, mouse, under)
+	if target:
+		# The cursor is on an enemy (or just next to it on screen): shoot at that enemy's body, so the shot goes
+		# where the cursor is. Without this the tilted camera made shots at an enemy's head or feet pass beside it.
+		hit = _aim_at_body(target, muzzle_height)
 	else:
 		# Up high, aim at gun height above the ground under the cursor, so shots angle down to enemies below.
 		# Never higher than the gun: on flat ground this is the same height and shots stay flat.
@@ -341,6 +349,91 @@ func _update_aim() -> void:
 	var look_target := Vector3(aim_point.x, body.global_position.y, aim_point.z)
 	if body.global_position.distance_squared_to(look_target) > 0.01:
 		body.look_at(look_target, Vector3.UP)
+
+
+## The enemy the cursor is on: the one the mouse ray hits, else the one whose body is drawn closest to the cursor
+## on screen, within AIM_ASSIST_PIXELS. Null when the cursor isn't on or next to any enemy.
+func _enemy_at_cursor(camera: Camera3D, mouse: Vector2, under: Dictionary) -> Node3D:
+	if not under.is_empty() and Combat.health_of(under.collider) and under.collider is Node3D:
+		return under.collider
+	var allowed := AIM_ASSIST_PIXELS * get_viewport().get_visible_rect().size.y / 1080.0
+	var best: Node3D = null
+	var best_distance := allowed
+	for node in get_tree().get_nodes_in_group("enemies"):
+		var enemy := node as Node3D
+		if enemy == null or not enemy.is_visible_in_tree():
+			continue
+		var health := Combat.health_of(enemy)
+		if health == null or health.is_dead():
+			continue
+		if enemy.global_position.distance_squared_to(global_position) > AIM_ASSIST_RANGE * AIM_ASSIST_RANGE:
+			continue
+		var span := _body_span(enemy)
+		var feet := Vector3(span.center.x, span.bottom, span.center.z)
+		var head := Vector3(span.center.x, span.top, span.center.z)
+		if camera.is_position_behind(feet):
+			continue
+		# The body as drawn on screen: a line from feet to head, as thick as the body.
+		var a := camera.unproject_position(feet)
+		var b := camera.unproject_position(head)
+		var radius := camera.unproject_position(span.center).distance_to(
+				camera.unproject_position(span.center + camera.global_basis.x * span.radius))
+		var distance := Geometry2D.get_closest_point_to_segment(mouse, a, b).distance_to(mouse) - radius
+		if distance <= best_distance:
+			best_distance = distance
+			best = enemy
+	return best
+
+
+## Where to shoot to hit target: the middle of its body, at gun height if the body reaches it (a flat shot, the
+## same as before), otherwise as close to it as the body goes (shots angle down from above, up from below).
+func _aim_at_body(target: Node3D, muzzle_height: float) -> Vector3:
+	var span := _body_span(target)
+	var margin := minf(0.25, (span.top - span.bottom) * 0.25)
+	return Vector3(span.center.x, clampf(muzzle_height, span.bottom + margin, span.top - margin), span.center.z)
+
+
+## A body's hitbox from its collision shapes: centre, bottom and top heights, and radius.
+func _body_span(target: Node3D) -> Dictionary:
+	var span := {}
+	for child in target.get_children():
+		var shape_node := child as CollisionShape3D
+		if shape_node == null or shape_node.shape == null or shape_node.disabled:
+			continue
+		var half_height := 0.0
+		var radius := 0.0
+		var shape := shape_node.shape
+		if shape is CapsuleShape3D:
+			half_height = shape.height * 0.5
+			radius = shape.radius
+		elif shape is CylinderShape3D:
+			half_height = shape.height * 0.5
+			radius = shape.radius
+		elif shape is SphereShape3D:
+			half_height = shape.radius
+			radius = shape.radius
+		elif shape is BoxShape3D:
+			half_height = shape.size.y * 0.5
+			radius = maxf(shape.size.x, shape.size.z) * 0.5
+		else:
+			continue
+		var shape_scale := shape_node.global_basis.get_scale()
+		half_height *= shape_scale.y
+		radius *= maxf(shape_scale.x, shape_scale.z)
+		var center := shape_node.global_position
+		if span.is_empty():
+			span = {center = center, bottom = center.y - half_height, top = center.y + half_height, radius = radius}
+		else:
+			span.bottom = minf(span.bottom, center.y - half_height)
+			span.top = maxf(span.top, center.y + half_height)
+			span.radius = maxf(span.radius, radius)
+	if span.is_empty():
+		var p := target.global_position
+		span = {center = p + Vector3.UP * 0.9, bottom = p.y, top = p.y + 1.8, radius = 0.4}
+	else:
+		var c: Vector3 = span.center
+		span.center = Vector3(c.x, (span.bottom + span.top) * 0.5, c.z)
+	return span
 
 
 func _respawn() -> void:
